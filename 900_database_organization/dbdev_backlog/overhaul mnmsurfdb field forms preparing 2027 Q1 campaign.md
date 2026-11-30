@@ -80,6 +80,19 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 ```
 
 
+## Migration Steps "Field Forms 2027"
++ there is a text description of changes to the current forms
+	+ "Veldformulier 2027" / google drive
+	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
+
+Overhaul steps:
++ [x] create a "diff": spreadsheet of existing/new fields, mark changes
++ [ ] add novel fields / rename
++ [ ] adjust #mnmsurfdb #FieldWork view and QGIS
++ [ ] migrate data / continuity: cleanup and move existing data points
++ [ ] prune: remove excess fields
+
+
 ## Data Uniformity
 There was a mix of using percentages and classes, which might be user-dependent.
 e.g. 
