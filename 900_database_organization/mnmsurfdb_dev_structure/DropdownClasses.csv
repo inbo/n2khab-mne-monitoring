@@ -1,0 +1,6 @@
+column,datatype,not_null,default,primary_key,sequence,foreign_key,constraint,freesql,comment
+dropdownclass_id,int,True,,True,True,,,,dropdown class index (technical)
+table_reference,varchar,False,,False,False,,,,filtering in views: for which table/view are this particular subset of dropdown options
+option_nr,int,True,,False,False,,CHECK (option_nr > 0),,ordering and referencing selections in a list
+label,varchar,True,,False,False,,,,label corresponding to the selection option
+value,double precision,False,NULL,False,False,,,,a value associated with this group/category

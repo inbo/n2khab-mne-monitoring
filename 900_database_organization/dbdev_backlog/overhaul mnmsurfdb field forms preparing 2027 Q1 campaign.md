@@ -21,6 +21,22 @@ Preparing an intense winter campaign, we overhauled these forms.
 #NDT has previously collected feedback from all stakeholders, and suggested changes on [[timeline/2026-11-25|2026-11-25]].
 
 # Implementation Steps
+
+## Plan
+
++ there is a text description of changes to the current forms
+	+ "Veldformulier 2027" / google drive
+	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
+
+Overhaul steps:
++ [x] preparations: rough cleanup in unaffected tables
++ [x] create a "diff": spreadsheet of existing/new fields, mark changes
++ [ ] add novel fields / rename
++ [ ] adjust #mnmsurfdb #FieldWork view and QGIS
++ [ ] migrate data / continuity: cleanup and move existing data points
++ [ ] prune: remove excess fields
+
+
 ## broader cleanup
 
 Some excess fields had become obsolete shortly after inauguration of this database. 
@@ -80,17 +96,16 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 ```
 
 
-## Migration Steps "Field Forms 2027"
-+ there is a text description of changes to the current forms
-	+ "Veldformulier 2027" / google drive
-	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
+## Create New Structural Elements
+[[timeline/2026-11-30|2026-11-30]]
 
-Overhaul steps:
-+ [x] create a "diff": spreadsheet of existing/new fields, mark changes
-+ [ ] add novel fields / rename
-+ [ ] adjust #mnmsurfdb #FieldWork view and QGIS
-+ [ ] migrate data / continuity: cleanup and move existing data points
-+ [ ] prune: remove excess fields
+### Vegetation Class Dropdown
+
++ create table with dropdown categories
+	+ `"metadata"."DropdownClasses"` #DropdownClasses
+	+ insert data for vegetation class (stored directly in [[locations/structure sheets|structure sheets]])
++ access via view, to allow later decoupling of fields
+	+ `"inbound"."VegetationDropdown"`
 
 
 ## Data Uniformity
