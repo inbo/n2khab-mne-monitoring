@@ -8,6 +8,7 @@ metadata,N2kHabStrata,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,n2khab types and 
 metadata,Locations,yoda,"viewer_mnmdb, tester_mnmdb",,POINT,,,,1,,"center points of the (previous and current) sample locations, but excluding Replacements and FreeFieldNotes"
 metadata,LocationCells,yoda,"viewer_mnmdb, tester_mnmdb",,POLYGON,,,,1,,cell polygons of the (previous and current) sample locations
 metadata,Coordinates,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,Locations coordinates of the grts points (in other CRS)
+metadata,DropdownClasses,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,"classes used in dropdown fields, e.g. of vegetation coverage"
 outbound,LocationInfos,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,,,1,,"persistent infos about specific locations, e.g. accessibility; synced between loceval and mnmgwdb"
 outbound,LocationJournals,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,1,,"lifecycle information of a sample unit; chronological, append-only"
 outbound,SampleUnits,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,list of units currently sampled (defined by GRTS address and stratum)
