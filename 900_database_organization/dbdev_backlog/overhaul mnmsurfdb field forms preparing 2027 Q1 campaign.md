@@ -99,6 +99,14 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 ## Create New Structural Elements
 [[timeline/2026-11-30|2026-11-30]]
 
+(careful prep and feedback with #NDT, see [[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation|chat protocols]]).
+
+
+
++ [ ] move `perturbation` and `weather` to their own tabs --> more attention
+
+
+
 ### Vegetation Class Dropdown
 
 + create table with dropdown categories
@@ -116,3 +124,7 @@ SELECT DISTINCT log_user, shading FROM "inbound"."SampleContextObservations";
 ```
 
 Those must be homogenized asap.
+
+## chat protocols
+
+[[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation]]
