@@ -107,23 +107,30 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 (careful prep and feedback with #NDT, see [[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation|chat protocols]]).
 
 + [x] first huge block of column creations
++ [ ] adjust QGIS and QField on `-staging`
 
-+ [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
++ [ ] [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
 + [ ] move data from `submers_coverage` and `submers_pvi` to `_sp` equivalents; consider copying over other fields
 + [ ] move `perturbation` and `weather` to their own tabs --> more attention
 + [ ] rename #SampleContextObservations to #UnitObservations
 
 
-### Vegetation Class Dropdown
+### Vegetation Class Dropdown - OBSOLETE
 
 + create table with dropdown categories
 	+ `"metadata"."DropdownClasses"` #DropdownClasses
 	+ insert data for vegetation class (stored directly in [[locations/structure sheets|structure sheets]])
 + access via view, to allow later decoupling of fields
-	+ `"inbound"."VegetationDropdown"`
+	+ `"inbound"."VegetationCoverageDropdown"`
 
+> [!note] OBSOLETE
+> As discussed with #NDT we will switch to using percentages.
+> Values are continuous, whereas classes lose information due to binning.
+> Percentages might be harder to estimate in the field, but we acknowledge that there is an error margin.
+>
+> For the moment,  out of time constraint and anticipation, this table and view are retained for future exaptation.
 
-## Data Uniformity
+## TODO Data Uniformity
 There was a mix of using percentages and classes, which might be user-dependent.
 e.g. 
 ```sql
