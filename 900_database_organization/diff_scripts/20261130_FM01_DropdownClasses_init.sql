@@ -56,6 +56,7 @@ INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label,value)
 
 
 DROP VIEW IF EXISTS "inbound"."VegetationDropdown" CASCADE;
+/*
 DROP VIEW IF EXISTS "inbound"."VegetationCoverageDropdown" CASCADE;
 CREATE VIEW "inbound"."VegetationCoverageDropdown" AS
 SELECT *
@@ -65,5 +66,6 @@ ORDER BY option_nr ASC
 ;
 
 GRANT SELECT ON  "inbound"."VegetationCoverageDropdown"  TO  viewer_mnmdb;
+*/
 
 COMMIT;
