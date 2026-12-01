@@ -47,22 +47,23 @@ GRANT SELECT ON "metadata"."DropdownClasses" TO viewer_mnmdb;
 
 
 INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label,value) VALUES
-('VegetationDropdown', 1, 'Klasse 1 (0%)', 0),
-('VegetationDropdown', 2, 'Klasse 2 (1-25%)', 0.13),
-('VegetationDropdown', 3, 'Klasse 3 (25-50%)', 0.375),
-('VegetationDropdown', 4, 'Klasse 4 (50-75%)', 0.625),
-('VegetationDropdown', 5, 'Klasse 5 (75-99%)', 0.87),
-('VegetationDropdown', 6, 'Klasse 6 (100%)', 1);
+('VegetationCoverageDropdown', 1, 'Klasse 1 (0%)', 0),
+('VegetationCoverageDropdown', 2, 'Klasse 2 (1-25%)', 0.13),
+('VegetationCoverageDropdown', 3, 'Klasse 3 (25-50%)', 0.375),
+('VegetationCoverageDropdown', 4, 'Klasse 4 (50-75%)', 0.625),
+('VegetationCoverageDropdown', 5, 'Klasse 5 (75-99%)', 0.87),
+('VegetationCoverageDropdown', 6, 'Klasse 6 (100%)', 1);
 
 
 DROP VIEW IF EXISTS "inbound"."VegetationDropdown" CASCADE;
-CREATE VIEW "inbound"."VegetationDropdown" AS
+DROP VIEW IF EXISTS "inbound"."VegetationCoverageDropdown" CASCADE;
+CREATE VIEW "inbound"."VegetationCoverageDropdown" AS
 SELECT *
 FROM "metadata"."DropdownClasses"
-WHERE table_reference = 'VegetationDropdown'
+WHERE table_reference = 'VegetationCoverageDropdown'
 ORDER BY option_nr ASC
 ;
 
-GRANT SELECT ON  "inbound"."VegetationDropdown"  TO  viewer_mnmdb;
+GRANT SELECT ON  "inbound"."VegetationCoverageDropdown"  TO  viewer_mnmdb;
 
 COMMIT;
