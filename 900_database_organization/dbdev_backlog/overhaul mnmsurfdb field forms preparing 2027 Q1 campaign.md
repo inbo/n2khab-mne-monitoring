@@ -98,13 +98,20 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 
 ## Create New Structural Elements
 [[timeline/2026-11-30|2026-11-30]]
+... and rename the most urgent ones
+
+> [!note] goal
+> get all structure in place for finalizing field forms
+> remove excess fields later
 
 (careful prep and feedback with #NDT, see [[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation|chat protocols]]).
 
++ [x] first huge block of column creations
 
-
++ [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
++ [ ] move data from `submers_coverage` and `submers_pvi` to `_sp` equivalents; consider copying over other fields
 + [ ] move `perturbation` and `weather` to their own tabs --> more attention
-
++ [ ] rename #SampleContextObservations to #UnitObservations
 
 
 ### Vegetation Class Dropdown
