@@ -44,7 +44,7 @@ inbound,FieldWork,"SELECT
   (VISIT.lenticvisit_id IS NOT NULL) AS show_lenticvisits,
   (VISIT.loticvisit_id IS NOT NULL) AS show_loticvisits,
   VISIT.equipment,
-  VISIT.chlorophytae_presence_sp,
+   VISIT.chlorophytae_presence_sp,
     VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
     VISIT.coverage_rate_sp,
     VISIT.submerged_pvi_sp,
@@ -52,7 +52,7 @@ inbound,FieldWork,"SELECT
     VISIT.float_nymphaeids_sp,
     VISIT.float_pleustophytes_sp,
     VISIT.metaphyton_sp,
-  VISIT.chlorophytae_notes_sp,
+   VISIT.chlorophytae_notes_sp,
     VISIT.chlorophytae_notes_sp AS chlorophytae_specification,
   VISIT.float_layer,
   VISIT.waterdepth_samplingpoint_cm,
@@ -75,21 +75,22 @@ inbound,FieldWork,"SELECT
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-  VISIT.link_observation_samplecontext,
-  SCOBS.samplecontextobservation_id,
-  SCOBS.notes AS samplecontext_notes,
-  SCOBS.alert AS samplecontext_alert,
-  SCOBS.photo AS samplecontext_photo,
-    SCOBS.chlorophytae_presence_unit,
-    SCOBS.coverage_rate_unit,
-    SCOBS.emergents_unit,
-    SCOBS.float_nymphaeids_unit,
-    SCOBS.float_pleustophytes_unit,
-    SCOBS.metaphyton_unit,
-    SCOBS.chlorophytae_notes_unit,
-  SCOBS.organic_material,
-  SCOBS.shading,
-    SCOBS.hemispheric_photo,
+   VISIT.link_observation_unit,
+    VISIT.link_observation_unit AS link_observation_samplecontext,
+  UOBS.unitobservation_id,
+  UOBS.notes AS unit_notes,
+  UOBS.alert AS unit_alert,
+  UOBS.photo AS unit_photo,
+    UOBS.chlorophytae_presence_unit,
+    UOBS.coverage_rate_unit,
+    UOBS.emergents_unit,
+    UOBS.float_nymphaeids_unit,
+    UOBS.float_pleustophytes_unit,
+    UOBS.metaphyton_unit,
+    UOBS.chlorophytae_notes_unit,
+  UOBS.organic_material,
+  UOBS.shading,
+    UOBS.hemispheric_photo,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -133,12 +134,12 @@ inbound,FieldWork,"SELECT
     VISIT.smell,
     VISIT.zooplankton,
     VISIT.macroinvertebrates,
-    SCOBS.max_depth_cm,
-    SCOBS.connectivity,
-    SCOBS.seep_influence,
-    SCOBS.leaf_deposition,
-    SCOBS.submers_coverage,
-    SCOBS.submers_pvi,
+    UOBS.max_depth_cm,
+    UOBS.connectivity,
+    UOBS.seep_influence,
+    UOBS.leaf_deposition,
+    UOBS.submers_coverage,
+    UOBS.submers_pvi,
     MOBS.prior_48h,
     MOBS.airtemperature_celsius,
   MOBS.ice_layer_cm,
@@ -249,9 +250,9 @@ LEFT JOIN (
   GROUP BY grts_address
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
-LEFT JOIN ""inbound"".""SampleContextObservations"" AS SCOBS
-  ON (LOC.grts_address = SCOBS.grts_address
-  AND VISIT.date_visit = SCOBS.date_visit)
+LEFT JOIN ""inbound"".""UnitObservations"" AS UOBS
+  ON (LOC.grts_address = UOBS.grts_address
+  AND VISIT.date_visit = UOBS.date_visit)
 LEFT JOIN ""inbound"".""PerturbationObservations"" AS POBS
   ON (LOC.grts_address = POBS.grts_address
   AND VISIT.date_visit = POBS.date_visit)
@@ -286,7 +287,7 @@ DO ALSO
   issues = NEW.issues,
   sampling_done = NEW.sampling_done,
   visit_done = NEW.visit_done,
-  link_observation_samplecontext = NEW.link_observation_samplecontext,
+  link_observation_unit = NEW.link_observation_unit,
   link_observation_meteorology = NEW.link_observation_meteorology,
   link_observation_perturbation = NEW.link_observation_perturbation
  WHERE visit_id = OLD.visit_id
@@ -357,13 +358,13 @@ DO ALSO
 ;
 
 
-DROP RULE IF EXISTS fieldwork_ins_SCOBS ON ""inbound"".""FieldWork"";
-CREATE RULE fieldwork_ins_SCOBS AS
+DROP RULE IF EXISTS fieldwork_ins_UOBS ON ""inbound"".""FieldWork"";
+CREATE RULE fieldwork_ins_UOBS AS
 ON UPDATE TO ""inbound"".""FieldWork""
-WHERE (NEW.samplecontextobservation_id IS NULL
-  AND NEW.link_observation_samplecontext)
+WHERE (NEW.unitobservation_id IS NULL
+  AND NEW.link_observation_unit)
 DO ALSO
- INSERT INTO ""inbound"".""SampleContextObservations"" (
+ INSERT INTO ""inbound"".""UnitObservations"" (
   teammember_id,
   date_visit,
   location,
@@ -392,9 +393,9 @@ DO ALSO
   TRUE,
   NEW.visit_id,
   NEW.wkb_geometry,
-  NEW.samplecontext_notes,
-  NEW.samplecontext_alert,
-  NEW.samplecontext_photo,
+  NEW.unit_notes,
+  NEW.unit_alert,
+  NEW.unit_photo,
     NEW.chlorophytae_presence_unit,
    NEW.coverage_rate_unit,
    NEW.emergents_unit,
@@ -410,15 +411,15 @@ DO ALSO
 
 -- ISSUE: OLD.scobs_id is still NULL thus the update does not get called
 
-DROP RULE IF EXISTS fieldwork_upd_SCOBS ON ""inbound"".""FieldWork"";
-CREATE RULE fieldwork_upd_SCOBS AS
+DROP RULE IF EXISTS fieldwork_upd_UOBS ON ""inbound"".""FieldWork"";
+CREATE RULE fieldwork_upd_UOBS AS
 ON UPDATE TO ""inbound"".""FieldWork""
 DO ALSO
- UPDATE ""inbound"".""SampleContextObservations""
+ UPDATE ""inbound"".""UnitObservations""
  SET
-  notes = NEW.samplecontext_notes,
-  alert = NEW.samplecontext_alert,
-  photo = NEW.samplecontext_photo,
+  notes = NEW.unit_notes,
+  alert = NEW.unit_alert,
+  photo = NEW.unit_photo,
   chlorophytae_presence_unit = NEW.chlorophytae_presence_unit,
   coverage_rate_unit = NEW.coverage_rate_unit,
   emergents_unit = NEW.emergents_unit,
@@ -430,7 +431,7 @@ DO ALSO
   shading = NEW.shading,
   hemispheric_photo = NEW.hemispheric_photo
 WHERE
-  samplecontextobservation_id = OLD.samplecontextobservation_id
+  unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address
   AND visit_id = OLD.visit_id
 ;

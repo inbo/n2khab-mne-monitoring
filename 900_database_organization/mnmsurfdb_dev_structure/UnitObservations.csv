@@ -1,0 +1,18 @@
+column,datatype,not_null,default,primary_key,sequence,foreign_key,constraint,freesql,comment,qgis_tab,name_dutch,remarks
+unitobservation_id,int,True,,True,True,,,,"technical index (extra, on top of visit_id)",,,
+chlorophytae_presence_unit,boolean,False,NULL,False,False,,,,"presence of vegetation, metaphyton and/or float at the sample point",plas,aanwezigheid vegetatie/metaphyton/drijflaag (2m),"infer from outdated `open_water`, `phytoplankton`, and `float_layer`"
+coverage_rate_unit,int,False,NULL,False,False,,CHECK (coverage_rate_unit >= 0),,"coverage / rate of non-open water, in percent",plas,bedekking @PLAS (%),
+emergents_unit,int,False,NULL,False,False,,CHECK (emergents_unit >= 0),,horizontal projection of ground-rooted plants which emerge from the water surface,plas,emergente @PLAS (%),
+float_nymphaeids_unit,int,False,NULL,False,False,,CHECK (float_nymphaeids_unit >= 0),,"coverage rate with floating parts of rooted plants (Nymphaeaceae, e.g. Nymphaea, Nuphar); horizontal surface / percent",plas,nymphaeide @PLAS (%),
+float_pleustophytes_unit,int,False,NULL,False,False,,CHECK (float_pleustophytes_unit >= 0),,"coverage rate with floating plants (e.g. Lemnoidae, Stratiotes); horizontal surface / percent",plas,pleustophyten @PLAS (%),
+metaphyton_unit,int,False,NULL,False,False,,CHECK (metaphyton_unit >= 0),,water column coverage rate (percentage) of metaphytic filamentous algae,plas,metaphyton @PLAS (%),
+chlorophytae_notes_unit,varchar,False,NULL,False,False,,,,specification of chlorophyll-bearers water and expected effect on sample,plas,specificatie phytae,rename: was chlorophytae_specification; conditional visibility
+organic_material,varchar,False,NULL,False,False,,,,"(weinig, matig, veel) rough estimate of organic input load",plas,DPM (grof organisch materiaal),
+shading,int,False,NULL,False,False,,,,"percantage shading of the water surface (estimated, noon)",plas,beschaduwing (%),
+hemispheric_photo,varchar,False,NULL,False,False,,,,hemispheric photo to estimate aerial situation of the sample unit,plas,hemisferische foto,attachment (img); conditional visibility?
+max_depth_cm,int,False,NULL,False,False,,CHECK (max_depth_cm >= 0),,estimated maximum depth of the pool (cm),,maximale diepte (cm),phase-out 2027Q1 overhaul
+connectivity,varchar,False,NULL,False,False,,,,"(gesloten, instroom, doorstroom, overstroomd) how this pool connects to other water bodies: isolated, inflow, throughflow, overflow",,connectiviteit,phase-out 2027Q1 overhaul
+seep_influence,varchar,False,NULL,False,False,,,,"(niet, iriserende film, roestbruinig water of slib) seep/spring instream of groundwater",,kwelinvloed,phase-out 2027Q1 overhaul
+leaf_deposition,int,False,NULL,False,False,,,,share of watersurface which is straight under tree branches to indicate influence of leaf deposition,,bladinval (%),phase-out 2027Q1 overhaul
+submers_coverage,int,False,NULL,False,False,,CHECK (submers_coverage >= 0),,coverage with submersive plants,,submerse vegetatie (bedekking %),phase-out 2027Q1 overhaul
+submers_pvi,int,False,NULL,False,False,,CHECK (submers_pvi >= 0),,"submersive plant infestation (vertical projection), in percent",,submerse vegetatie (PVI),phase-out 2027Q1 overhaul

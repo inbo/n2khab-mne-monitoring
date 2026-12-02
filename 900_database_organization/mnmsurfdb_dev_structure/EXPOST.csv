@@ -94,9 +94,9 @@ CREATE TRIGGER log_observations
 BEFORE UPDATE ON ""inbound"".""Observations""
 FOR EACH ROW EXECUTE PROCEDURE ""metadata"".sync_mod();
 
-DROP TRIGGER IF EXISTS log_samplecontextobservations ON ""inbound"".""SampleContextObservations"";
-CREATE TRIGGER log_samplecontextobservations
-BEFORE UPDATE ON ""inbound"".""SampleContextObservations""
+DROP TRIGGER IF EXISTS log_unitobservations ON ""inbound"".""UnitObservations"";
+CREATE TRIGGER log_unitobservations
+BEFORE UPDATE ON ""inbound"".""UnitObservations""
 FOR EACH ROW EXECUTE PROCEDURE ""metadata"".sync_mod();
 
 DROP TRIGGER IF EXISTS log_perturbationobservations ON ""inbound"".""PerturbationObservations"";
