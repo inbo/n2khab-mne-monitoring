@@ -32,6 +32,13 @@ Overhaul steps:
 + [x] preparations: rough cleanup in unaffected tables
 + [x] create a "diff": spreadsheet of existing/new fields, mark changes
 + [ ] add novel fields / rename
++ [ ] (spotlight) rename #SampleContextObservations to #UnitObservations
+	+ [ ] rename table with `ALTER TABLE...`
+	+ [ ] rename pk column name
+	+ [ ] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
+	+ [ ] adjust views
+	+ [ ] adjust all scripts
+	+ [ ] check QGIS layers which connect directly
 + [ ] adjust #mnmsurfdb #FieldWork view and QGIS
 + [ ] migrate data / continuity: cleanup and move existing data points
 + [ ] prune: remove excess fields
