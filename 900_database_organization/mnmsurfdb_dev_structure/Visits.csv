@@ -22,7 +22,7 @@ photo,varchar,False,NULL,False,False,,,,mandatory photo of the sampling site at 
 issues,boolean,True,0,False,False,,,,highlight issues (use notes to specify)
 sampling_done,boolean,False,NULL,False,False,,,,"confirm that SamplingPoint was chosen, sampling has been performed, LIMS information captured"
 visit_done,boolean,True,0,False,False,,,,filter column for locations which have already been visited
-link_observation_samplecontext,boolean,True,0,False,False,,,,choice to capture pool observation
+link_observation_unit,boolean,True,0,False,False,,,,choice to capture pool observation
 link_observation_meteorology,boolean,True,0,False,False,,,,choice to capture weather observation
 link_observation_perturbation,boolean,True,0,False,False,,,,choice to capture perturbation observation
 archive_version_id,smallint,False,NULL,False,False,metadata.Versions.version_id,,,(technical) flag archived visits

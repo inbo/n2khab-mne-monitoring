@@ -22,28 +22,6 @@ Preparing an intense winter campaign, we overhauled these forms.
 
 # Implementation Steps
 
-## Plan
-
-+ there is a text description of changes to the current forms
-	+ "Veldformulier 2027" / google drive
-	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
-
-Overhaul steps:
-+ [x] preparations: rough cleanup in unaffected tables
-+ [x] create a "diff": spreadsheet of existing/new fields, mark changes
-+ [ ] add novel fields / rename
-+ [ ] (spotlight) rename #SampleContextObservations to #UnitObservations
-	+ [ ] rename table with `ALTER TABLE...`
-	+ [ ] rename pk column name
-	+ [ ] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
-	+ [ ] adjust views
-	+ [ ] adjust all scripts
-	+ [ ] check QGIS layers which connect directly
-+ [ ] adjust #mnmsurfdb #FieldWork view and QGIS
-+ [ ] migrate data / continuity: cleanup and move existing data points
-+ [ ] prune: remove excess fields
-
-
 ## broader cleanup
 
 Some excess fields had become obsolete shortly after inauguration of this database. 
@@ -93,6 +71,7 @@ SELECT * FROM "archive"."ObsoleteObservations2026Q4"
 Because these were only two locations,
 I hand-edited the field forms in QGIS.
 
+
 ### Drop Tables
 
 ```sql
@@ -102,9 +81,8 @@ DROP TABLE IF EXISTS "inbound"."AquaBioObservations";
 DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 ```
 
-
 ## Create New Structural Elements
-[[timeline/2026-11-30|2026-11-30]]
+### task progression
 ... and rename the most urgent ones
 
 > [!note] goal
@@ -113,16 +91,41 @@ DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 
 (careful prep and feedback with #NDT, see [[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation|chat protocols]]).
 
-+ [x] first huge block of column creations
+
++ there is a text description of changes to the current forms
+	+ "Veldformulier 2027" / google drive
+	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
+
+Overhaul steps:
++ [x] preparations: rough cleanup in unaffected tables
++ [x] create a "diff": spreadsheet of existing/new fields, mark changes
++ [x] add novel fields / rename
++ [ ] (spotlight) rename #SampleContextObservations to #UnitObservations
+	+ [x] rename table with `ALTER TABLE...`
+	+ [x] rename pk column name
+	+ [ ] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
+	+ [x] adjust views
+	+ [x] adjust all scripts
+	+ [x] create redirecting view
+	+ [ ] check for QGIS layers which connect directly
++ [ ] adjust #mnmsurfdb #FieldWork view 
++ [ ] adjust QGIS
++ [ ] migrate data / continuity: cleanup and move existing data points
++ [ ] prune: remove excess fields
+
+
+Further data migration:
++ [x] after first huge block of column creations (see above)
 + [ ] adjust QGIS and QField on `-staging`
 
 + [ ] [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
 + [ ] move data from `submers_coverage` and `submers_pvi` to `_sp` equivalents; consider copying over other fields
 + [ ] move `perturbation` and `weather` to their own tabs --> more attention
-+ [ ] rename #SampleContextObservations to #UnitObservations
+
+### QGIS Adjustments
 
 
-### Vegetation Class Dropdown - OBSOLETE
+## Vegetation Class Dropdown - OBSOLETE
 
 + create table with dropdown categories
 	+ `"metadata"."DropdownClasses"` #DropdownClasses
