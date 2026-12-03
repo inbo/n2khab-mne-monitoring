@@ -8,6 +8,7 @@ metadata,N2kHabStrata,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,n2khab types and 
 metadata,Locations,yoda,"viewer_mnmdb, tester_mnmdb",,POINT,,,,1,,"center points of the (previous and current) sample locations, but excluding Replacements and FreeFieldNotes"
 metadata,LocationCells,yoda,"viewer_mnmdb, tester_mnmdb",,POLYGON,,,,1,,cell polygons of the (previous and current) sample locations
 metadata,Coordinates,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,Locations coordinates of the grts points (in other CRS)
+metadata,DropdownClasses,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,"classes used in dropdown fields, e.g. of vegetation coverage"
 outbound,LocationInfos,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,,,1,,"persistent infos about specific locations, e.g. accessibility; synced between loceval and mnmgwdb"
 outbound,LocationJournals,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,1,,"lifecycle information of a sample unit; chronological, append-only"
 outbound,SampleUnits,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,list of units currently sampled (defined by GRTS address and stratum)
@@ -22,7 +23,7 @@ inbound,ChlorophyllMeasurements,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, 
 inbound,SamplingPoints,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",POINT,,,,1,,points with actual sampling of surface water (should be close to TargetPoints)
 inbound,ElevationPoints,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",POINT,,,,1,,three dimensional points intended for measuring elevation with an RTK-GPS or similar devices
 inbound,Observations,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",POINT,,,,1,,interface! -> common fields for non-mandatory / occasional field (spatiotemporally fixed) observation of a given structure which potentially provide extra explanatory information for MNM
-inbound,SampleContextObservations,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,"""inbound"".""Observations""",,1,,observations on and around the water body of interest
+inbound,UnitObservations,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,"""inbound"".""Observations""",,1,,observations on and around the water body of interest
 inbound,PerturbationObservations,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,"""inbound"".""Observations""",,1,,observations of relevant perturbations of the natural environment (PNE)
 inbound,MeteorolObservations,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,"""inbound"".""Observations""",,1,,observations about the weather
 inbound,FreeFieldNotes,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",POINT,,,,1,,"free notes to be placed on a point on the map, can be related to field visits or prepared in the lab"

@@ -7,7 +7,7 @@ import MNMDatabaseToolbox as DTB
 
 restore_dev = True
 restore_staging = False
-restore_testing = False # tabula rasa; note that it requires `dev` roles but works on `prod` structure
+restore_testing = True # tabula rasa; note that it requires `dev` roles but works on `prod` structure
 
 base_folder = DTB.PL.Path(".")
 DTB.ODStoCSVs(base_folder/"mnmsurfdb_dev_structure.ods", base_folder/"mnmsurfdb_dev_structure")

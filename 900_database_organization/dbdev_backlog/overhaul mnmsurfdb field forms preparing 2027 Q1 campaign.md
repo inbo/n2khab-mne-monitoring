@@ -21,6 +21,7 @@ Preparing an intense winter campaign, we overhauled these forms.
 #NDT has previously collected feedback from all stakeholders, and suggested changes on [[timeline/2026-11-25|2026-11-25]].
 
 # Implementation Steps
+
 ## broader cleanup
 
 Some excess fields had become obsolete shortly after inauguration of this database. 
@@ -70,6 +71,7 @@ SELECT * FROM "archive"."ObsoleteObservations2026Q4"
 Because these were only two locations,
 I hand-edited the field forms in QGIS.
 
+
 ### Drop Tables
 
 ```sql
@@ -79,8 +81,94 @@ DROP TABLE IF EXISTS "inbound"."AquaBioObservations";
 DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 ```
 
+## Create New Structural Elements
+### task progression
+... and rename the most urgent ones
 
-## Data Uniformity
+> [!note] goal
+> get all structure in place for finalizing field forms
+> remove excess fields later
+
+(careful prep and feedback with #NDT, see [[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation|chat protocols]]).
+
+
++ there is a text description of changes to the current forms
+	+ "Veldformulier 2027" / google drive
+	+ these refer to the QGIS forms, i.e. indirectly coupled to the database
+
+Overhaul steps:
++ [x] preparations: rough cleanup in unaffected tables
++ [x] create a "diff": spreadsheet of existing/new fields, mark changes
++ [x] add novel fields / rename
++ [ ] (spotlight) rename #SampleContextObservations to #UnitObservations
+	+ [x] rename table with `ALTER TABLE...`
+	+ [x] rename pk column name
+	+ [ ] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
+	+ [x] adjust views
+	+ [x] adjust all scripts
+	+ [x] create redirecting view
+	+ [ ] check for QGIS layers which connect directly
++ [x] change data type of `float_layer` to `boolean` --> checked that column was empty
++ [ ] adjust #mnmsurfdb #FieldWork view 
++ [ ] adjust QGIS
++ [ ] migrate data / continuity: cleanup and move existing data points
++ [ ] prune: remove excess fields
+
+
+Further data migration:
++ [x] after first huge block of column creations (see above)
++ [ ] adjust QGIS and QField on `-staging`
+
++ [ ] [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
++ [ ] move data from `submers_coverage` and `submers_pvi` to `_sp` equivalents; consider copying over other fields
++ [ ] move `perturbation` and `weather` to their own tabs --> more attention
+
+### QGIS Adjustments
+
+#OZM require a testing version for exploring all the changes.
+
+We work on the #testing mirror.
++ Data is "dump-restore" moved from `-staging`  (where the latest changes live) to `-testing`
+	+ ```sh
+	  pg_dump -U <user> -h <host> -p <port> -d mnmsurfdb_staging -N tiger -N public -c >/tmp/mnmsurfdb_db_test.txt
+      nvim /tmp/mnmsurfdb_db_test.txt # replace admin user to the testing admin
+      psql -U yoda -h <host> -p <port> -d mnmsurfdb_testing -W </tmp/mnmsurfdb_db_test.txt
+      ```
+
+The QGIS layers must be redirected to the testing mirror in a COPY of the fieldwork project.
++ using a self-compiled version of the [outdated `changeDataSource` Plugin](https://plugins.qgis.org/plugins/changeDataSource/#plugin-versions)
++ adjust connection string of `SampleContextObservations` ( now #UnitObservations )
+```qgis
+dbname='mnmsurfdb_testing' host=<host> port=<port> authcfg=mnmuser key='unitobservation_id' srid=31370 type=Point checkPrimaryKeyUnicity='0' table="inbound"."UnitObservations" (wkb_geometry)
+```
++ also adjust the project name in "Properties"
++ Planning Permissions: testers may plan field visits themselves
+	+ `GRANT UPDATE ON "outbound"."FieldCalendars" TO  viewer_mnmdb;`
+	+ `GRANT UPDATE ON  "outbound"."FieldworkPlanning"  TO  viewer_mnmdb;`
++ copy latest forms for `FieldworkPlanning` to the regular `FieldWork` project so that they can plan in-project
+	+ adjust value relation columns to the right tables
+
+Then work through the field forms and adjust them.
++ #FieldWork forms
++ Planning: add control for conditional season visibility
+Finally, test for myself.
+
+## Vegetation Class Dropdown - OBSOLETE
+
++ create table with dropdown categories
+	+ `"metadata"."DropdownClasses"` #DropdownClasses
+	+ insert data for vegetation class (stored directly in [[locations/structure sheets|structure sheets]])
++ access via view, to allow later decoupling of fields
+	+ `"inbound"."VegetationCoverageDropdown"`
+
+> [!note] OBSOLETE
+> As discussed with #NDT we will switch to using percentages.
+> Values are continuous, whereas classes lose information due to binning.
+> Percentages might be harder to estimate in the field, but we acknowledge that there is an error margin.
+>
+> For the moment,  out of time constraint and anticipation, this table and view are retained for future exaptation.
+
+## TODO Data Uniformity
 There was a mix of using percentages and classes, which might be user-dependent.
 e.g. 
 ```sql
@@ -88,3 +176,7 @@ SELECT DISTINCT log_user, shading FROM "inbound"."SampleContextObservations";
 ```
 
 Those must be homogenized asap.
+
+## chat protocols
+
+[[archive/overhaul mnmsurfdb field forms 2027Q1 changes chat documentation]]
