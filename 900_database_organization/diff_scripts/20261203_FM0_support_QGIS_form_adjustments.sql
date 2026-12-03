@@ -9,16 +9,20 @@ BEGIN;
 
 -- view depends on changes
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
+DROP VIEW IF EXISTS "inbound"."AllVisits" CASCADE;
 
+-- check
+-- SELECT pg_typeof(float_layer)::varchar = 'boolean'
+-- FROM "inbound"."LenticVisits";
 
 -- convert data type
 ALTER TABLE "inbound"."LenticVisits"
 ALTER COLUMN float_layer TYPE boolean
-USING (CASE WHEN float_layer IS FALSE THEN FALSE ELSE float_layer IS NOT NULL END)::boolean
+USING float_layer IS NOT NULL
 ;
 ALTER TABLE "inbound"."LoticVisits"
 ALTER COLUMN float_layer TYPE boolean
-USING (CASE WHEN float_layer IS FALSE THEN FALSE ELSE float_layer IS NOT NULL END)::boolean
+USING float_layer IS NOT NULL
 ;
 
 
@@ -27,7 +31,6 @@ USING (CASE WHEN float_layer IS FALSE THEN FALSE ELSE float_layer IS NOT NULL EN
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  VISIT.stratums,
   VISIT.stratums AS strata,
   VISIT.stratums AS stratum,
   VISIT.activity_group_id,
@@ -296,7 +299,6 @@ WHERE TRUE
 ;
 
 
--- https://stackoverflow.com/q/44005446
 DROP RULE IF EXISTS FieldWork_upd0 ON "inbound"."FieldWork";
 CREATE RULE FieldWork_upd0 AS
 ON UPDATE TO "inbound"."FieldWork"
@@ -361,7 +363,6 @@ DO ALSO
    AND lenticvisit_id IS NOT NULL
 ;
 
--- TODO
 DROP RULE IF EXISTS FieldWork_upd_LOTIC ON "inbound"."FieldWork";
 CREATE RULE FieldWork_upd_LOTIC AS
 ON UPDATE TO "inbound"."FieldWork"
@@ -440,7 +441,6 @@ DO ALSO
  )
 ;
 
--- ISSUE: OLD.scobs_id is still NULL thus the update does not get called
 
 DROP RULE IF EXISTS fieldwork_upd_UOBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_upd_UOBS AS
@@ -653,8 +653,6 @@ GRANT SELECT ON  "inbound"."FieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."FieldWork"  TO  user_surfdb;
 
 
-
--- DROP VIEW IF EXISTS  "inbound"."MyFieldWork" ;
 CREATE OR REPLACE VIEW "inbound"."MyFieldWork" AS
 SELECT * FROM "inbound"."FieldWork"
 WHERE teammember_assigned IN (
@@ -668,5 +666,25 @@ WHERE teammember_assigned IN (
 
 GRANT SELECT ON  "inbound"."MyFieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."MyFieldWork"  TO  user_surfdb;
+
+
+-- also restore AllVisits
+CREATE VIEW "inbound"."AllVisits" AS
+SELECT *
+FROM ONLY "inbound"."Visits"
+NATURAL FULL JOIN "inbound"."LenticVisits"
+NATURAL FULL JOIN "inbound"."LoticVisits"
+NATURAL FULL JOIN "inbound"."OtherVisits"
+ORDER BY visit_id ASC
+;
+
+
+CREATE RULE AllVisits_upd0 AS
+ON UPDATE TO "inbound"."AllVisits"
+DO INSTEAD NOTHING;
+
+
+GRANT SELECT ON  "inbound"."AllVisits"  TO  viewer_mnmdb;
+
 
 COMMIT;

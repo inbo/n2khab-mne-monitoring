@@ -6,7 +6,6 @@ DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  VISIT.stratums,
   VISIT.stratums AS strata,
   VISIT.stratums AS stratum,
   VISIT.activity_group_id,
