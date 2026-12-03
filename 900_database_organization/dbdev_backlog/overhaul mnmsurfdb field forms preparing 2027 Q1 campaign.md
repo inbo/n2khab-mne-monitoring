@@ -117,7 +117,9 @@ Overhaul steps:
 
 Further data migration:
 + [x] after first huge block of column creations (see above)
-+ [ ] adjust QGIS and QField on `-staging`
++ [ ] adjust QGIS and QField on `-testing`
++ [ ] checkbox "watercrassula"
++ [ ] dropdown `weinig/matig/veel` for `organic_material`
 
 + [ ] [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
 + [ ] move data from `submers_coverage` and `submers_pvi` to `_sp` equivalents; consider copying over other fields
