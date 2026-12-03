@@ -6,8 +6,8 @@ DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  VISIT.stratums AS strata,
-  VISIT.stratums AS stratum,
+  ARRAY_TO_STRING(VISIT.stratums, ',')::varchar AS strata,
+  ARRAY_TO_STRING(VISIT.stratums, ',')::varchar AS stratum,
   VISIT.activity_group_id,
   CAL.activity_rank,
   CAL.date_suggested AS date_start,
