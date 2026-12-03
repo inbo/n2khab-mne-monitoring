@@ -124,6 +124,31 @@ Further data migration:
 
 ### QGIS Adjustments
 
+#OZM require a testing version for exploring all the changes.
+
+We work on the #testing mirror.
++ Data is "dump-restore" moved from `-staging`  (where the latest changes live) to `-testing`
+	+ ```sh
+	  pg_dump -U <user> -h <host> -p <port> -d mnmsurfdb_staging -N tiger -N public -c >/tmp/mnmsurfdb_db_test.txt
+      nvim /tmp/mnmsurfdb_db_test.txt # replace admin user to the testing admin
+      psql -U yoda -h <host> -p <port> -d mnmsurfdb_testing -W </tmp/mnmsurfdb_db_test.txt
+      ```
+
+The QGIS layers must be redirected to the testing mirror in a COPY of the fieldwork project.
++ using a self-compiled version of the [outdated `changeDataSource` Plugin](https://plugins.qgis.org/plugins/changeDataSource/#plugin-versions)
++ adjust connection string of `SampleContextObservations` ( now #UnitObservations )
+```qgis
+dbname='mnmsurfdb_testing' host=<host> port=<port> authcfg=mnmuser key='unitobservation_id' srid=31370 type=Point checkPrimaryKeyUnicity='0' table="inbound"."UnitObservations" (wkb_geometry)
+```
++ also adjust the project name in "Properties"
++ Planning Permissions: testers may plan field visits themselves
+	+ `GRANT UPDATE ON "outbound"."FieldCalendars" TO  viewer_mnmdb;`
+	+ `GRANT UPDATE ON  "outbound"."FieldworkPlanning"  TO  viewer_mnmdb;`
++ copy latest forms for `FieldworkPlanning` to the regular `FieldWork` project so that they can plan in-project
+	+ adjust value relation columns to the right tables
+
+Then work through the field forms and adjust them.
+Finally, test for myself.
 
 ## Vegetation Class Dropdown - OBSOLETE
 
