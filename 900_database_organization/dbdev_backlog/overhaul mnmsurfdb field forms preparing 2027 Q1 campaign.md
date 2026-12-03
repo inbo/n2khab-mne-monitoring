@@ -108,6 +108,7 @@ Overhaul steps:
 	+ [x] adjust all scripts
 	+ [x] create redirecting view
 	+ [ ] check for QGIS layers which connect directly
++ [x] change data type of `float_layer` to `boolean` --> checked that column was empty
 + [ ] adjust #mnmsurfdb #FieldWork view 
 + [ ] adjust QGIS
 + [ ] migrate data / continuity: cleanup and move existing data points
@@ -148,6 +149,8 @@ dbname='mnmsurfdb_testing' host=<host> port=<port> authcfg=mnmuser key='unitobse
 	+ adjust value relation columns to the right tables
 
 Then work through the field forms and adjust them.
++ #FieldWork forms
++ Planning: add control for conditional season visibility
 Finally, test for myself.
 
 ## Vegetation Class Dropdown - OBSOLETE
