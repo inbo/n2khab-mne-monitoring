@@ -5,7 +5,6 @@ coverage_rate_unit,int,False,NULL,False,False,,CHECK (coverage_rate_unit >= 0),,
 emergents_unit,int,False,NULL,False,False,,CHECK (emergents_unit >= 0),,horizontal projection of ground-rooted plants which emerge from the water surface,plas,emergente @PLAS (%),
 float_nymphaeids_unit,int,False,NULL,False,False,,CHECK (float_nymphaeids_unit >= 0),,"coverage rate with floating parts of rooted plants (Nymphaeaceae, e.g. Nymphaea, Nuphar); horizontal surface / percent",plas,nymphaeide @PLAS (%),
 float_pleustophytes_unit,int,False,NULL,False,False,,CHECK (float_pleustophytes_unit >= 0),,"coverage rate with floating plants (e.g. Lemnoidae, Stratiotes); horizontal surface / percent",plas,pleustophyten @PLAS (%),
-metaphyton_unit,int,False,NULL,False,False,,CHECK (metaphyton_unit >= 0),,water column coverage rate (percentage) of metaphytic filamentous algae,plas,metaphyton @PLAS (%),
 chlorophytae_notes_unit,varchar,False,NULL,False,False,,,,specification of chlorophyll-bearers water and expected effect on sample,plas,specificatie phytae,rename: was chlorophytae_specification; conditional visibility
 organic_material,varchar,False,NULL,False,False,,,,"(weinig, matig, veel) rough estimate of organic input load",plas,DPM (grof organisch materiaal),
 shading,int,False,NULL,False,False,,,,"percantage shading of the water surface (estimated, noon)",plas,beschaduwing (%),
@@ -16,3 +15,4 @@ seep_influence,varchar,False,NULL,False,False,,,,"(niet, iriserende film, roestb
 leaf_deposition,int,False,NULL,False,False,,,,share of watersurface which is straight under tree branches to indicate influence of leaf deposition,,bladinval (%),phase-out 2027Q1 overhaul
 submers_coverage,int,False,NULL,False,False,,CHECK (submers_coverage >= 0),,coverage with submersive plants,,submerse vegetatie (bedekking %),phase-out 2027Q1 overhaul
 submers_pvi,int,False,NULL,False,False,,CHECK (submers_pvi >= 0),,"submersive plant infestation (vertical projection), in percent",,submerse vegetatie (PVI),phase-out 2027Q1 overhaul
+metaphyton_unit,int,False,NULL,False,False,,CHECK (metaphyton_unit >= 0),,water column coverage rate (percentage) of metaphytic filamentous algae,plas,metaphyton @PLAS (%),

@@ -3,27 +3,31 @@ lenticvisit_id,int,True,,True,True,,,,"technical index (extra, on top of visit_i
 equipment,varchar,False,NULL,False,False,,,,"(wadend, schepstok) - sampling equipment (wading, scoop stick)",staalname,monstername apparatuur,
 chlorophytae_presence_sp,boolean,False,NULL,False,False,,,,"presence of vegetation, metaphyton and/or float at the sample point",staalname,aanwezigheid vegetatie/metaphyton/drijflaag (2m),"infer from outdated `open_water`, `phytoplankton`, and `float_layer`"
 coverage_rate_sp,integer,False,NULL,False,False,,CHECK (coverage_rate_sp >= 0),,coverage rate at sampling point,staalname,bedekking @SP (%),conditional visibility
-submerged_pvi_sp,integer,False,NULL,False,False,,CHECK (submerged_pvi_sp >= 0),,"submerged vegetation, Percentage of Volume Inhabited",staalname,submers @SP (%),conditional visibility
+submerged_coverage_sp,integer,False,NULL,False,False,,CHECK (submerged_coverage_sp >= 0),,coverage with submersive plants,staalname,submerse bedekking @SP (%),conditional visibility
+submerged_pvi_sp,integer,False,NULL,False,False,,CHECK (submerged_pvi_sp >= 0),,"submerged vegetation, Percentage of Volume Inhabited",staalname,submerse PVI @SP (%),conditional visibility
 emergents_sp,integer,False,NULL,False,False,,CHECK (emergents_sp >= 0),,emergent vegetation (percent coverage),staalname,emergente @SP (%),conditional visibility
 float_nymphaeids_sp,integer,False,NULL,False,False,,CHECK (float_nymphaeids_sp >= 0),,"nymphaeids (rooted floating plants, percent coverage)",staalname,nymphaeide @SP (%),conditional visibility
 float_pleustophytes_sp,integer,False,NULL,False,False,,CHECK (float_pleustophytes_sp >= 0),,"pleustophytes (free-floating plants, percent coverage)",staalname,pleustophyten @SP (%),conditional visibility
 metaphyton_sp,integer,False,NULL,False,False,,CHECK (metaphyton_sp >= 0),,"metaphyton (metaphytic filamentous algae, percent coverage)",staalname,metaphyton @SP (%),conditional visibility
 chlorophytae_notes_sp,varchar,False,NULL,False,False,,,,specification of non-open water and expected effect on sample,staalname,specificatie phytae @SP,rename: was chlorophytae_specification in view; conditional visibility
-float_layer,varchar,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point,staalname,drijflaag (2m),
-waterdepth_samplingpoint_cm,double precision,False,NULL,False,False,,CHECK (waterdepth_samplingpoint_cm >= 0),,the current depth of the water body at the sampling point,staalname,waterdiepte staalnamepunt (cm),
+float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point,staalname,drijflaag (2m),
+waterdepth_samplingpoint_cm,double precision,False,NULL,False,False,,CHECK (waterdepth_samplingpoint_cm >= 0),,the current depth of the water body at the sampling point,staalname,waterdiepte @SP (cm),
 secchi_depth_cm,double precision,False,NULL,False,False,,CHECK (secchi_depth_cm >= 0),,"the depth at which a monochrome radially patterned disc is visually perceivable, with the tools of Angelo Secchi (1865)",staalname,Secchidiepte (cm),
 clear_to_bottom,boolean,False,NULL,False,False,,,,all clear: whether Secchi depth equals water depth at sampling point,staalname,bodem zichtbaar,
 sludge_thickness,double precision,False,NULL,False,False,,CHECK (sludge_thickness >= 0),,sludge layer thickness in centimeters,staalname,sliblaag dikte,
 waterlevel_elevation_mtaw,double precision,False,NULL,False,False,,,,elevation of the water level (mTAW),staalname,waterpeil (mTAW),
-issue_waterlevel_accuracy,boolean,True,0,False,False,,,,indicate problems with the accuracy of RTK waterlevel measurements,staalname,nauwkeurigheid trimble onvoldoende,
+shading,integer,False,NULL,False,False,,,,"percantage shading of the water surface (estimated, noon)",plas,beschaduwing (%),
+hemispheric_photo,varchar,False,NULL,False,False,,,,hemispheric photo to estimate aerial situation of the sample unit,plas,hemisferische foto,attachment (img); conditional visibility?
+issue_waterlevel_accuracy,boolean,True,0,False,False,,,,indicate problems with the accuracy of RTK waterlevel measurements,staalname,nauwkeurigheid waterpeil onvoldoende,
 ice_layer_is_present,boolean,True,0,False,False,,,,flag occasions where an ice layer was encountered,staalname,ijslaag aanwezig,
 sample_notes,text,False,NULL,False,False,,,,misc notes on hydrological parameters,sample,extra opmerkingen,
 project_code,varchar,False,NULL,False,False,,,,LIMS project code of this sample,sample,LIMS projectcode,
 recipient_code,varchar,False,NULL,False,False,,,,LIMS recipient code of this sample,sample,LIMS staalcode,
 sample_contamination,boolean,True,0,False,False,,,,"(waar/onwaar) - whether the sample is contaminated, i.e. not free of dirt particles",sample,staal niet zuiver,
 sample_contamination_reason,varchar,False,NULL,False,False,,,,reason / character of the sample contamination,sample,reden onzuiverheid,conditional visibility
+noteworthy_color_or_smell,varchar,False,NULL,False,False,,,,"remarkably good or bad color, smell, or taste of the water",sample,kleur of geur (opvallend),conditional visibility
+other_plankton,varchar,False,NULL,False,False,,,,"other floating stuff: zooplankton, macro-invertebrates, weird phytoplankton, whales",sample,"andere drijvende (ZP, MI, ...)",conditional visibility
 sneller_cm,double precision,False,NULL,False,False,,,,visibility depth of a small Secchi disc in a gray PVC tube filled with sample water,sample,Sneller,
-noteworthy_color_or_smell,varchar,False,NULL,False,False,,,,"remarkably good or bad color, smell, or taste of the water",sample,kleur of geur (opvallend),
 xphoto_sample,varchar,False,NULL,False,False,,,,extra photo of the sample water in a bucket,sample,extra foto staal,
 watertemperature_celsius,double precision,False,NULL,False,False,,CHECK (watertemperature_celsius >= -273.15),,water temperature at the sampling spot,obsolete,T (°C),phase-out 2027Q1 overhaul
 sample_ph,double precision,False,NULL,False,False,,,,-log10([H+]),obsolete,pH,phase-out 2027Q1 overhaul
