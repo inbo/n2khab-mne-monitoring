@@ -52,6 +52,7 @@ SELECT
    VISIT.chlorophytae_presence_sp,
     VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
     VISIT.coverage_rate_sp,
+    VISIT.submerged_coverage_sp,
     VISIT.submerged_pvi_sp,
     VISIT.emergents_sp,
     VISIT.float_nymphaeids_sp,
@@ -65,6 +66,8 @@ SELECT
   VISIT.clear_to_bottom,
   VISIT.sludge_thickness,
   VISIT.waterlevel_elevation_mtaw,
+    VISIT.shading,
+    VISIT.hemispheric_photo,
     VISIT.issue_waterlevel_accuracy,
     VISIT.ice_layer_is_present,
   VISIT.sample_notes,
@@ -74,6 +77,7 @@ SELECT
   VISIT.sample_contamination_reason,
   VISIT.sneller_cm,
     VISIT.noteworthy_color_or_smell,
+    VISIT.other_plankton,
   VISIT.xphoto_sample,
   VISIT.meandering,
   VISIT.flowvel,
@@ -94,8 +98,6 @@ SELECT
     UOBS.metaphyton_unit,
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
-  UOBS.shading,
-    UOBS.hemispheric_photo,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -130,24 +132,6 @@ SELECT
   MOBS.precipitation_intensity,
   MOBS.overcast,
   MOBS.wind,
-    VISIT.watertemperature_celsius,
-    VISIT.sample_ph,
-    VISIT.electric_conductivity_mus_cm,
-    VISIT.dissolved_oxygen_mg_l,
-    VISIT.dissolved_oxygen_percent,
-    VISIT.color,
-    VISIT.smell,
-    VISIT.zooplankton,
-    VISIT.macroinvertebrates,
-    UOBS.max_depth_cm,
-    UOBS.connectivity,
-    UOBS.seep_influence,
-    UOBS.leaf_deposition,
-    UOBS.submers_coverage,
-    UOBS.submers_pvi,
-    MOBS.prior_48h,
-    MOBS.airtemperature_celsius,
-  MOBS.ice_layer_cm,
   CASE WHEN
       (VISIT.issues IS TRUE)
     THEN 'issues'
@@ -312,6 +296,7 @@ DO ALSO
   equipment = NEW.equipment,
    chlorophytae_presence_sp = NEW.chlorophytae_presence_sp,
     coverage_rate_sp = NEW.coverage_rate_sp,
+    submerged_coverage_sp = NEW.submerged_coverage_sp,
     submerged_pvi_sp = NEW.submerged_pvi_sp,
     emergents_sp = NEW.emergents_sp,
     float_nymphaeids_sp = NEW.float_nymphaeids_sp,
@@ -324,6 +309,8 @@ DO ALSO
   clear_to_bottom = NEW.clear_to_bottom,
   sludge_thickness = NEW.sludge_thickness,
   waterlevel_elevation_mtaw = NEW.waterlevel_elevation_mtaw,
+    shading = NEW.shading,
+    hemispheric_photo = NEW.hemispheric_photo,
     issue_waterlevel_accuracy = NEW.issue_waterlevel_accuracy,
     ice_layer_is_present = NEW.ice_layer_is_present,
   sample_notes = NEW.sample_notes,
@@ -332,7 +319,8 @@ DO ALSO
   sample_contamination = NEW.sample_contamination,
   sample_contamination_reason = NEW.sample_contamination_reason,
   sneller_cm = NEW.sneller_cm,
-  noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+    noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+    other_plankton = NEW.other_plankton,
     xphoto_sample = NEW.xphoto_sample
  WHERE lenticvisit_id = OLD.lenticvisit_id
    AND visit_id = OLD.visit_id
@@ -389,11 +377,8 @@ DO ALSO
   emergents_unit,
   float_nymphaeids_unit,
   float_pleustophytes_unit,
-  metaphyton_unit,
     chlorophytae_notes_unit,
-  organic_material,
-  shading,
-    hemispheric_photo
+  organic_material
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -410,11 +395,8 @@ DO ALSO
    NEW.emergents_unit,
    NEW.float_nymphaeids_unit,
    NEW.float_pleustophytes_unit,
-   NEW.metaphyton_unit,
     NEW.chlorophytae_notes_unit,
-  NEW.organic_material,
-  NEW.shading,
-    NEW.hemispheric_photo
+  NEW.organic_material
  )
 ;
 
@@ -434,11 +416,8 @@ DO ALSO
   emergents_unit = NEW.emergents_unit,
   float_nymphaeids_unit = NEW.float_nymphaeids_unit,
   float_pleustophytes_unit = NEW.float_pleustophytes_unit,
-  metaphyton_unit = NEW.metaphyton_unit,
   chlorophytae_notes_unit = NEW.chlorophytae_notes_unit,
-  organic_material = NEW.organic_material,
-  shading = NEW.shading,
-  hemispheric_photo = NEW.hemispheric_photo
+  organic_material = NEW.organic_material
 WHERE
   unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address
@@ -570,15 +549,10 @@ DO ALSO
   notes,
   alert,
   photo,
-  prior_48h,
   exceptional,
   precipitation,
   precipitation_specify,
-  precipitation_intensity,
-  overcast,
-  airtemperature_celsius,
-  wind,
-  ice_layer_cm
+  precipitation_intensity
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -590,15 +564,10 @@ DO ALSO
   NEW.meteo_notes,
   NEW.meteo_alert,
   NEW.meteo_photo,
-  NEW.prior_48h,
   NEW.exceptional,
   NEW.precipitation,
   NEW.precipitation_specify,
-  NEW.precipitation_intensity,
-  NEW.overcast,
-  NEW.airtemperature_celsius,
-  NEW.wind,
-  NEW.ice_layer_cm
+  NEW.precipitation_intensity
  )
 ;
 

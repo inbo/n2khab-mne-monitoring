@@ -155,6 +155,50 @@ Then work through the field forms and adjust them.
 + Planning: add control for conditional season visibility
 Finally, test for myself.
 
+## [[timeline/2026-12-04|2026-12-04]] Meeting *post-hoc* Adjustments
+
++ remove NOT NULL from "inbound"."Observations"."alert" -> would crash QGIS because `alert` not front up any more
+	+ ```sql
+	  ALTER TABLE "inbound"."Observations" ALTER COLUMN alert DROP NOT NULL;
+	  ```
+	  
++ live demo errors in QGIS were because no "teammember_id" was selected by user (me) -> set NOT NULL constraint in QGIS for visual cue.
+
++ Map layer "veldwerkplanning" can be used exceptionally to activate your own locations.
+  + permissions were okay -> QGIS bug?
+  + I had to re-create the "veldwerkplanning"; now editing it will work (on `testing` mirror).
+
++ `show_vegetation_period_forms`:
+  + [X] rename to "lente-/zomeractiviteit"
+  + [X] ensure summer visits are ON
+    + ```sql
+       UPDATE "inbound"."LenticVisits"
+       SET show_vegetation_period_forms = TRUE
+       WHERE date_start >= '2027-04-01'
+       AND date_start < '2027-11-01'
+       ;
+      ```
+
++ Set geoid for "inmeten hoogte" / `ElevationPoints`
+  + is now Oostend Height
+
++ specify that float layer is non-veggie
++ Chlorophytae @SP only visible in summer
++ remove "metaphyton @PLAS"
++ photos in Observations ("poel/verstoringen/weer") are now labeled "optioneel"
+
++ "shading" and "hemispheric photo"
+  + moved to "LenticVisits" -> sampling tab
+  + are now summer extras
+  + "ijslaag" only shown in winter
+
++ additional fields
+  + [x] Chlorophytae at sampling point // `LenticVisits.submerged_coverage`
+  + [x] sample_contamination block in LenticVisits // `other_plankton`
+  + [x] ++ shading
+  + [x] ++ hemispheric_photo
+
+
 ## Vegetation Class Dropdown - OBSOLETE
 
 + create table with dropdown categories
@@ -178,6 +222,16 @@ SELECT DISTINCT log_user, shading FROM "inbound"."SampleContextObservations";
 ```
 
 Those must be homogenized asap.
+
+
++ TODO sampling points
+  + [ ] move data from "staalname effectief" (SamplingPoints) -> "staalname doelpunten" (TargetPoints)
+
++ TODO Protocol:
+  + [ ] filter SPPs
+  + [ ] add new ones and dummies
+  + [ ] make sure default selection works
+
 
 ## chat protocols
 

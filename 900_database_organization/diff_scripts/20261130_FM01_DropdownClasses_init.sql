@@ -17,7 +17,7 @@ COMMENT ON COLUMN "metadata"."DropdownClasses".dropdownclass_id IS E'dropdown cl
 ALTER TABLE "metadata"."DropdownClasses" ADD COLUMN table_reference varchar;
 COMMENT ON COLUMN "metadata"."DropdownClasses".table_reference IS E'filtering in views: for which table/view are this particular subset of dropdown options';
 
-ALTER TABLE "metadata"."DropdownClasses" ADD COLUMN option_nr int NOT NULL CHECK (option_nr > 0);
+ALTER TABLE "metadata"."DropdownClasses" ADD COLUMN option_nr int NOT NULL CHECK (option_nr >= 0);
 COMMENT ON COLUMN "metadata"."DropdownClasses".option_nr IS E'ordering and referencing selections in a list';
 
 ALTER TABLE "metadata"."DropdownClasses" ADD COLUMN label varchar NOT NULL;
