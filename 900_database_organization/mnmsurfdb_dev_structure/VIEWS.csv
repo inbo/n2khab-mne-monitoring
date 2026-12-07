@@ -1064,3 +1064,9 @@ inbound,VisitsUnnested,"SELECT
 FROM ""inbound"".""Visits""
 ;
 ",,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",optional unnested view of Visits,0
+inbound,DPMClassDropdown,"SELECT *
+FROM ""metadata"".""DropdownClasses""
+WHERE table_reference = 'DPMClassDropdown'
+ORDER BY option_nr ASC
+;
+",,"viewer_mnmdb, tester_mnmdb",,"offer dropdown options for DPM Class (organic material): weinig, matig, veel.",0

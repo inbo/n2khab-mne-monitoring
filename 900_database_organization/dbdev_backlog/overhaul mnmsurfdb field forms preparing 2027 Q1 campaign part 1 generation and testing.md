@@ -202,13 +202,37 @@ Finally, test for myself.
 
 
 -------
-## Vegetation Class Dropdown - OBSOLETE
+##  Enabling Drop-Down fields in #QField via #DropdownClasses
 
-+ create table with dropdown categories
-	+ `"metadata"."DropdownClasses"` #DropdownClasses
-	+ insert data for vegetation class (stored directly in [[locations/structure sheets|structure sheets]])
-+ access via view, to allow later decoupling of fields
-	+ `"inbound"."VegetationCoverageDropdown"`
+### General Considerations and Constraints for Handling of Dropdowns
+
+> [!note] Necessity #mnmsurfdb 
+> For work on surface water, many fields are supposed to be consistently filled with a given set of valid categories.
+> Dropdowns are the ideal widget for these fields.
+> 
+> QGIS can theoretically handle dropdowns which are directly stored in the forms, i.e. by providing a list of valid options directly in #QGIS.
+> However, according to my latest tests, those do not transfer to #QField.
+>
+> The only variant which *did* work for dropdowns are `Value Relation` form fields, which are thus used as a workaround.
+> Value relation types require a lookup table present somewhere in the project.
+
+
+create table with dropdown categories
++ `"metadata"."DropdownClasses"` #DropdownClasses
++ access via views, to allow later decoupling of fields
++ data stored alongside table definition in [[structure sheets]]
+
+To discuss: whether and how these are stored in tables.
++ option 1: one table per dropdown --> potentially leads to many small scattered tables which inflate the structure sheets.
++ option 2 (currently preferred by #FM): one general table with all dropdown categories; views which filter these per field.
+
+Option 2 was implemented under the time pressure of this present feature dev; strategy might well be changed later in favor of individual tables.
+
+### Vegetation Class Dropdown - OBSOLETE
+
+based on #DropdownClasses 
++ insert data for vegetation class (stored directly in [[locations/structure sheets|structure sheets]])
++ `"inbound"."VegetationCoverageDropdown"`
 
 > [!note] OBSOLETE
 > As discussed with #NDT we will switch to using percentages.
@@ -216,3 +240,29 @@ Finally, test for myself.
 > Percentages might be harder to estimate in the field, but we acknowledge that there is an error margin.
 >
 > For the moment,  out of time constraint and anticipation, this table and view are retained for future exaptation.
+
+
+### Dropdown for DPM / Organic Material
+
+In #UnitObservations , the field `organic_material` classifies DPM (Decomposable Plant Material).
+
+This is added via #DropdownClasses, filtered by the #view #DPMClassDropdown:
+
+```sql
+INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label) VALUES
+('DPMClassDropdown', 1, 'weinig'),
+('DPMClassDropdown', 2, 'matig'),
+('DPMClassDropdown', 3, 'veel')
+;
+
+DROP VIEW IF EXISTS "inbound"."DPMClassDropdown" CASCADE;
+CREATE VIEW "inbound"."DPMClassDropdown" AS
+SELECT *
+FROM "metadata"."DropdownClasses"
+WHERE table_reference = 'DPMClassDropdown'
+ORDER BY option_nr ASC
+;
+
+GRANT SELECT ON  "inbound"."DPMClassDropdown"  TO  viewer_mnmdb;
+
+```
