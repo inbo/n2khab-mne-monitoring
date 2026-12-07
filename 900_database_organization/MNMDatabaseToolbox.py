@@ -315,6 +315,8 @@ def GetGeometryString(schema, table, geometry_type, crs = "31370", dims = "2"):
 def ColumnString(schema, table, fieldname, params, no_pk = False):
     # concatenate field creation string
 
+    # print(schema, table, fieldname) # <- DEBUGGING
+
     # the basis: ADD COLUMN
     field_creation = f"""ALTER TABLE "{schema}"."{table}" ADD COLUMN """
 

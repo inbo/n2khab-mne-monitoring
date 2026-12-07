@@ -119,9 +119,11 @@ Overhaul steps:
 Further data migration:
 + [x] after first huge block of column creations (see above)
 + [x] adjust QGIS and QField on `-testing`
-+ [ ] checkbox "watercrassula"
++ [ ] [[checkbox to flag watercrassula presence in aquatic units shared over all databases]]
 + [x] dropdown `weinig/matig/veel` for `organic_material`
 + [x] move `perturbation` and `weather` to their own tabs --> more attention
+
++ [ ] store style files
 
 To follow up:
 - [[issue xphoto_sample in mnmsurfdb LenticVisits was missing from update rules and never saved]]
