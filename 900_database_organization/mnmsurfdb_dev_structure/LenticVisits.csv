@@ -10,7 +10,7 @@ float_nymphaeids_sp,integer,False,NULL,False,False,,CHECK (float_nymphaeids_sp >
 float_pleustophytes_sp,integer,False,NULL,False,False,,CHECK (float_pleustophytes_sp >= 0),,"pleustophytes (free-floating plants, percent coverage)",staalname,pleustophyten @SP (%),conditional visibility
 metaphyton_sp,integer,False,NULL,False,False,,CHECK (metaphyton_sp >= 0),,"metaphyton (metaphytic filamentous algae, percent coverage)",staalname,metaphyton @SP (%),conditional visibility
 chlorophytae_notes_sp,varchar,False,NULL,False,False,,,,specification of non-open water and expected effect on sample,staalname,specificatie phytae @SP,rename: was chlorophytae_specification in view; conditional visibility
-float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point,staalname,drijflaag (2m),
+float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point,staalname,drijflaag (2m),conditional visibility
 waterdepth_samplingpoint_cm,double precision,False,NULL,False,False,,CHECK (waterdepth_samplingpoint_cm >= 0),,the current depth of the water body at the sampling point,staalname,waterdiepte @SP (cm),
 secchi_depth_cm,double precision,False,NULL,False,False,,CHECK (secchi_depth_cm >= 0),,"the depth at which a monochrome radially patterned disc is visually perceivable, with the tools of Angelo Secchi (1865)",staalname,Secchidiepte (cm),
 clear_to_bottom,boolean,False,NULL,False,False,,,,all clear: whether Secchi depth equals water depth at sampling point,staalname,bodem zichtbaar,
