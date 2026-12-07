@@ -106,7 +106,7 @@ Overhaul steps:
 + [ ] (spotlight) rename #SampleContextObservations to #UnitObservations
 	+ [x] rename table with `ALTER TABLE...`
 	+ [x] rename pk column name
-	+ [ ] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
+	+ [x] explore all constraints with `\d+ "inbound"."SampleContextObservations"` and rename them
 	+ [x] adjust views
 	+ [x] adjust all scripts
 	+ [x] create redirecting view

@@ -19,41 +19,22 @@ SELECT *, unitobservation_id AS samplecontextobservation_id
 FROM "inbound"."UnitObservations";
 
 
-/* POSTPONED
-ALTER INDEX "SampleContextObservations_pkey" RENAME TO "SampleContextObservations_pkey"
-    "Observations_grts_address_check"
-    "SampleContextObservations_coverage_rate_check"
-    "SampleContextObservations_coverage_rate_unit_check"
-    "SampleContextObservations_emergents_check"
-    "SampleContextObservations_emergents_unit_check"
-    "SampleContextObservations_float_nymphaeids_check"
-    "SampleContextObservations_float_nymphaeids_unit_check"
-    "SampleContextObservations_float_pleustophytes_check"
-    "SampleContextObservations_float_pleustophytes_unit_check"
-    "SampleContextObservations_max_depth_cm_check"
-    "SampleContextObservations_metaphyton_check"
-    "SampleContextObservations_metaphyton_unit_check"
-    "SampleContextObservations_submers_coverage_check"
-    "SampleContextObservations_submers_pvi_check"
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_pkey" TO "UnitObservations_pkey";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_coverage_rate_check" TO "UnitObservations_coverage_rate_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_coverage_rate_unit_check" TO "UnitObservations_coverage_rate_unit_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_emergents_check" TO "UnitObservations_emergents_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_emergents_unit_check" TO "UnitObservations_emergents_unit_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_nymphaeids_check" TO "UnitObservations_float_nymphaeids_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_nymphaeids_unit_check" TO "UnitObservations_float_nymphaeids_unit_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_pleustophytes_check" TO "UnitObservations_float_pleustophytes_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_pleustophytes_unit_check" TO "UnitObservations_float_pleustophytes_unit_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_max_depth_cm_check" TO "UnitObservations_max_depth_cm_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_metaphyton_check" TO "UnitObservations_metaphyton_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_metaphyton_unit_check" TO "UnitObservations_metaphyton_unit_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_submers_coverage_check" TO "UnitObservations_submers_coverage_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_submers_pvi_check" TO "UnitObservations_submers_pvi_check";
+ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_samplecontextobservation_id_not_null" TO "UnitObservations_unitobservation_id_not_null";
 
-    "Observations_ogc_fid_not_null"
-    "Observations_observation_id_not_null"
-    "Observations_log_creator_not_null"
-    "Observations_log_creation_not_null"
-    "Observations_log_user_not_null"
-    "Observations_log_update_not_null"
-    "Observations_teammember_id_not_null"
-    "Observations_date_visit_not_null"
-    "Observations_location_not_null"
-    "Observations_alert_not_null"
-    "Observations_is_linked_to_visit_not_null"
-    "SampleContextObservations_samplecontextobservation_id_not_null"
-
-
-Triggers:
-    log_samplecontextobservations BEFORE UPDATE ON inbound."SampleContextObservations" FOR EACH ROW EXECUTE FUNCTION metadata.sync_mod()
-
-*/
 
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
