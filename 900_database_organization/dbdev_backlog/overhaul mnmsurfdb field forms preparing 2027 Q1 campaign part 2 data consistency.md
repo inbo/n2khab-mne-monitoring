@@ -57,16 +57,16 @@ Additionally, the assessment of vegetation composition for water area coverage h
 The following list of fields is affected.
 ```sql
 -- fields still in use for UnitObservations:
-SELECT DISTINCT log_user, coverage_rate_unit FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, emergents_unit FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, float_nymphaeids_unit FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, float_pleustophytes_unit FROM "inbound"."UnitObservations";
+SELECT DISTINCT log_user, coverage_rate_unit FROM "inbound"."UnitObservations" ORDER BY log_user;
+SELECT DISTINCT log_user, emergents_unit FROM "inbound"."UnitObservations"; ORDER BY log_user;
+SELECT DISTINCT log_user, float_nymphaeids_unit FROM "inbound"."UnitObservations"; ORDER BY log_user;
+SELECT DISTINCT log_user, float_pleustophytes_unit FROM "inbound"."UnitObservations"; ORDER BY log_user;
 
 -- fields still hanging in UnitObservations, but moved to LenticVisits:
-SELECT DISTINCT log_user, shading FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, submers_coverage FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, submers_pvi FROM "inbound"."UnitObservations";
-SELECT DISTINCT log_user, metaphyton_unit FROM "inbound"."UnitObservations";
+SELECT DISTINCT log_user, shading FROM "inbound"."UnitObservations"; ORDER BY log_user;
+SELECT DISTINCT log_user, submers_coverage FROM "inbound"."UnitObservations"; ORDER BY log_user;
+SELECT DISTINCT log_user, submers_pvi FROM "inbound"."UnitObservations"; ORDER BY log_user;
+SELECT DISTINCT log_user, metaphyton_unit FROM "inbound"."UnitObservations"; ORDER BY log_user;
 
 -- fields to be archived:
 SELECT DISTINCT max_depth_cm FROM "inbound"."UnitObservations";
@@ -76,4 +76,60 @@ SELECT DISTINCT seep_influence FROM "inbound"."UnitObservations";
 -- specials
 SELECT DISTINCT leaf_deposition FROM "inbound"."UnitObservations";
 -- compare to organic_material
+```
+
+**Example** manipulations:
+
+```sql
+
+-- create translation from classes to percentages
+CREATE TEMP TABLE class_to_percentage(klasse INT, percentage INT);
+INSERT INTO class_to_percentage(klasse, percentage) VALUES 
+(1, 0),
+(2, 13),
+(3, 38),
+(4, 63),
+(5, 87),
+(6, 100)
+;
+
+
+-- class to percentage
+WITH selected_users AS (
+SELECT username FROM "metadata"."TeamMembers"
+WHERE teammember_id IN (17, 18)
+)
+UPDATE "inbound"."UnitObservations" AS UOBS
+SET metaphyton_unit = c2p.percentage
+FROM (SELECT * FROM class_to_percentage) AS c2p
+WHERE log_user IN (SELECT username FROM selected_users)
+  AND UOBS.metaphyton_unit = c2p.klasse
+;
+
+
+-- For some fields, move data to Visits
+UPDATE "inbound"."LenticVisits" AS LVIS
+SET submerged_pvi_sp = OBS.submers_pvi
+FROM (
+SELECT DISTINCT visit_id, submers_pvi FROM "inbound"."UnitObservations"
+) AS OBS
+WHERE OBS.visit_id = LVIS.visit_id
+  AND OBS.visit_id IS NOT NULL
+  AND OBS.submers_pvi IS NOT NULL
+--  AND LVIS.submerged_pvi_sp IS NULL
+;
+
+-- custom adjustment
+-- SELECT DISTINCT organic_material FROM "inbound"."UnitObservations";
+UPDATE "inbound"."UnitObservations"
+SET organic_material =
+ (
+ CASE WHEN organic_material IS NULL THEN '' ELSE organic_material || '; ' END
+ || '[leaf depo: ' || leaf_deposition::varchar || ']'
+)
+WHERE leaf_deposition IS NOT NULL
+  AND leaf_deposition > 0
+  AND organic_material NOT LIKE '%leaf depo%'
+;
+
 ```
