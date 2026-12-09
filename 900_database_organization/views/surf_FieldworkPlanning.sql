@@ -1,25 +1,4 @@
 
--- auto-update "excluded" for disapproved LOCEVALs
-SELECT
-  grts_address,
-  type,
-  type_assessed,
-  type_is_absent,
-  CASE WHEN type_is_absent
-FROM "transfer"."LocationEvaluations"
-WHERE eval_source = "loceval"
-;
-
-SELECT *
-FROM "outbound"."FieldworkPlanning"
-WHERE grts_address = 1012434
-;
-
-SELECT *
-FROM "metadata"."N2kHabStrata"
-;
-
-
 
 BEGIN;
 
@@ -72,6 +51,7 @@ SELECT
   VISIT.teammember_assigned,
   VISIT.date_visit_planned,
   VISIT.preparation_notes,
+  VISIT.show_vegetation_period_forms,
   VISIT.date_visit,
   VISIT.photo,
   VISIT.protocol_id,
@@ -230,7 +210,8 @@ DO ALSO
  SET
   teammember_assigned = NEW.teammember_assigned,
   date_visit_planned = NEW.date_visit_planned,
-  preparation_notes = NEW.preparation_notes
+  preparation_notes = NEW.preparation_notes,
+  show_vegetation_period_forms = NEW.show_vegetation_period_forms
  WHERE visit_id = OLD.visit_id
 ;
 

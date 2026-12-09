@@ -1,148 +1,23 @@
--- SELECT DISTINCT visit_id, count(*) AS n FROM "inbound"."FieldWork" GROUP BY visit_id ORDER BY n DESC;
-
-SELECT DISTINCT
-  grts_address,
-  stratum,
-  date_start,
-  activity_group_id,
-  COUNT(*) AS n
-FROM "inbound"."FieldWork"
-GROUP BY
-  grts_address,
-  stratum,
-  date_start,
-  activity_group_id
-;
-
-3514038 | 3130_aom_5_50
-3514038 | 3150_5_50
-
- 231150 | 3130_aom_0_1   | 2026-07-01 |                32 | 1
- 231150 | 3130_aom_0_1   | 2026-08-01 |                32 | 1
- 231150 | 3130_na_0_1    | 2026-07-01 |                32 | 1
- 231150 | 3130_na_0_1    | 2026-08-01 |                32 | 1
- 231150 | 3150_0_1       | 2026-07-01 |                32 | 1
- 231150 | 3150_0_1       | 2026-08-01 |                32 | 1
-
-19205238 triple type
-
-SELECT
-  VISIT.grts_address,
-  VISIT.stratums,
-  VISIT.sampleunit_ids,
-  VISIT.date_start,
-  LOCEVAL.sampleunit_ids AS le_su_ids,
-  LOCEVAL.type_planned,
-  LOCEVAL.eval_name,
-  LOCEVAL.type_assessed,
-  LOCEVAL.loceval_date
-FROM "inbound"."Visits" AS VISIT
-LEFT JOIN (
-  SELECT DISTINCT
-    grts_address,
-    ARRAY_AGG(DISTINCT type_planned) AS type_planned,
-    ARRAY_AGG(DISTINCT sampleunit_id) AS sampleunit_ids,
-    STRING_AGG(DISTINCT eval_name, ',') AS eval_name,
-    MAX(loceval_date) AS loceval_date,
-    ARRAY_AGG(DISTINCT type_assessed) AS type_assessed,
-    BOOL_AND(type_is_absent) AS type_is_absent,
-    STRING_AGG(CASE WHEN notes IS NULL THEN '' ELSE notes END, '; ') AS loceval_notes,
-    STRING_AGG(DISTINCT photo, ', ') AS loceval_photo
-  FROM(
-    SELECT DISTINCT
-      grts_address,
-      sampleunit_id,
-      MAX(eval_date) AS latest_visit,
-      eval_date AS loceval_date,
-      eval_name,
-      COALESCE(n2k_type, type) AS type_planned,
-      type_assessed,
-      type_is_absent,
-      notes,
-      photo
-    FROM "transfer"."LocationEvaluations" AS LE
-    LEFT JOIN (
-      SELECT DISTINCT stratum AS n2k_stratum, type AS n2k_type
-      FROM "metadata"."N2kHabStrata"
-      GROUP BY stratum, type
-      ) AS STRATA
-        ON LE.type = STRATA.n2k_stratum
-    WHERE eval_source = 'loceval'
-    GROUP BY grts_address,
-      sampleunit_id,
-      eval_date,
-      eval_name,
-      type,
-      n2k_type,
-      type_assessed,
-      type_is_absent,
-      notes,
-      photo
-    ORDER BY grts_address, type_planned
-  ) WHERE loceval_date = latest_visit
-    AND grts_address = 19205238
-    AND type_assessed = type_planned
-    AND ((notes IS NOT NULL) OR (photo IS NOT NULL) OR (type_assessed IS NOT NULL))
-  GROUP BY grts_address
-) AS LOCEVAL
-  ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
-WHERE VISIT.grts_address = 19205238
-;
-
-
-SELECT *
-FROM "inbound"."SampleContextObservations" AS SCOBS
-WHERE grts_address = 231150
-;
-
-
-SELECT *
-FROM "inbound"."SampleContextObservations" AS SCOBS
-WHERE grts_address = 3514038
-;
-
-
-  ON (LOC.grts_address = SCOBS.grts_address
-  AND VISIT.date_visit = SCOBS.date_visit)
-
-
-
-LEFT JOIN "inbound"."SampleContextObservations" AS SCOBS
-  ON (LOC.grts_address = SCOBS.grts_address
-  AND VISIT.date_visit = SCOBS.date_visit)
-LEFT JOIN "inbound"."PerturbationObservations" AS POBS
-  ON (LOC.grts_address = POBS.grts_address
-  AND VISIT.date_visit = POBS.date_visit)
-LEFT JOIN "inbound"."MeteorolObservations" AS MOBS
-  ON (LOC.grts_address = MOBS.grts_address
-  AND VISIT.date_visit = MOBS.date_visit)
-
-
--- !!! also re-create update MyFieldWork (below)
-
-SELECT *
-FROM "inbound"."FieldWork"
-WHERE grts_address = 762158
-;
-
-
 
 BEGIN;
 
-DROP VIEW IF EXISTS  "inbound"."FieldWork" CASCADE;
+
+DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  VISIT.stratums AS stratum,
+  ARRAY_TO_STRING(VISIT.stratums, ', ')::varchar AS strata,
+  ARRAY_TO_STRING(VISIT.stratums, ', ')::varchar AS stratum,
   VISIT.activity_group_id,
-  VISIT.teammember_assigned,
   CAL.activity_rank,
+  CAL.date_suggested AS date_start,
+  VISIT.teammember_assigned,
   CASE WHEN (VISIT.date_visit_planned IS NULL) THEN FALSE ELSE CAL.done_planning END AS is_scheduled,
   VISIT.date_visit_planned,
   VISIT.date_visit_planned - current_date AS days_to_visit,
-  CAL.date_suggested AS date_start,
   CAL.date_end - current_date AS days_to_deadline,
   VISIT.preparation_notes,
+    VISIT.show_vegetation_period_forms,
   INFO.locationinfo_id,
   INFO.accessibility_inaccessible,
   INFO.accessibility_revisit,
@@ -150,6 +25,8 @@ SELECT
   INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
+    INFO.permission_notes,
+    INFO.crassula_was_here,
   LOCEVAL.loceval_date,
   LOCEVAL.loceval_name,
   LOCEVAL.type_assessed,
@@ -163,63 +40,66 @@ SELECT
   VISIT.visit_id,
   VISIT.teammember_id,
   VISIT.datetime_visit,
+  VISIT.protocol_id,
   VISIT.notes,
   VISIT.photo,
   VISIT.issues,
   VISIT.sampling_done,
-  VISIT.protocol_id,
   VISIT.visit_done,
   VISIT.lenticvisit_id,
   VISIT.loticvisit_id,
   (VISIT.lenticvisit_id IS NOT NULL) AS show_lenticvisits,
   (VISIT.loticvisit_id IS NOT NULL) AS show_loticvisits,
-  VISIT.project_code,
-  VISIT.recipient_code,
-  VISIT.watertemperature_celsius,
-  VISIT.sample_ph,
-  VISIT.electric_conductivity_mus_cm,
-  VISIT.dissolved_oxygen_mg_l,
-  VISIT.dissolved_oxygen_percent,
-  VISIT.sample_contamination,
-  VISIT.sample_contamination_reason,
-  VISIT.sneller_cm,
-  VISIT.color,
-  VISIT.smell,
-  VISIT.zooplankton,
-  VISIT.macroinvertebrates,
-  VISIT.xphoto_sample,
   VISIT.equipment,
-  VISIT.chlorophytae_presence,
-  VISIT.chlorophytae_specification,
+   VISIT.chlorophytae_presence_sp,
+    VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
+    VISIT.coverage_rate_sp,
+    VISIT.submerged_coverage_sp,
+    VISIT.submerged_pvi_sp,
+    VISIT.emergents_sp,
+    VISIT.float_nymphaeids_sp,
+    VISIT.float_pleustophytes_sp,
+    VISIT.metaphyton_sp,
+   VISIT.chlorophytae_notes_sp,
+    VISIT.chlorophytae_notes_sp AS chlorophytae_specification,
+  VISIT.float_layer,
   VISIT.waterdepth_samplingpoint_cm,
   VISIT.secchi_depth_cm,
   VISIT.clear_to_bottom,
   VISIT.sludge_thickness,
   VISIT.waterlevel_elevation_mtaw,
+    VISIT.shading,
+    VISIT.hemispheric_photo,
+    VISIT.issue_waterlevel_accuracy,
+    VISIT.ice_layer_is_present,
   VISIT.sample_notes,
+  VISIT.project_code,
+  VISIT.recipient_code,
+  VISIT.sample_contamination,
+  VISIT.sample_contamination_reason,
+  VISIT.sneller_cm,
+    VISIT.noteworthy_color_or_smell,
+    VISIT.other_plankton,
+  VISIT.xphoto_sample,
   VISIT.meandering,
   VISIT.flowvel,
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-  VISIT.link_observation_samplecontext,
-  SCOBS.samplecontextobservation_id,
-  SCOBS.notes AS samplecontext_notes,
-  SCOBS.alert AS samplecontext_alert,
-  SCOBS.photo AS samplecontext_photo,
-  SCOBS.max_depth_cm,
-  SCOBS.connectivity,
-  SCOBS.seep_influence,
-  SCOBS.coverage_rate,
-  SCOBS.shading,
-  SCOBS.leaf_deposition,
-  SCOBS.organic_material,
-  SCOBS.emergents,
-  SCOBS.float_pleustophytes,
-  SCOBS.float_nymphaeids,
-  SCOBS.submers_coverage,
-  SCOBS.submers_pvi,
-  SCOBS.metaphyton,
+   VISIT.link_observation_unit,
+    VISIT.link_observation_unit AS link_observation_samplecontext,
+  UOBS.unitobservation_id,
+  UOBS.notes AS unit_notes,
+  UOBS.alert AS unit_alert,
+  UOBS.photo AS unit_photo,
+    UOBS.chlorophytae_presence_unit,
+    UOBS.coverage_rate_unit,
+    UOBS.emergents_unit,
+    UOBS.float_nymphaeids_unit,
+    UOBS.float_pleustophytes_unit,
+    UOBS.metaphyton_unit,
+    UOBS.chlorophytae_notes_unit,
+  UOBS.organic_material,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -248,15 +128,12 @@ SELECT
   MOBS.notes AS meteo_notes,
   MOBS.alert AS meteo_alert,
   MOBS.photo AS meteo_photo,
-  MOBS.prior_48h,
   MOBS.exceptional,
   MOBS.precipitation,
   MOBS.precipitation_specify,
   MOBS.precipitation_intensity,
   MOBS.overcast,
-  MOBS.airtemperature_celsius,
   MOBS.wind,
-  MOBS.ice_layer_cm,
   CASE WHEN
       (VISIT.issues IS TRUE)
     THEN 'issues'
@@ -364,9 +241,9 @@ LEFT JOIN (
   GROUP BY grts_address
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
-LEFT JOIN "inbound"."SampleContextObservations" AS SCOBS
-  ON (LOC.grts_address = SCOBS.grts_address
-  AND VISIT.date_visit = SCOBS.date_visit)
+LEFT JOIN "inbound"."UnitObservations" AS UOBS
+  ON (LOC.grts_address = UOBS.grts_address
+  AND VISIT.date_visit = UOBS.date_visit)
 LEFT JOIN "inbound"."PerturbationObservations" AS POBS
   ON (LOC.grts_address = POBS.grts_address
   AND VISIT.date_visit = POBS.date_visit)
@@ -396,15 +273,16 @@ ON UPDATE TO "inbound"."FieldWork"
 DO ALSO
  UPDATE "inbound"."Visits"
  SET
+    show_vegetation_period_forms = NEW.show_vegetation_period_forms,
   teammember_id = NEW.teammember_id,
   datetime_visit = NEW.datetime_visit,
+  protocol_id = NEW.protocol_id,
   notes = NEW.notes,
   photo = NEW.photo,
   issues = NEW.issues,
   sampling_done = NEW.sampling_done,
-  protocol_id = NEW.protocol_id,
   visit_done = NEW.visit_done,
-  link_observation_samplecontext = NEW.link_observation_samplecontext,
+  link_observation_unit = NEW.link_observation_unit,
   link_observation_meteorology = NEW.link_observation_meteorology,
   link_observation_perturbation = NEW.link_observation_perturbation
  WHERE visit_id = OLD.visit_id
@@ -417,29 +295,35 @@ ON UPDATE TO "inbound"."FieldWork"
 DO ALSO
  UPDATE "inbound"."LenticVisits"
  SET
-  project_code = NEW.project_code,
-  recipient_code = NEW.recipient_code,
-  watertemperature_celsius = NEW.watertemperature_celsius,
-  sample_ph = NEW.sample_ph,
-  electric_conductivity_mus_cm = NEW.electric_conductivity_mus_cm,
-  dissolved_oxygen_mg_l = NEW.dissolved_oxygen_mg_l,
-  dissolved_oxygen_percent = NEW.dissolved_oxygen_percent,
-  sample_contamination = NEW.sample_contamination,
-  sample_contamination_reason = NEW.sample_contamination_reason,
-  sneller_cm = NEW.sneller_cm,
-  color = NEW.color,
-  smell = NEW.smell,
-  zooplankton = NEW.zooplankton,
-  macroinvertebrates = NEW.macroinvertebrates,
   equipment = NEW.equipment,
-  chlorophytae_presence = NEW.chlorophytae_presence,
-  chlorophytae_specification = NEW.chlorophytae_specification,
+   chlorophytae_presence_sp = NEW.chlorophytae_presence_sp,
+    coverage_rate_sp = NEW.coverage_rate_sp,
+    submerged_coverage_sp = NEW.submerged_coverage_sp,
+    submerged_pvi_sp = NEW.submerged_pvi_sp,
+    emergents_sp = NEW.emergents_sp,
+    float_nymphaeids_sp = NEW.float_nymphaeids_sp,
+    float_pleustophytes_sp = NEW.float_pleustophytes_sp,
+    metaphyton_sp = NEW.metaphyton_sp,
+   chlorophytae_notes_sp = NEW.chlorophytae_notes_sp,
+  float_layer = NEW.float_layer,
   waterdepth_samplingpoint_cm = NEW.waterdepth_samplingpoint_cm,
   secchi_depth_cm = NEW.secchi_depth_cm,
   clear_to_bottom = NEW.clear_to_bottom,
   sludge_thickness = NEW.sludge_thickness,
   waterlevel_elevation_mtaw = NEW.waterlevel_elevation_mtaw,
-  sample_notes = NEW.sample_notes
+    shading = NEW.shading,
+    hemispheric_photo = NEW.hemispheric_photo,
+    issue_waterlevel_accuracy = NEW.issue_waterlevel_accuracy,
+    ice_layer_is_present = NEW.ice_layer_is_present,
+  sample_notes = NEW.sample_notes,
+  project_code = NEW.project_code,
+  recipient_code = NEW.recipient_code,
+  sample_contamination = NEW.sample_contamination,
+  sample_contamination_reason = NEW.sample_contamination_reason,
+  sneller_cm = NEW.sneller_cm,
+    noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+    other_plankton = NEW.other_plankton,
+    xphoto_sample = NEW.xphoto_sample
  WHERE lenticvisit_id = OLD.lenticvisit_id
    AND visit_id = OLD.visit_id
    AND lenticvisit_id IS NOT NULL
@@ -468,94 +352,78 @@ DO ALSO
   accessibility_revisit = NEW.accessibility_revisit,
   recovery_hints = NEW.recovery_hints,
   equipment_recommendations = NEW.equipment_recommendations,
-  is_secret_location = NEW.is_secret_location
+  is_secret_location = NEW.is_secret_location,
+  permission_notes = NEW.permission_notes,
+  crassula_was_here = NEW.crassula_was_here
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
 
-DROP RULE IF EXISTS fieldwork_ins_SCOBS ON "inbound"."FieldWork";
-CREATE RULE fieldwork_ins_SCOBS AS
+DROP RULE IF EXISTS fieldwork_ins_UOBS ON "inbound"."FieldWork";
+CREATE RULE fieldwork_ins_UOBS AS
 ON UPDATE TO "inbound"."FieldWork"
-WHERE (NEW.samplecontextobservation_id IS NULL
-  AND NEW.link_observation_samplecontext)
+WHERE (NEW.unitobservation_id IS NULL
+  AND NEW.link_observation_unit)
 DO ALSO
- INSERT INTO "inbound"."SampleContextObservations" (
+ INSERT INTO "inbound"."UnitObservations" (
   teammember_id,
   date_visit,
   location,
-  visit_id,
-  is_linked_to_visit,
   grts_address,
+  is_linked_to_visit,
+  visit_id,
   wkb_geometry,
   notes,
   alert,
   photo,
-  max_depth_cm,
-  connectivity,
-  seep_influence,
-  coverage_rate,
-  shading,
-  leaf_deposition,
-  organic_material,
-  emergents,
-  float_pleustophytes,
-  float_nymphaeids,
-  submers_coverage,
-  submers_pvi,
-  metaphyton
+    chlorophytae_presence_unit,
+  coverage_rate_unit,
+  emergents_unit,
+  float_nymphaeids_unit,
+  float_pleustophytes_unit,
+    chlorophytae_notes_unit,
+  organic_material
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
   CAST( NEW.grts_address AS varchar),
-  NEW.visit_id,
-  TRUE,
   NEW.grts_address,
+  TRUE,
+  NEW.visit_id,
   NEW.wkb_geometry,
-  NEW.samplecontext_notes,
-  NEW.samplecontext_alert,
-  NEW.samplecontext_photo,
-  NEW.max_depth_cm,
-  NEW.connectivity,
-  NEW.seep_influence,
-  NEW.coverage_rate,
-  NEW.shading,
-  NEW.leaf_deposition,
-  NEW.organic_material,
-  NEW.emergents,
-  NEW.float_pleustophytes,
-  NEW.float_nymphaeids,
-  NEW.submers_coverage,
-  NEW.submers_pvi,
-  NEW.metaphyton
+  NEW.unit_notes,
+  NEW.unit_alert,
+  NEW.unit_photo,
+    NEW.chlorophytae_presence_unit,
+   NEW.coverage_rate_unit,
+   NEW.emergents_unit,
+   NEW.float_nymphaeids_unit,
+   NEW.float_pleustophytes_unit,
+    NEW.chlorophytae_notes_unit,
+  NEW.organic_material
  )
 ;
 
 -- ISSUE: OLD.scobs_id is still NULL thus the update does not get called
 
-DROP RULE IF EXISTS fieldwork_upd_SCOBS ON "inbound"."FieldWork";
-CREATE RULE fieldwork_upd_SCOBS AS
+DROP RULE IF EXISTS fieldwork_upd_UOBS ON "inbound"."FieldWork";
+CREATE RULE fieldwork_upd_UOBS AS
 ON UPDATE TO "inbound"."FieldWork"
 DO ALSO
- UPDATE "inbound"."SampleContextObservations"
+ UPDATE "inbound"."UnitObservations"
  SET
-  notes = NEW.samplecontext_notes,
-  alert = NEW.samplecontext_alert,
-  photo = NEW.samplecontext_photo,
-  max_depth_cm = NEW.max_depth_cm,
-  connectivity = NEW.connectivity,
-  seep_influence = NEW.seep_influence,
-  coverage_rate = NEW.coverage_rate,
-  shading = NEW.shading,
-  leaf_deposition = NEW.leaf_deposition,
-  organic_material = NEW.organic_material,
-  emergents = NEW.emergents,
-  float_pleustophytes = NEW.float_pleustophytes,
-  float_nymphaeids = NEW.float_nymphaeids,
-  submers_coverage = NEW.submers_coverage,
-  submers_pvi = NEW.submers_pvi,
-  metaphyton = NEW.metaphyton
+  notes = NEW.unit_notes,
+  alert = NEW.unit_alert,
+  photo = NEW.unit_photo,
+  chlorophytae_presence_unit = NEW.chlorophytae_presence_unit,
+  coverage_rate_unit = NEW.coverage_rate_unit,
+  emergents_unit = NEW.emergents_unit,
+  float_nymphaeids_unit = NEW.float_nymphaeids_unit,
+  float_pleustophytes_unit = NEW.float_pleustophytes_unit,
+  chlorophytae_notes_unit = NEW.chlorophytae_notes_unit,
+  organic_material = NEW.organic_material
 WHERE
-  samplecontextobservation_id = OLD.samplecontextobservation_id
+  unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address
   AND visit_id = OLD.visit_id
 ;
@@ -685,15 +553,10 @@ DO ALSO
   notes,
   alert,
   photo,
-  prior_48h,
   exceptional,
   precipitation,
   precipitation_specify,
-  precipitation_intensity,
-  overcast,
-  airtemperature_celsius,
-  wind,
-  ice_layer_cm
+  precipitation_intensity
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -705,15 +568,10 @@ DO ALSO
   NEW.meteo_notes,
   NEW.meteo_alert,
   NEW.meteo_photo,
-  NEW.prior_48h,
   NEW.exceptional,
   NEW.precipitation,
   NEW.precipitation_specify,
-  NEW.precipitation_intensity,
-  NEW.overcast,
-  NEW.airtemperature_celsius,
-  NEW.wind,
-  NEW.ice_layer_cm
+  NEW.precipitation_intensity
  )
 ;
 
@@ -727,15 +585,12 @@ DO ALSO
   notes = NEW.meteo_notes,
   alert = NEW.meteo_alert,
   photo = NEW.meteo_photo,
-  prior_48h = NEW.prior_48h,
   exceptional = NEW.exceptional,
   precipitation = NEW.precipitation,
   precipitation_specify = NEW.precipitation_specify,
   precipitation_intensity = NEW.precipitation_intensity,
   overcast = NEW.overcast,
-  airtemperature_celsius = NEW.airtemperature_celsius,
-  wind = NEW.wind,
-  ice_layer_cm = NEW.ice_layer_cm
+  wind = NEW.wind
 WHERE
   meteorolobservation_id = OLD.meteorolobservation_id
   AND grts_address = OLD.grts_address

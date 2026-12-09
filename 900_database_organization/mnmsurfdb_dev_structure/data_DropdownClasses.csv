@@ -1,0 +1,4 @@
+table_reference,option_nr,label,value,"INSERT INTO ""metadata"".""DropdownClasses"" (table_reference,option_nr,label,value) VALUES"
+DPMClassDropdown,1,weinig,NULL,"('DPMClassDropdown', 1, 'weinig', NULL),"
+DPMClassDropdown,2,matig,NULL,"('DPMClassDropdown', 2, 'matig', NULL),"
+DPMClassDropdown,3,veel,NULL,"('DPMClassDropdown', 3, 'veel', NULL);"

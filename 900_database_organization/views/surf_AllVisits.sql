@@ -1,5 +1,7 @@
 -- view all kinds of Visits at once
+BEGIN;
 
+DROP VIEW IF EXISTS "inbound"."AllVisits" CASCADE;
 CREATE VIEW "inbound"."AllVisits" AS
 SELECT *
 FROM ONLY "inbound"."Visits"
@@ -17,3 +19,5 @@ DO INSTEAD NOTHING;
 
 
 GRANT SELECT ON  "inbound"."AllVisits"  TO  viewer_mnmdb;
+
+COMMIT;

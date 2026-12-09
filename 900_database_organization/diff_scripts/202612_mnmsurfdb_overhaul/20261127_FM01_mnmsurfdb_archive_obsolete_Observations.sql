@@ -1,6 +1,6 @@
 BEGIN;
 
-CREATE TABLE "archive"."ObsoleteObservations2026Q4"
+CREATE TABLE IF NOT EXISTS "archive"."ObsoleteObservations2026Q4"
 AS SELECT *
   FROM "inbound"."GeoObservations" GEO
 NATURAL FULL JOIN "inbound"."TerraBioObservations" TERRA
