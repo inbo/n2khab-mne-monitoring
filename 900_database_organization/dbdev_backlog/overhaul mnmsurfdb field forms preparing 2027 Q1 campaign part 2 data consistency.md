@@ -133,3 +133,63 @@ WHERE leaf_deposition IS NOT NULL
 ;
 
 ```
+
+
+## data in obsolete fields
+
+A number of fields in #LenticVisits and #UnitObservations became obsolete or was moved.
+
+The easiest strategy seems to be to archive these data before dropping the fields.
+
+|LenticVisits| |
+|---|---|
+|watertemperature_celsius|archive|
+|sample_ph|archive|
+|electric_conductivity_mus_cm|archive|
+|dissolved_oxygen_mg_l|archive|
+|dissolved_oxygen_percent|archive|
+|color|archive|
+|smell|archive|
+|zooplankton|archive|
+|macroinvertebrates|archive|
+
+|UnitObservations| |
+|---|---|
+|shading|archive|
+|max_depth_cm|archive|
+|connectivity|archive|
+|seep_influence|archive|
+|leaf_deposition|archive|
+|submers_coverage|archive|
+|submers_pvi|archive|
+|metaphyton_unit|archive|
+ 
+|MeteorolObservations| |
+|---|---|
+|current|NOTES|
+|prior_48h|NOTES|
+|airtemperature_celsius|NOTES|
+
+
+Fields which are empty (never used / design fault) and can be dropped directly:
+
+|UnitObservations| |
+|---|---|
+|hemispheric_photo|DROP|
+
+|MeteorolObservations| |
+|---|---|
+|ice_layer_cm|DROP|
+
+Some fields were removed [[structure/implement optional and intrinsic matching occasions in all databases|previously]], and only the structure sheets required adjustment:
+
+|LenticVisits| |
+|---|---|
+|water_clarity| |
+|turbidity| |
+|open_water| |
+|waterdepth_samplingpoint_m| |
+|phytoplankton| |
+|ice_layer_cm| |
+|latest_calibration| |
+
