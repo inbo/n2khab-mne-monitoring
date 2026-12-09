@@ -661,11 +661,11 @@
       <Option name="QFieldSync/action" type="QString" value="no_action"/>
       <Option name="QFieldSync/attachment_accepted_types" type="QString" value="{&quot;loceval_photo&quot;: [], &quot;photo&quot;: [], &quot;xphoto_sample&quot;: [], &quot;perturbation_photo&quot;: [], &quot;meteo_photo&quot;: [], &quot;hemispheric_photo&quot;: [], &quot;unit_photo&quot;: []}"/>
       <Option name="QFieldSync/attachment_naming" type="QString" value="{&quot;photo&quot;: &quot;'DCIM/samplingpoint_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil&quot;: &quot;'DCIM/soilprofile_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_well&quot;: &quot;'DCIM/wellplacement_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil_1_peilbuis&quot;: &quot;'DCIM/soilpb_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil_2_piezometer&quot;: &quot;'DCIM/soilpz_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;loceval_photo&quot;: &quot;'DCIM/loceval_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;samplecontext_photo&quot;: &quot;'DCIM/observation_samplecontext_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;perturbation_photo&quot;: &quot;'DCIM/observation_perturb_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;meteo_photo&quot;: &quot;'DCIM/observation_meteo_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;xphoto_sample&quot;: &quot;'DCIM/sample_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;hemispheric_photo&quot;: &quot;'DCIM/hemispheric_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;unit_photo&quot;: &quot;'DCIM/unit_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;}"/>
-      <Option name="QFieldSync/attribute_editing_locked_expression" type="QString" value=""/>
+      <Option name="QFieldSync/attribute_editing_locked_expression" type="invalid"/>
       <Option name="QFieldSync/cloud_action" type="QString" value="no_action"/>
-      <Option name="QFieldSync/feature_addition_locked_expression" type="QString" value=""/>
-      <Option name="QFieldSync/feature_deletion_locked_expression" type="QString" value=""/>
-      <Option name="QFieldSync/geometry_editing_locked_expression" type="QString" value=""/>
+      <Option name="QFieldSync/feature_addition_locked_expression" type="invalid"/>
+      <Option name="QFieldSync/feature_deletion_locked_expression" type="invalid"/>
+      <Option name="QFieldSync/geometry_editing_locked_expression" type="invalid"/>
       <Option name="QFieldSync/is_feature_addition_locked" type="bool" value="true"/>
       <Option name="QFieldSync/is_feature_deletion_locked" type="bool" value="true"/>
       <Option name="QFieldSync/is_geometry_editing_locked" type="bool" value="true"/>
@@ -909,8 +909,8 @@
             <Option name="OrderByDescending" type="bool" value="false"/>
             <Option name="OrderByField" type="bool" value="false"/>
             <Option name="OrderByFieldName" type="QString" value="teammember_id"/>
-            <Option name="OrderByKey" type="bool" value="true"/>
-            <Option name="OrderByValue" type="bool" value="false"/>
+            <Option name="OrderByKey" type="bool" value="false"/>
+            <Option name="OrderByValue" type="bool" value="true"/>
             <Option name="UseCompleter" type="bool" value="false"/>
             <Option name="Value" type="QString" value="given_name"/>
           </Option>
@@ -1090,9 +1090,9 @@
         <config>
           <Option type="Map">
             <Option name="AllowNullState" type="bool" value="false"/>
-            <Option name="CheckedState" type="QString" value=""/>
+            <Option name="CheckedState" type="invalid"/>
             <Option name="TextDisplayMethod" type="int" value="0"/>
-            <Option name="UncheckedState" type="QString" value=""/>
+            <Option name="UncheckedState" type="invalid"/>
           </Option>
         </config>
       </editWidget>
@@ -1261,7 +1261,7 @@
             <Option name="Description" type="QString" value=""/>
             <Option name="DisplayGroupName" type="bool" value="false"/>
             <Option name="FilterExpression" type="invalid"/>
-            <Option name="Group" type="QString" value="given_name"/>
+            <Option name="Group" type="invalid"/>
             <Option name="Key" type="QString" value="teammember_id"/>
             <Option name="Layer" type="QString" value="TeamMembers_7b130dfb_4e81_4a64_b8ab_98b1126d4e5e"/>
             <Option name="LayerName" type="QString" value="teamleden"/>
@@ -1442,11 +1442,10 @@
       </editWidget>
     </field>
     <field configurationFlags="0" name="equipment">
-      <editWidget type="TextEdit">
+      <editWidget type="UniqueValues">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="Editable" type="bool" value="true"/>
           </Option>
         </config>
       </editWidget>
@@ -1937,7 +1936,7 @@
       <editWidget type="TextEdit">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
+            <Option name="IsMultiline" type="bool" value="true"/>
             <Option name="UseHtml" type="bool" value="false"/>
           </Option>
         </config>
@@ -2128,7 +2127,7 @@
       <editWidget type="TextEdit">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
+            <Option name="IsMultiline" type="bool" value="true"/>
             <Option name="UseHtml" type="bool" value="false"/>
           </Option>
         </config>
@@ -2414,7 +2413,7 @@
       <editWidget type="TextEdit">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
+            <Option name="IsMultiline" type="bool" value="true"/>
             <Option name="UseHtml" type="bool" value="false"/>
           </Option>
         </config>
@@ -2479,41 +2478,37 @@
       </editWidget>
     </field>
     <field configurationFlags="0" name="precipitation_specify">
-      <editWidget type="TextEdit">
+      <editWidget type="UniqueValues">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="Editable" type="bool" value="true"/>
           </Option>
         </config>
       </editWidget>
     </field>
     <field configurationFlags="0" name="precipitation_intensity">
-      <editWidget type="TextEdit">
+      <editWidget type="UniqueValues">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="Editable" type="bool" value="true"/>
           </Option>
         </config>
       </editWidget>
     </field>
     <field configurationFlags="0" name="overcast">
-      <editWidget type="TextEdit">
+      <editWidget type="UniqueValues">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="Editable" type="bool" value="true"/>
           </Option>
         </config>
       </editWidget>
     </field>
     <field configurationFlags="0" name="wind">
-      <editWidget type="TextEdit">
+      <editWidget type="UniqueValues">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="Editable" type="bool" value="true"/>
           </Option>
         </config>
       </editWidget>
@@ -2686,6 +2681,7 @@
     <customComment field="notes" value="(locatie/activiteit algemeen)"/>
     <customComment field="photo" value="t.h.v. staalnamepunt; verplicht"/>
     <customComment field="issues" value="specifieer in de opmerkingen"/>
+    <customComment field="sampling_done" value="staal nemen en punt aanduiden in &quot;staalname effectief&quot;"/>
     <customComment field="equipment" value="(wadend, schepstok)"/>
     <customComment field="coverage_rate_sp" value="bedekkingsgraad (%) 2m rond de staalnamepunt (SP)"/>
     <customComment field="submerged_coverage_sp" value="bedekking (%) submerse, bv. elodeïden, 2m rond de staalnamepunt (SP)"/>
@@ -2908,13 +2904,13 @@
     <default applyOnUpdate="0" expression="" field="is_surf_activity"/>
     <default applyOnUpdate="0" expression="" field="default_protocol_id"/>
     <default applyOnUpdate="0" expression="" field="visit_id"/>
-    <default applyOnUpdate="1" expression="teammember_assigned" field="teammember_id"/>
+    <default applyOnUpdate="0" expression="" field="teammember_id"/>
     <default applyOnUpdate="1" expression="now()" field="datetime_visit"/>
     <default applyOnUpdate="1" expression="default_protocol_id" field="protocol_id"/>
     <default applyOnUpdate="0" expression="" field="notes"/>
     <default applyOnUpdate="0" expression="" field="photo"/>
     <default applyOnUpdate="0" expression="" field="issues"/>
-    <default applyOnUpdate="0" expression="" field="sampling_done"/>
+    <default applyOnUpdate="0" expression="FALSE" field="sampling_done"/>
     <default applyOnUpdate="0" expression="" field="visit_done"/>
     <default applyOnUpdate="0" expression="" field="lenticvisit_id"/>
     <default applyOnUpdate="0" expression="" field="loticvisit_id"/>
@@ -3448,7 +3444,7 @@ def my_form_open(dialog, layer, feature):
     geom = feature.geometry()
     control = dialog.findChild(QWidget, "MyLineEdit")
 ]]></editforminitcode>
-  <featformsuppress>1</featformsuppress>
+  <featformsuppress>0</featformsuppress>
   <editorlayout>tablayout</editorlayout>
   <attributeEditorForm>
     <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
@@ -3698,11 +3694,6 @@ def my_form_open(dialog, layer, feature):
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="65" name="waterlevel_elevation_mtaw" showLabel="1" verticalStretch="0">
-        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-        </labelStyle>
-      </attributeEditorField>
       <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="summer extras SP 2" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;show_vegetation_period_forms&quot;" visibilityExpressionEnabled="1">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
@@ -3718,6 +3709,11 @@ def my_form_open(dialog, layer, feature):
           </labelStyle>
         </attributeEditorField>
       </attributeEditorContainer>
+      <attributeEditorField horizontalStretch="0" index="65" name="waterlevel_elevation_mtaw" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
       <attributeEditorField horizontalStretch="0" index="68" name="issue_waterlevel_accuracy" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
