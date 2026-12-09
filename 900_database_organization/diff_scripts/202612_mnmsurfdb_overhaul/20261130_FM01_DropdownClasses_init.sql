@@ -46,6 +46,7 @@ GRANT SELECT ON SEQUENCE "metadata"."seq_dropdownclass_id" TO viewer_mnmdb;
 GRANT SELECT ON "metadata"."DropdownClasses" TO viewer_mnmdb;
 
 
+/* === OBSOLETE application: VegetationCoverageDropdown ===
 INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label,value) VALUES
 ('VegetationCoverageDropdown', 1, 'Klasse 1 (0%)', 0),
 ('VegetationCoverageDropdown', 2, 'Klasse 2 (1-25%)', 0.13),
@@ -55,8 +56,7 @@ INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label,value)
 ('VegetationCoverageDropdown', 6, 'Klasse 6 (100%)', 1);
 
 
-DROP VIEW IF EXISTS "inbound"."VegetationDropdown" CASCADE;
-/*
+-- DROP VIEW IF EXISTS "inbound"."VegetationDropdown" CASCADE;
 DROP VIEW IF EXISTS "inbound"."VegetationCoverageDropdown" CASCADE;
 CREATE VIEW "inbound"."VegetationCoverageDropdown" AS
 SELECT *
