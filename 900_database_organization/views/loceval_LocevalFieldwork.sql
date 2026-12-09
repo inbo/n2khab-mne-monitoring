@@ -66,7 +66,6 @@ SELECT
   FALSE AS is_samplingpoint_activity,
   (VISIT.aquatictypesvisit_id IS NOT NULL) AS show_aquatictypevisits,
   VISIT.samplingpoint_selection_done,
-  VISIT.crassula_was_here,
   (VISIT.terrestrialtypesvisit_id IS NOT NULL) AS show_terrestrialtypevisits,
   VISIT.replacement_recovery_notes,
   VISIT.protocol_id,
@@ -79,6 +78,7 @@ SELECT
   INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
+  INFO.crassula_was_here,
   (UNIT.archive_version_id IS NOT NULL)
     OR (CAL.archive_version_id IS NOT NULL)
     OR (VISIT.archive_version_id IS NOT NULL)
@@ -223,8 +223,7 @@ ON UPDATE TO "inbound"."LocevalFieldwork"
 DO ALSO
  UPDATE "inbound"."AquaticTypesVisits"
  SET
-   samplingpoint_selection_done = NEW.samplingpoint_selection_done,
-   crassula_was_here = NEW.crassula_was_here
+   samplingpoint_selection_done = NEW.samplingpoint_selection_done
  WHERE visit_id = OLD.visit_id
    AND aquatictypesvisit_id IS NOT NULL
 ;
@@ -239,6 +238,7 @@ DO ALSO
   equipment_recommendations = NEW.equipment_recommendations,
   is_secret_location = NEW.is_secret_location,
   permission_notes = NEW.permission_notes,
+  crassula_was_here = NEW.crassula_was_here,
   accessibility_inaccessible = NEW.accessibility_inaccessible,
   accessibility_revisit = NEW.accessibility_revisit
  WHERE locationinfo_id = OLD.locationinfo_id
