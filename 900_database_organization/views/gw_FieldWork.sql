@@ -32,6 +32,8 @@ SELECT
   INFO.equipment_recommendations,
   INFO.is_secret_location,
   INFO.landowner,
+  INFO.permission_notes,
+  INFO.crassula_was_here,
   INFO.watina_code_1,
   INFO.watina_code_2,
   SOIL.soil_info,
@@ -207,7 +209,9 @@ DO ALSO
   accessibility_revisit = NEW.accessibility_revisit,
   recovery_hints = NEW.recovery_hints,
   equipment_recommendations = NEW.equipment_recommendations,
-  is_secret_location = NEW.is_secret_location
+  is_secret_location = NEW.is_secret_location,
+  permission_notes = NEW.permission_notes,
+  crassula_was_here = NEW.crassula_was_here
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
