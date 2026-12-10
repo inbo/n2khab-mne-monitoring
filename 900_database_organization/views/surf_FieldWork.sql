@@ -86,7 +86,7 @@ SELECT
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-   VISIT.link_observation_unit,
+   (TRUE OR VISIT.link_observation_unit) AS link_observation_unit,
     VISIT.link_observation_unit AS link_observation_samplecontext,
   UOBS.unitobservation_id,
   UOBS.notes AS unit_notes,
