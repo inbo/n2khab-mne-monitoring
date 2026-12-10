@@ -661,11 +661,11 @@
       <Option name="QFieldSync/action" type="QString" value="no_action"/>
       <Option name="QFieldSync/attachment_accepted_types" type="QString" value="{&quot;loceval_photo&quot;: [], &quot;photo&quot;: [], &quot;xphoto_sample&quot;: [], &quot;perturbation_photo&quot;: [], &quot;meteo_photo&quot;: [], &quot;hemispheric_photo&quot;: [], &quot;unit_photo&quot;: []}"/>
       <Option name="QFieldSync/attachment_naming" type="QString" value="{&quot;photo&quot;: &quot;'DCIM/samplingpoint_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil&quot;: &quot;'DCIM/soilprofile_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_well&quot;: &quot;'DCIM/wellplacement_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil_1_peilbuis&quot;: &quot;'DCIM/soilpb_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;photo_soil_2_piezometer&quot;: &quot;'DCIM/soilpz_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;loceval_photo&quot;: &quot;'DCIM/loceval_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;samplecontext_photo&quot;: &quot;'DCIM/observation_samplecontext_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;perturbation_photo&quot;: &quot;'DCIM/observation_perturb_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;meteo_photo&quot;: &quot;'DCIM/observation_meteo_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;xphoto_sample&quot;: &quot;'DCIM/sample_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;hemispheric_photo&quot;: &quot;'DCIM/hemispheric_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;, &quot;unit_photo&quot;: &quot;'DCIM/unit_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;}"/>
-      <Option name="QFieldSync/attribute_editing_locked_expression" type="invalid"/>
+      <Option name="QFieldSync/attribute_editing_locked_expression" type="QString" value=""/>
       <Option name="QFieldSync/cloud_action" type="QString" value="no_action"/>
-      <Option name="QFieldSync/feature_addition_locked_expression" type="invalid"/>
-      <Option name="QFieldSync/feature_deletion_locked_expression" type="invalid"/>
-      <Option name="QFieldSync/geometry_editing_locked_expression" type="invalid"/>
+      <Option name="QFieldSync/feature_addition_locked_expression" type="QString" value=""/>
+      <Option name="QFieldSync/feature_deletion_locked_expression" type="QString" value=""/>
+      <Option name="QFieldSync/geometry_editing_locked_expression" type="QString" value=""/>
       <Option name="QFieldSync/is_feature_addition_locked" type="bool" value="true"/>
       <Option name="QFieldSync/is_feature_deletion_locked" type="bool" value="true"/>
       <Option name="QFieldSync/is_geometry_editing_locked" type="bool" value="true"/>
@@ -1090,9 +1090,9 @@
         <config>
           <Option type="Map">
             <Option name="AllowNullState" type="bool" value="false"/>
-            <Option name="CheckedState" type="invalid"/>
+            <Option name="CheckedState" type="QString" value=""/>
             <Option name="TextDisplayMethod" type="int" value="0"/>
-            <Option name="UncheckedState" type="invalid"/>
+            <Option name="UncheckedState" type="QString" value=""/>
           </Option>
         </config>
       </editWidget>
@@ -1899,9 +1899,9 @@
         <config>
           <Option type="Map">
             <Option name="AllowNullState" type="bool" value="false"/>
-            <Option name="CheckedState" type="invalid"/>
+            <Option name="CheckedState" type="QString" value=""/>
             <Option name="TextDisplayMethod" type="int" value="0"/>
-            <Option name="UncheckedState" type="invalid"/>
+            <Option name="UncheckedState" type="QString" value=""/>
           </Option>
         </config>
       </editWidget>
@@ -1964,16 +1964,16 @@
             <Option name="DocumentViewerWidth" type="int" value="0"/>
             <Option name="FileWidget" type="bool" value="true"/>
             <Option name="FileWidgetButton" type="bool" value="true"/>
-            <Option name="FileWidgetFilter" type="invalid"/>
+            <Option name="FileWidgetFilter" type="QString" value=""/>
             <Option name="PropertyCollection" type="Map">
-              <Option name="name" type="invalid"/>
-              <Option name="properties" type="invalid"/>
+              <Option name="name" type="QString" value=""/>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
             <Option name="RelativeStorage" type="int" value="1"/>
-            <Option name="StorageAuthConfigId" type="invalid"/>
+            <Option name="StorageAuthConfigId" type="QString" value=""/>
             <Option name="StorageMode" type="int" value="0"/>
-            <Option name="StorageType" type="invalid"/>
+            <Option name="StorageType" type="QString" value=""/>
           </Option>
         </config>
       </editWidget>
@@ -1983,9 +1983,9 @@
         <config>
           <Option type="Map">
             <Option name="AllowNullState" type="bool" value="false"/>
-            <Option name="CheckedState" type="invalid"/>
+            <Option name="CheckedState" type="QString" value=""/>
             <Option name="TextDisplayMethod" type="int" value="0"/>
-            <Option name="UncheckedState" type="invalid"/>
+            <Option name="UncheckedState" type="QString" value=""/>
           </Option>
         </config>
       </editWidget>
@@ -2079,8 +2079,8 @@
             <Option name="CompleterMatchFlags" type="int" value="2"/>
             <Option name="Description" type="QString" value=""/>
             <Option name="DisplayGroupName" type="bool" value="false"/>
-            <Option name="FilterExpression" type="invalid"/>
-            <Option name="Group" type="invalid"/>
+            <Option name="FilterExpression" type="QString" value=""/>
+            <Option name="Group" type="QString" value=""/>
             <Option name="Key" type="QString" value="label"/>
             <Option name="Layer" type="QString" value="DPMClassDropdown_35e5824d_a4fd_49c7_b4f1_4dfca18b9fbe"/>
             <Option name="LayerName" type="QString" value="DPM dropdown"/>
@@ -3819,76 +3819,66 @@ def my_form_open(dialog, layer, feature):
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
         <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
-      <attributeEditorField horizontalStretch="0" index="24" name="crassula_was_here" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="87" name="unit_notes" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="84" name="link_observation_unit" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="89" name="unit_photo" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorContainer collapsed="0" collapsedExpression="FALSE" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="observations poel" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;link_observation_unit&quot;" visibilityExpressionEnabled="1">
+      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="summer extras unit 1" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;show_vegetation_period_forms&quot;" visibilityExpressionEnabled="1">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="87" name="unit_notes" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="89" name="unit_photo" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="summer extras unit 1" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;show_vegetation_period_forms&quot;" visibilityExpressionEnabled="1">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-          <attributeEditorField horizontalStretch="0" index="90" name="chlorophytae_presence_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-        </attributeEditorContainer>
-        <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="specificatie niet-open water" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="chlorophytae_presence_unit AND show_vegetation_period_forms" visibilityExpressionEnabled="1">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-          <attributeEditorField horizontalStretch="0" index="91" name="coverage_rate_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-          <attributeEditorField horizontalStretch="0" index="92" name="emergents_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-          <attributeEditorField horizontalStretch="0" index="93" name="float_nymphaeids_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-          <attributeEditorField horizontalStretch="0" index="94" name="float_pleustophytes_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-          <attributeEditorField horizontalStretch="0" index="96" name="chlorophytae_notes_unit" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-        </attributeEditorContainer>
-        <attributeEditorField horizontalStretch="0" index="97" name="organic_material" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="90" name="chlorophytae_presence_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
       </attributeEditorContainer>
+      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="specificatie niet-open water" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="chlorophytae_presence_unit AND show_vegetation_period_forms" visibilityExpressionEnabled="1">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+        <attributeEditorField horizontalStretch="0" index="91" name="coverage_rate_unit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField horizontalStretch="0" index="92" name="emergents_unit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField horizontalStretch="0" index="93" name="float_nymphaeids_unit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField horizontalStretch="0" index="94" name="float_pleustophytes_unit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField horizontalStretch="0" index="96" name="chlorophytae_notes_unit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+      </attributeEditorContainer>
+      <attributeEditorField horizontalStretch="0" index="97" name="organic_material" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="24" name="crassula_was_here" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
     </attributeEditorContainer>
     <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="0" horizontalStretch="0" name="verstoringen" showLabel="1" type="Tab" verticalStretch="0" visibilityExpression="&quot;link_observation_perturbation&quot;" visibilityExpressionEnabled="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
