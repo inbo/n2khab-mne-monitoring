@@ -136,10 +136,110 @@ WHERE leaf_deposition IS NOT NULL
 
 
 ## data in obsolete fields
-
-A number of fields in #LenticVisits and #UnitObservations became obsolete or was moved.
+### strategy
+A number of fields in #LenticVisits, #UnitObservations and #MeteorolObservations became obsolete or were moved.
 
 The easiest strategy seems to be to archive these data before dropping the fields.
+
+### backup
+
+A combined query to fetch all relevant entries for backup goes as follows:
+
+```sql
+SELECT
+  LVIS.grts_address,
+  LVIS.stratums,
+  LVIS.activity_group_id,
+  LVIS.date_start,
+  LVIS.log_user,
+  LVIS.log_update,
+  LVIS.teammember_id,
+  LVIS.datetime_visit,
+  CASE WHEN datetime_visit IS NULL THEN UOBS.date_visit ELSE datetime_visit::date END AS date_visit,
+  LVIS.watertemperature_celsius,
+  LVIS.sample_ph,
+  LVIS.electric_conductivity_mus_cm,
+  LVIS.dissolved_oxygen_mg_l,
+  LVIS.dissolved_oxygen_percent,
+  LVIS.color,
+  LVIS.smell,
+  LVIS.zooplankton,
+  LVIS.macroinvertebrates,
+  UOBS.shading,
+  UOBS.max_depth_cm,
+  UOBS.connectivity,
+  UOBS.seep_influence,
+  UOBS.leaf_deposition,
+  UOBS.submers_coverage,
+  UOBS.submers_pvi,
+  UOBS.metaphyton_unit
+FROM "inbound"."UnitObservations" AS UOBS
+LEFT OUTER JOIN "inbound"."LenticVisits" AS LVIS
+  ON LVIS.visit_id = UOBS.visit_id
+WHERE (LVIS.visit_id IS NULL)
+   OR (UOBS.visit_id IS NULL)
+   OR (UOBS.visit_id = LVIS.visit_id)
+ORDER BY date_visit ASC
+;
+
+```
+
+- These are INSERTed to a new table: `"archive"."ObsoleteVisitFields2026Q4"` #ObsoleteVisitFields2026Q4
+- ... and also dumped to a #backup file 
+	- note that `n2khab-mne-monitoring/900_database_organization/backups` is on `.gitignore`, to allow users to individually link in any backup directory (e.g. `ln -sf /path/to/backups/mnm_db /path/to/n2khab-mne-monitoring/900_database_organization/backups`)
+	- This particular table got saved as `backups/20261211_overhaul_mnmsurfdb_obsoletefields.csv`
+
+### Append Free Text Notes
+
+For the obsolete fields in #MeteorolObservations, it is highly unlikely that we will ever need to recover that information in the future. 
+Very few rows are filled, except for air temperature.
+Any future efforts to determine e.g. ambient temperature will batch query those info's from available sources.
+However, an easy safety measure is to concatenate the weather reports to the free `notes` field in that specific #Observations table.
+
+The concatenation is a rather complex operation if we want to ensure that repeated application does not recursively concatenate the notes field:
+```sql
+  SELECT
+    meteorolobservation_id,
+    notes IS NULL AS no_notes,
+    -- CASE WHEN current IS NULL THEN '' ELSE current || '//' END AS current,
+    -- CASE WHEN prior_48h IS NULL THEN '' ELSE current || '//' END AS prior_48h,
+    -- CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE airtemperature_celsius || '°C' END AS airtemperature_celsius,
+    CASE WHEN notes LIKE '%202612%'
+    THEN notes
+    ELSE
+      CASE WHEN notes IS NULL
+        THEN '[202612] '
+        ELSE notes || '; [202612] '
+      END ||
+      CASE WHEN current IS NULL THEN '' ELSE current ||
+        CASE WHEN (prior_48h IS NULL AND airtemperature_celsius IS NULL) THEN '' ELSE ' // ' END
+      END ||
+      CASE WHEN prior_48h IS NULL THEN '' ELSE '48h<: ' || prior_48h ||
+        CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE ' // ' END
+      END ||
+      CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE 'T@' || to_char("date_visit", 'YYYYMMDD: ')  || airtemperature_celsius || '°C' END
+      END
+    AS new_notes
+  FROM (
+    SELECT
+      meteorolobservation_id,
+      date_visit,
+      notes,
+      NULLIF(TRIM("current"), '') AS current,
+      NULLIF(TRIM(prior_48h), '') AS prior_48h,
+      airtemperature_celsius
+    FROM "inbound"."MeteorolObservations"
+  ) AS weather
+  WHERE (current IS NOT NULL
+    OR prior_48h IS NOT NULL
+    OR (airtemperature_celsius IS NOT NULL)
+  )
+;
+```
+
+However, once this query is established, it can be used in a `WITH ...` predefinition input to an `UPDATE ... FROM ...` query.
+
+### overview of fields
 
 |LenticVisits| |
 |---|---|

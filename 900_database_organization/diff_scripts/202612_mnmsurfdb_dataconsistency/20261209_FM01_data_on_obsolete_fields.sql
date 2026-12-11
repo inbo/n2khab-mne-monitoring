@@ -42,6 +42,45 @@ ORDER BY date_visit ASC
 ;
 
 
+-- also COPY these to a backup file
+\COPY (
+SELECT
+  LVIS.grts_address,
+  LVIS.stratums,
+  LVIS.activity_group_id,
+  LVIS.date_start,
+  LVIS.log_user,
+  LVIS.log_update,
+  LVIS.teammember_id,
+  LVIS.datetime_visit,
+  CASE WHEN datetime_visit IS NULL THEN UOBS.date_visit ELSE datetime_visit::date END AS date_visit,
+  LVIS.watertemperature_celsius,
+  LVIS.sample_ph,
+  LVIS.electric_conductivity_mus_cm,
+  LVIS.dissolved_oxygen_mg_l,
+  LVIS.dissolved_oxygen_percent,
+  LVIS.color,
+  LVIS.smell,
+  LVIS.zooplankton,
+  LVIS.macroinvertebrates,
+  UOBS.shading,
+  UOBS.max_depth_cm,
+  UOBS.connectivity,
+  UOBS.seep_influence,
+  UOBS.leaf_deposition,
+  UOBS.submers_coverage,
+  UOBS.submers_pvi,
+  UOBS.metaphyton_unit
+FROM "inbound"."UnitObservations" AS UOBS
+LEFT OUTER JOIN "inbound"."LenticVisits" AS LVIS
+  ON LVIS.visit_id = UOBS.visit_id
+WHERE (LVIS.visit_id IS NULL)
+   OR (UOBS.visit_id IS NULL)
+   OR (UOBS.visit_id = LVIS.visit_id)
+ORDER BY date_visit ASC
+) TO 'backups/20261211_overhaul_mnmsurfdb_obsoletefields.csv' With CSV DELIMITER ',' HEADER
+;
+
 
 -- TO NOTES || via string concatenation
 -- SELECT DISTINCT current FROM "inbound"."MeteorolObservations";
@@ -100,6 +139,32 @@ FROM combine_notes
 -- SELECT DISTINCT ice_layer_cm FROM "inbound"."MeteorolObservations";
 --
 -- TO DROP - PHASE OUT BACKED UP
--- plus all the ones above
+--
+--  LVIS.watertemperature_celsius
+--  LVIS.sample_ph
+--  LVIS.electric_conductivity_mus_cm
+--  LVIS.dissolved_oxygen_mg_l
+--  LVIS.dissolved_oxygen_percent
+--  LVIS.color
+--  LVIS.smell
+--  LVIS.zooplankton
+--  LVIS.macroinvertebrates
+--
+--  UOBS.emispheric_photo
+--  UOBS.ce_layer_cm
+--  UOBS.shading
+--  UOBS.max_depth_cm
+--  UOBS.connectivity
+--  UOBS.seep_influence
+--  UOBS.leaf_deposition
+--  UOBS.submers_coverage
+--  UOBS.submers_pvi
+--  UOBS.metaphyton_unit
+--
+--  MOBS.current
+--  MOBS.prior_48h
+--  MOBS.airtemperature_celsius
+--
+-- Note that the actual drops will happen on another PR
 
 COMMIT;
