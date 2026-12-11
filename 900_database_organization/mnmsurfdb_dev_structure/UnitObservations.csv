@@ -1,14 +1,15 @@
 column,datatype,not_null,default,primary_key,sequence,foreign_key,constraint,freesql,comment,qgis_tab,name_dutch,remarks
 unitobservation_id,int,True,,True,True,,,,"technical index (extra, on top of visit_id)",,,
-chlorophytae_presence_unit,boolean,False,NULL,False,False,,,,"presence of vegetation, metaphyton and/or float at the sample point",plas,aanwezigheid vegetatie/metaphyton/drijflaag (2m),"infer from outdated `open_water`, `phytoplankton`, and `float_layer`"
+dried_up,boolean,False,NULL,False,False,,,,flag pools which were in dried up state at the time of observation,plas,droogval,
+chlorophytae_presence_unit,boolean,False,NULL,False,False,,,,"presence of vegetation, metaphyton and/or float at the sample point",plas,vegetatie/metaphyton plas,might be inferred from outdated `open_water`? -> no that field was never really used
 coverage_rate_unit,int,False,NULL,False,False,,CHECK (coverage_rate_unit >= 0),,"coverage / rate of non-open water, in percent",plas,bedekking @PLAS (%),
 emergents_unit,int,False,NULL,False,False,,CHECK (emergents_unit >= 0),,horizontal projection of ground-rooted plants which emerge from the water surface,plas,emergente @PLAS (%),
 float_nymphaeids_unit,int,False,NULL,False,False,,CHECK (float_nymphaeids_unit >= 0),,"coverage rate with floating parts of rooted plants (Nymphaeaceae, e.g. Nymphaea, Nuphar); horizontal surface / percent",plas,nymphaeide @PLAS (%),
 float_pleustophytes_unit,int,False,NULL,False,False,,CHECK (float_pleustophytes_unit >= 0),,"coverage rate with floating plants (e.g. Lemnoidae, Stratiotes); horizontal surface / percent",plas,pleustophyten @PLAS (%),
-chlorophytae_notes_unit,varchar,False,NULL,False,False,,,,specification of chlorophyll-bearers water and expected effect on sample,plas,specificatie phytae,rename: was chlorophytae_specification; conditional visibility
-organic_material,varchar,False,NULL,False,False,,,,"(weinig, matig, veel) rough estimate of organic input load by Decomposable Plant Material (DPM)",plas,DPM (grof organisch materiaal),
+chlorophytae_notes_unit,varchar,False,NULL,False,False,,,,specification of chlorophyll-bearers water and expected effect on sample,plas,specificatie plantachtigen in de plas,rename: was chlorophytae_specification; conditional visibility
+organic_material,varchar,False,NULL,False,False,,,,"(weinig, matig, veel) rough estimate of organic input load by Decomposable Plant Material (DPM)",plas,grof organisch materiaal / DPM,
 shading,int,False,NULL,False,False,,,,"percantage shading of the water surface (estimated, noon)",plas,beschaduwing (%),
-hemispheric_photo,varchar,False,NULL,False,False,,,,hemispheric photo to estimate aerial situation of the sample unit,plas,hemisferische foto,attachment (img); conditional visibility?
+hemispheric_photo,varchar,False,NULL,False,False,,,,hemispheric photo to estimate aerial situation of the sample unit,plas,hemisferische foto,-> moved to Visits
 max_depth_cm,int,False,NULL,False,False,,CHECK (max_depth_cm >= 0),,estimated maximum depth of the pool (cm),,maximale diepte (cm),phase-out 2027Q1 overhaul
 connectivity,varchar,False,NULL,False,False,,,,"(gesloten, instroom, doorstroom, overstroomd) how this pool connects to other water bodies: isolated, inflow, throughflow, overflow",,connectiviteit,phase-out 2027Q1 overhaul
 seep_influence,varchar,False,NULL,False,False,,,,"(niet, iriserende film, roestbruinig water of slib) seep/spring instream of groundwater",,kwelinvloed,phase-out 2027Q1 overhaul

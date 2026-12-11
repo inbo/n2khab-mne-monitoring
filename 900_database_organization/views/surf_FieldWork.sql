@@ -1,7 +1,6 @@
 
 BEGIN;
 
-
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
@@ -86,7 +85,7 @@ SELECT
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-   VISIT.link_observation_unit,
+   (TRUE OR VISIT.link_observation_unit) AS link_observation_unit,
     VISIT.link_observation_unit AS link_observation_samplecontext,
   UOBS.unitobservation_id,
   UOBS.notes AS unit_notes,
@@ -100,6 +99,7 @@ SELECT
     UOBS.metaphyton_unit,
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
+    UOBS.dried_up,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -242,14 +242,11 @@ LEFT JOIN (
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
 LEFT JOIN "inbound"."UnitObservations" AS UOBS
-  ON (LOC.grts_address = UOBS.grts_address
-  AND VISIT.date_visit = UOBS.date_visit)
+  ON (VISIT.visit_id = UOBS.visit_id)
 LEFT JOIN "inbound"."PerturbationObservations" AS POBS
-  ON (LOC.grts_address = POBS.grts_address
-  AND VISIT.date_visit = POBS.date_visit)
+  ON (VISIT.visit_id = POBS.visit_id)
 LEFT JOIN "inbound"."MeteorolObservations" AS MOBS
-  ON (LOC.grts_address = MOBS.grts_address
-  AND VISIT.date_visit = MOBS.date_visit)
+  ON (VISIT.visit_id = MOBS.visit_id)
 WHERE TRUE
   AND (VISIT.date_visit_planned IS NOT NULL)
   AND (CAL.done_planning)
@@ -382,7 +379,8 @@ DO ALSO
   float_nymphaeids_unit,
   float_pleustophytes_unit,
     chlorophytae_notes_unit,
-  organic_material
+  organic_material,
+  dried_up
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -400,7 +398,8 @@ DO ALSO
    NEW.float_nymphaeids_unit,
    NEW.float_pleustophytes_unit,
     NEW.chlorophytae_notes_unit,
-  NEW.organic_material
+  NEW.organic_material,
+  NEW.dried_up
  )
 ;
 
@@ -421,7 +420,8 @@ DO ALSO
   float_nymphaeids_unit = NEW.float_nymphaeids_unit,
   float_pleustophytes_unit = NEW.float_pleustophytes_unit,
   chlorophytae_notes_unit = NEW.chlorophytae_notes_unit,
-  organic_material = NEW.organic_material
+  organic_material = NEW.organic_material,
+  dried_up = NEW.dried_up
 WHERE
   unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address

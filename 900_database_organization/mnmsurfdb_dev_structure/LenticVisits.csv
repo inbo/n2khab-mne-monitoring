@@ -38,10 +38,6 @@ color,varchar,False,NULL,False,False,,,,"(geen, geel, oranje, bruin, zwart, groe
 smell,varchar,False,NULL,False,False,,,,"(geen, metallisch, zwavel, ammoniak, mest, riool, visachtig) - specific, noteworthy smell of the water",obsolete,geur,phase-out 2027Q1 overhaul
 zooplankton,varchar,False,NULL,False,False,,,,"(geen, weinig, matig, veel) passively moving aquatic critter",obsolete,zoöplankton,phase-out 2027Q1 overhaul
 macroinvertebrates,varchar,False,NULL,False,False,,,,"(geen, weinig, matig, veel) more / arthropod critter",obsolete,macroinvertebraten,phase-out 2027Q1 overhaul
-water_clarity,varchar,False,NULL,False,False,,,,"glas clear, light, turbid",obsolete,,rm
-turbidity,varchar,False,NULL,False,False,,,,"glas clear, light, turbid TO BE REPLACED BY water_clarity",obsolete,replaced by `water_clarity`,rm
-open_water,integer,False,NULL,False,False,,CHECK (open_water >= 0),,"open water (rate of water surface not covered by plants), in percent",obsolete,open water,rm
-waterdepth_samplingpoint_m,double precision,False,NULL,False,False,,CHECK (waterdepth_samplingpoint_m >= 0),,the current depth of the water body at the sampling point,obsolete,converted to `cm`,rm
 phytoplankton,varchar,False,NULL,False,False,,,,presence of phytoplankton in the sample,obsolete,[hide],rm
 ice_layer_cm,double precision,False,0,False,False,,CHECK (ice_layer_cm >= 0),,ice layer thickness (if present),obsolete,ijslaag (cm),rm; bool above
 latest_calibration,date,False,NULL,False,False,,,,"date of latest calibration of the field kit (pH, EC, O2)",sample chemistry,laatste calibratie veldkit,obsolete: not registered
