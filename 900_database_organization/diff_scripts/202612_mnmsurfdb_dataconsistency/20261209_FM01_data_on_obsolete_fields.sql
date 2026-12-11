@@ -48,11 +48,58 @@ ORDER BY date_visit ASC
 -- SELECT DISTINCT prior_48h FROM "inbound"."MeteorolObservations";
 -- SELECT DISTINCT airtemperature_celsius FROM "inbound"."MeteorolObservations";
 
+WITH combine_notes AS (
+  SELECT
+    meteorolobservation_id,
+    notes IS NULL AS no_notes,
+    -- CASE WHEN current IS NULL THEN '' ELSE current || '//' END AS current,
+    -- CASE WHEN prior_48h IS NULL THEN '' ELSE current || '//' END AS prior_48h,
+    -- CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE airtemperature_celsius || '°C' END AS airtemperature_celsius,
+    CASE WHEN notes LIKE '%202612%'
+    THEN notes
+    ELSE
+      CASE WHEN notes IS NULL
+        THEN '[202612] '
+        ELSE notes || '; [202612] '
+      END ||
+      CASE WHEN current IS NULL THEN '' ELSE current ||
+        CASE WHEN (prior_48h IS NULL AND airtemperature_celsius IS NULL) THEN '' ELSE ' // ' END
+      END ||
+      CASE WHEN prior_48h IS NULL THEN '' ELSE '48h<: ' || prior_48h ||
+        CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE ' // ' END
+      END ||
+      CASE WHEN airtemperature_celsius IS NULL THEN '' ELSE 'T@' || to_char("date_visit", 'YYYYMMDD: ')  || airtemperature_celsius || '°C' END
+      END
+    AS new_notes
+  FROM (
+    SELECT
+      meteorolobservation_id,
+      date_visit,
+      notes,
+      NULLIF(TRIM("current"), '') AS current,
+      NULLIF(TRIM(prior_48h), '') AS prior_48h,
+      airtemperature_celsius
+    FROM "inbound"."MeteorolObservations"
+  ) AS weather
+  WHERE (current IS NOT NULL
+    OR prior_48h IS NOT NULL
+    OR (airtemperature_celsius IS NOT NULL)
+  )
+)
+UPDATE "inbound"."MeteorolObservations" AS MOBS
+  SET notes = combine_notes.new_notes
+FROM combine_notes
+ WHERE MOBS.meteorolobservation_id = combine_notes.meteorolobservation_id
+;
 
--- TO DROP
+
+
+
+-- TO DROP - NEVER USED
 -- SELECT DISTINCT hemispheric_photo FROM "inbound"."UnitObservations";
 -- SELECT DISTINCT ice_layer_cm FROM "inbound"."MeteorolObservations";
 --
+-- TO DROP - PHASE OUT BACKED UP
 -- plus all the ones above
 
 COMMIT;
