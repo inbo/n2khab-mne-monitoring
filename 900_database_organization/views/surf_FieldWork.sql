@@ -100,6 +100,7 @@ SELECT
     UOBS.metaphyton_unit,
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
+    UOBS.dried_up,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -382,7 +383,8 @@ DO ALSO
   float_nymphaeids_unit,
   float_pleustophytes_unit,
     chlorophytae_notes_unit,
-  organic_material
+  organic_material,
+  dried_up
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -400,7 +402,8 @@ DO ALSO
    NEW.float_nymphaeids_unit,
    NEW.float_pleustophytes_unit,
     NEW.chlorophytae_notes_unit,
-  NEW.organic_material
+  NEW.organic_material,
+  NEW.dried_up
  )
 ;
 
@@ -421,7 +424,8 @@ DO ALSO
   float_nymphaeids_unit = NEW.float_nymphaeids_unit,
   float_pleustophytes_unit = NEW.float_pleustophytes_unit,
   chlorophytae_notes_unit = NEW.chlorophytae_notes_unit,
-  organic_material = NEW.organic_material
+  organic_material = NEW.organic_material,
+  dried_up = NEW.dried_up
 WHERE
   unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address

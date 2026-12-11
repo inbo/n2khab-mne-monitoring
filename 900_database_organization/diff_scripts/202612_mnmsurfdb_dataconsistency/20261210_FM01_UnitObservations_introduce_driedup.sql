@@ -4,12 +4,12 @@ ALTER TABLE "inbound"."UnitObservations" ADD COLUMN dried_up boolean;
 COMMENT ON COLUMN "inbound"."UnitObservations".dried_up IS E'flag pools which were in dried up state at the time of observation';
 
 
--- ISSUE: only four update; there should be 10!
--- -> select for `visit_id` fails even after re-link keys
-
+-- only four update; there should be 10!
+-- -> UnitObservations with those visit_id's were not created in the first place
 WITH dry_observations AS (
   SELECT
     visit_id,
+    lenticvisit_id,
     grts_address,
     date_start,
     date_visit,
@@ -18,34 +18,23 @@ WITH dry_observations AS (
   WHERE notes LIKE '%droog%'
 )
 UPDATE "inbound"."UnitObservations"
-SET dried_up = TRUE
-WHERE visit_id IN (SELECT DISTINCT visit_id FROM dry_observations)
-;
+SET dried_up = TRUE,
+  notes = CASE WHEN notes LIKE '%202612 FM inferred%'
+    THEN notes ELSE
+      CASE WHEN notes IS NULL
+      THEN '[202612 FM inferred dried_up from note]'
+      ELSE notes || ' [202612 FM inferred dried_up from note]'
+      END
+    END
+WHERE visit_id IN (
+SELECT DISTINCT visit_id FROM dry_observations
+);
 
 
-WITH dry_visits_no_observations AS (
-  SELECT DISTINCT
-    visit_id,
-    grts_address,
-    date_start,
-    date_visit,
-    notes
-  FROM "inbound"."LenticVisits"
-  WHERE (notes LIKE '%droog%')
-    AND TRUE OR (visit_id NOT IN (
-      SELECT DISTINCT visit_id
-      FROM "inbound"."UnitObservations"
-    ))
-)
-SELECT DISTINCT visit_id
-FROM dry_visits_no_observations
-;
-
-      SELECT DISTINCT visit_id
-      FROM "inbound"."UnitObservations"
-      WHERE dried_up
 
 /*
+Some visits never got to the UnitObservation form due to dryup
+*/
  INSERT INTO "inbound"."UnitObservations" (
   teammember_id,
   date_visit,
@@ -53,25 +42,37 @@ FROM dry_visits_no_observations
   grts_address,
   is_linked_to_visit,
   visit_id,
+  notes,
   wkb_geometry,
-  dry_up
+  dried_up
  )
-*/
- SELECT
-  teammember_id,
-  datetime_visit::date AS date_visit,
-  CAST( grts_address AS varchar) AS location,
-  grts_address AS grts_address,
+SELECT
+  VIS.teammember_id,
+  VIS.date_visit,
+  CAST( VIS.grts_address AS varchar) AS location,
+  VIS.grts_address,
   TRUE AS is_linked_to_visit,
-  visit_id,
-  wkb_geometry,
-  TRUE AS dry_up
-FROM "inbound"."LenticVisits"
-WHERE (notes LIKE '%droog%')
-  AND (visit_id NOT IN (
-    SELECT DISTINCT visit_id
-    FROM "inbound"."UnitObservations"
-  ))
+  VIS.visit_id,
+  '[202612 FM inferred dried_up from note]' AS notes,
+  LOC.wkb_geometry,
+  TRUE AS dried_up
+  -- UOBS.dried_up
+FROM "inbound"."LenticVisits" AS VIS
+LEFT JOIN "inbound"."UnitObservations" UOBS
+  ON UOBS.visit_id = VIS.visit_id
+LEFT JOIN "metadata"."Locations" AS LOC
+  ON LOC.location_id = VIS.location_id
+WHERE VIS.notes LIKE '%droog%'
+  AND UOBS.dried_up IS NULL
+  AND UOBS.unitobservation_id IS NULL
 ;
+
+/*
+SELECT *
+FROM "inbound"."UnitObservations" UOBS
+WHERE notes LIKE '%202612 FM inferred%'
+;
+*/
+
 
 COMMIT;
