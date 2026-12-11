@@ -1,7 +1,6 @@
 
 BEGIN;
 
-
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
@@ -243,14 +242,11 @@ LEFT JOIN (
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
 LEFT JOIN "inbound"."UnitObservations" AS UOBS
-  ON (LOC.grts_address = UOBS.grts_address
-  AND VISIT.date_visit = UOBS.date_visit)
+  ON (VISIT.visit_id = UOBS.visit_id)
 LEFT JOIN "inbound"."PerturbationObservations" AS POBS
-  ON (LOC.grts_address = POBS.grts_address
-  AND VISIT.date_visit = POBS.date_visit)
+  ON (VISIT.visit_id = POBS.visit_id)
 LEFT JOIN "inbound"."MeteorolObservations" AS MOBS
-  ON (LOC.grts_address = MOBS.grts_address
-  AND VISIT.date_visit = MOBS.date_visit)
+  ON (VISIT.visit_id = MOBS.visit_id)
 WHERE TRUE
   AND (VISIT.date_visit_planned IS NOT NULL)
   AND (CAL.done_planning)

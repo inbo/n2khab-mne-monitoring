@@ -26,7 +26,7 @@ waterdepth_samplingpoint_cm,double precision,False,NULL,False,False,,CHECK (wate
 sludge_thickness,double precision,False,NULL,False,False,,CHECK (sludge_thickness >= 0),,sludge layer thickness in centimeters
 ice_layer_cm,double precision,False,0,False,False,,CHECK (ice_layer_cm >= 0),,ice layer thickness (if present)
 vegetation_and_algae,varchar,False,NULL,False,False,,,,TODO: table too complex
-float_layer,varchar,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point
+float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point
 meandering,varchar,False,NULL,False,False,,,,meandering/micromeandering of a stream
 flowvel,double precision,False,NULL,False,False,,CHECK (flowvel >= 0),,flow velocity measured in m/s
 flowvel_method,varchar,False,NULL,False,False,,,,flow velocity measurement method (e.g. the orange method™)

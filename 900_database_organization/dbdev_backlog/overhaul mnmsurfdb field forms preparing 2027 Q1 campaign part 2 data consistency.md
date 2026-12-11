@@ -293,3 +293,38 @@ Some fields were removed [[structure/implement optional and intrinsic matching o
 |ice_layer_cm| |
 |latest_calibration| |
 
+## Bug in database init script
+During some of the adjustments, an error was introduced which crashed the `MNMDatabaseToolbox.py` script init via `701_init_mnmsurfdb.py` just before the end (when applying the #views).
+
+```
+ERROR:  operator does not exist: boolean = character varying
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+```
+
+That issue stemmed from the #FieldWork view definition:
+```sql
+  SELECT *
+  FROM ONLY "inbound"."Visits"
+  NATURAL FULL JOIN "inbound"."LenticVisits"
+  NATURAL FULL JOIN "inbound"."LoticVisits"
+---[...]
+;
+```
+
+... more specifically, a discrepancy in the [[locations/structure sheets|structure sheets]].
+The data type of `float_layer` in #LenticVisits had been adjusted, and on `-staging` and `-testing`, the same had been achieved via surgery scripts for #LoticVisits.
+However, the structure sheet for the latter was not adjusted.
+Thus, whenever attempting to recreate structure on the `-dev` mirror, data types for the homologous `float_layer` field were inconsistent, blocking the attempt to `NATURAL FULL JOIN` both tables.
+
+This was corrected by simply adjusting the data type cell in the structure sheets, then re-downloading the file and converting it to `csv`.
+
+> [!note] Status of #LoticVisits 
+> As of [[timeline/2026-12-11|2026-12-11]], I have neglected the #LoticVisits table.
+> The idea is that it contains the exact same fields as `LenticVisits`, except for the name of the id column and five extra fields which are specific for water streams.
+> The table has not been filled with any data yet, and will be batch-overhauled once the lotic types become activated.
+
+
+## Misc
+
++ [[timeline/2026-12-11|2026-12-11]] forgot to add field `crassula_was_here` to structure sheet -> rectified
++ attempt to more efficiently join #Observations to #Visits via `visit_id` failed due to wrong table alias -> corrected
