@@ -2,6 +2,8 @@
 --          *locevaldb*
 
 
+-- [!!!] run LocationInfos sync script prior to this change
+
 BEGIN;
 
 -- create new column
@@ -26,3 +28,5 @@ WHERE grts_address IN (
 -- [!!!] REPLACE VIEW "inbound"."LocevalFieldwork" from `../views/loceval_LocevalFieldwork.sql`
 
 COMMIT;
+
+-- [!!!] run LocationInfos sync script again

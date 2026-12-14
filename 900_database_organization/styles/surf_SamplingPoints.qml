@@ -1,5 +1,5 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis autoRefreshMode="Disabled" autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" layerType="Vector" maxScale="0" minScale="100000000" readOnly="0" simplifyAlgorithm="0" simplifyDrawingHints="0" simplifyDrawingTol="1" simplifyLocal="1" simplifyMaxScale="1" styleCategories="AllStyleCategories" symbologyReferenceScale="-1" version="4.2.1-Belém do Pará">
+<qgis autoRefreshMode="Disabled" autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" layerType="Vector" maxScale="0" minScale="100000000" readOnly="0" simplifyAlgorithm="0" simplifyDrawingHints="0" simplifyDrawingTol="1" simplifyLocal="1" simplifyMaxScale="1" styleCategories="AllStyleCategories" symbologyReferenceScale="-1" version="4.2.3-Belém do Pará">
   <flags>
     <Identifiable>1</Identifiable>
     <Removable>1</Removable>
@@ -327,13 +327,14 @@
   <customproperties>
     <Option type="Map">
       <Option name="QFieldSync/action" type="QString" value="no_action"/>
-      <Option name="QFieldSync/attachment_naming" type="QString" value="{}"/>
+      <Option name="QFieldSync/attachment_accepted_types" type="QString" value="{&quot;photo&quot;: []}"/>
+      <Option name="QFieldSync/attachment_naming" type="QString" value="{&quot;photo&quot;: &quot;'DCIM/staalname-effectief_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;}"/>
       <Option name="QFieldSync/attribute_editing_locked_expression" type="invalid"/>
       <Option name="QFieldSync/cloud_action" type="QString" value="no_action"/>
       <Option name="QFieldSync/feature_addition_locked_expression" type="invalid"/>
       <Option name="QFieldSync/feature_deletion_locked_expression" type="invalid"/>
       <Option name="QFieldSync/geometry_editing_locked_expression" type="invalid"/>
-      <Option name="QFieldSync/photo_naming" type="QString" value="{}"/>
+      <Option name="QFieldSync/photo_naming" type="QString" value="{&quot;photo&quot;: &quot;'DCIM/staalname-effectief_' || format_date(now(),'yyyyMMddhhmmsszzz') || '.{extension}'&quot;}"/>
       <Option name="QFieldSync/relationship_maximum_visible" type="QString" value="{}"/>
       <Option name="QFieldSync/tracking_distance_requirement_minimum_meters" type="int" value="30"/>
       <Option name="QFieldSync/tracking_erroneous_distance_safeguard_maximum_meters" type="int" value="1"/>
@@ -342,6 +343,10 @@
       <Option name="QFieldSync/value_map_button_interface_threshold" type="int" value="0"/>
       <Option name="dualview/previewExpressions" type="List">
         <Option type="QString" value="COALESCE( &quot;log_creator&quot;, '&lt;NULL>' )"/>
+        <Option type="invalid"/>
+        <Option type="QString" value="COALESCE( &quot;log_creator&quot;, '&lt;NULL>' )"/>
+        <Option type="QString" value="COALESCE( &quot;log_creator&quot;, '&lt;NULL>' )"/>
+        <Option type="invalid"/>
       </Option>
       <Option name="embeddedWidgets/count" type="int" value="0"/>
       <Option name="variableNames"/>
@@ -444,11 +449,25 @@
       </editWidget>
     </field>
     <field configurationFlags="0" name="photo">
-      <editWidget type="TextEdit">
+      <editWidget type="ExternalResource">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="DefaultRoot" type="QString" value="DCIM"/>
+            <Option name="DocumentViewer" type="int" value="1"/>
+            <Option name="DocumentViewerHeight" type="int" value="0"/>
+            <Option name="DocumentViewerWidth" type="int" value="0"/>
+            <Option name="FileWidget" type="bool" value="true"/>
+            <Option name="FileWidgetButton" type="bool" value="true"/>
+            <Option name="FileWidgetFilter" type="invalid"/>
+            <Option name="PropertyCollection" type="Map">
+              <Option name="name" type="invalid"/>
+              <Option name="properties" type="invalid"/>
+              <Option name="type" type="QString" value="collection"/>
+            </Option>
+            <Option name="RelativeStorage" type="int" value="1"/>
+            <Option name="StorageAuthConfigId" type="invalid"/>
+            <Option name="StorageMode" type="int" value="0"/>
+            <Option name="StorageType" type="invalid"/>
           </Option>
         </config>
       </editWidget>
@@ -497,8 +516,8 @@
     <default applyOnUpdate="0" expression="" field="log_creation"/>
     <default applyOnUpdate="0" expression="" field="log_user"/>
     <default applyOnUpdate="0" expression="" field="log_update"/>
-    <default applyOnUpdate="0" expression="" field="date_sampling"/>
-    <default applyOnUpdate="0" expression="" field="notes"/>
+    <default applyOnUpdate="0" expression="to_date(now())" field="date_sampling"/>
+    <default applyOnUpdate="0" expression="NULL" field="notes"/>
     <default applyOnUpdate="0" expression="" field="photo"/>
     <default applyOnUpdate="0" expression="False" field="purpose_chlorophyll"/>
   </defaults>
@@ -532,16 +551,16 @@
   </attributeactions>
   <attributetableconfig actionWidgetStyle="dropDown" sortExpression="" sortOrder="0">
     <columns>
-      <column hidden="0" name="ogc_fid" type="field" width="-1"/>
-      <column hidden="0" name="samplingpoint_id" type="field" width="-1"/>
-      <column hidden="0" name="log_creator" type="field" width="-1"/>
-      <column hidden="0" name="log_creation" type="field" width="-1"/>
+      <column hidden="1" name="ogc_fid" type="field" width="-1"/>
+      <column hidden="1" name="samplingpoint_id" type="field" width="-1"/>
+      <column hidden="1" name="log_creator" type="field" width="-1"/>
+      <column hidden="1" name="log_creation" type="field" width="-1"/>
       <column hidden="0" name="log_user" type="field" width="-1"/>
       <column hidden="0" name="log_update" type="field" width="-1"/>
       <column hidden="0" name="date_sampling" type="field" width="-1"/>
+      <column hidden="0" name="purpose_chlorophyll" type="field" width="-1"/>
       <column hidden="0" name="notes" type="field" width="-1"/>
       <column hidden="0" name="photo" type="field" width="-1"/>
-      <column hidden="0" name="purpose_chlorophyll" type="field" width="-1"/>
       <column hidden="1" type="actions" width="-1"/>
     </columns>
   </attributetableconfig>
@@ -579,22 +598,17 @@ def my_form_open(dialog, layer, feature):
     </labelStyle>
     <attributeEditorField horizontalStretch="0" index="6" name="date_sampling" showLabel="1" verticalStretch="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-        <labelFont bold="0" description="DejaVu LGC Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
     </attributeEditorField>
     <attributeEditorField horizontalStretch="0" index="7" name="notes" showLabel="1" verticalStretch="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-        <labelFont bold="0" description="DejaVu LGC Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
     </attributeEditorField>
     <attributeEditorField horizontalStretch="0" index="8" name="photo" showLabel="1" verticalStretch="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-        <labelFont bold="0" description="DejaVu LGC Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-      </labelStyle>
-    </attributeEditorField>
-    <attributeEditorField horizontalStretch="0" index="9" name="purpose_chlorophyll" showLabel="1" verticalStretch="0">
-      <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-        <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
     </attributeEditorField>
   </attributeEditorForm>

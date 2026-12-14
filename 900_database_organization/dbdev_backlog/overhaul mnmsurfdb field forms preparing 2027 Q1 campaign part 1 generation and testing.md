@@ -268,3 +268,23 @@ ORDER BY option_nr ASC
 GRANT SELECT ON  "inbound"."DPMClassDropdown"  TO  viewer_mnmdb;
 
 ```
+
+
+## Extra: dry-up and mandatory #UnitObservations 
+
+Upon revisiting notes, the field `dried_up` (nl: "droogval") re-surfaced.
+This should flag non-water bodies, which should have water, but do not at the time of observation.
+Conceptually, though this is usually linked to the REP and FAGs, it can also be diagnosed while passing non-scheduled units.
+
+Furthermore, there was the question to remove the extra checkbox which enables the "poel" field tab.
+I was reluctant first, because those fields might save time when skipped, but then thought of a simple way to technically realize the switch (which can be reverted upon demand).
+This technical way is to use `(TRUE OR VISIT.link_observation_unit) AS link_observation_unit,` in #view #FieldWork.
+The QGIS form was adjusted accordingly.
+
+```sql
+ALTER TABLE "inbound"."UnitObservations" ADD COLUMN dried_up boolean;
+COMMENT ON COLUMN "inbound"."UnitObservations".dried_up IS E'flag pools which were in dried up state at the time of observation';
+
+```
+
+TODO trying to update `dried_up` on previous Visits-coupled Observations
