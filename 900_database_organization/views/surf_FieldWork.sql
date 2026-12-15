@@ -96,7 +96,6 @@ SELECT
     UOBS.emergents_unit,
     UOBS.float_nymphaeids_unit,
     UOBS.float_pleustophytes_unit,
-    UOBS.metaphyton_unit,
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
     UOBS.dried_up,
