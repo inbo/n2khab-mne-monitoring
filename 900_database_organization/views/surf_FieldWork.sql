@@ -6,7 +6,6 @@ CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
   ARRAY_TO_STRING(VISIT.stratums, ', ')::varchar AS strata,
-  ARRAY_TO_STRING(VISIT.stratums, ', ')::varchar AS stratum,
   VISIT.activity_group_id,
   CAL.activity_rank,
   CAL.date_suggested AS date_start,
@@ -21,11 +20,11 @@ SELECT
   INFO.accessibility_inaccessible,
   INFO.accessibility_revisit,
   INFO.landowner,
-  INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
-    INFO.permission_notes,
     INFO.crassula_was_here,
+    INFO.location_cluster,
+    INFO.amphibia,
   LOCEVAL.loceval_date,
   LOCEVAL.loceval_name,
   LOCEVAL.type_assessed,
@@ -40,6 +39,7 @@ SELECT
   VISIT.teammember_id,
   VISIT.datetime_visit,
   VISIT.protocol_id,
+    VISIT.courier_service,
   VISIT.notes,
   VISIT.photo,
   VISIT.issues,
@@ -86,7 +86,6 @@ SELECT
   VISIT.barriers,
   VISIT.current_pits,
    (TRUE OR VISIT.link_observation_unit) AS link_observation_unit,
-    VISIT.link_observation_unit AS link_observation_samplecontext,
   UOBS.unitobservation_id,
   UOBS.notes AS unit_notes,
   UOBS.alert AS unit_alert,
@@ -99,7 +98,7 @@ SELECT
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
     UOBS.dried_up,
-  VISIT.link_observation_perturbation,
+   (TRUE OR VISIT.link_observation_perturbation) AS link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
   POBS.alert AS perturbation_alert,
@@ -122,7 +121,7 @@ SELECT
   POBS.bank_reinforcement,
   POBS.drainage_structures,
   POBS.fencing,
-  VISIT.link_observation_meteorology,
+   (TRUE OR VISIT.link_observation_meteorology) AS link_observation_meteorology,
   MOBS.meteorolobservation_id,
   MOBS.notes AS meteo_notes,
   MOBS.alert AS meteo_alert,
@@ -146,7 +145,10 @@ SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    ACT.activity_group ||
+    CASE WHEN INFO.location_cluster IS NULL
+      THEN ACT.activity_group
+      ELSE INFO.location_cluster
+    END ||
     CASE WHEN
       (VISIT.date_visit_planned IS NOT NULL)
     THEN ' (' || TO_CHAR(VISIT.date_visit_planned, 'yyyy-mm-dd') || ')'
@@ -273,14 +275,15 @@ DO ALSO
   teammember_id = NEW.teammember_id,
   datetime_visit = NEW.datetime_visit,
   protocol_id = NEW.protocol_id,
+  courier_service = NEW.courier_service,
   notes = NEW.notes,
   photo = NEW.photo,
   issues = NEW.issues,
   sampling_done = NEW.sampling_done,
   visit_done = NEW.visit_done,
   link_observation_unit = NEW.link_observation_unit,
-  link_observation_meteorology = NEW.link_observation_meteorology,
-  link_observation_perturbation = NEW.link_observation_perturbation
+  link_observation_perturbation = NEW.link_observation_perturbation,
+  link_observation_meteorology = NEW.link_observation_meteorology
  WHERE visit_id = OLD.visit_id
 ;
 
@@ -346,11 +349,11 @@ DO ALSO
  SET
   accessibility_inaccessible = NEW.accessibility_inaccessible,
   accessibility_revisit = NEW.accessibility_revisit,
-  recovery_hints = NEW.recovery_hints,
   equipment_recommendations = NEW.equipment_recommendations,
   is_secret_location = NEW.is_secret_location,
-  permission_notes = NEW.permission_notes,
-  crassula_was_here = NEW.crassula_was_here
+  crassula_was_here = NEW.crassula_was_here,
+    location_cluster = NEW.location_cluster,
+    amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 

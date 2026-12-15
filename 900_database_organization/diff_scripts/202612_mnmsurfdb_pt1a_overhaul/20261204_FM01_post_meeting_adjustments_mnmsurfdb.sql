@@ -34,10 +34,12 @@ COMMENT ON COLUMN "inbound"."LenticVisits".other_plankton IS E'other floating st
 
 -- insert new data for dropdown on "inbound"."UnitObservations".organic_material
 INSERT INTO "metadata"."DropdownClasses" (table_reference,option_nr,label) VALUES
+('DPMClassDropdown', 0, 'geen'),
 ('DPMClassDropdown', 1, 'weinig'),
 ('DPMClassDropdown', 2, 'matig'),
 ('DPMClassDropdown', 3, 'veel')
 ;
+
 
 DROP VIEW IF EXISTS "inbound"."DPMClassDropdown" CASCADE;
 CREATE VIEW "inbound"."DPMClassDropdown" AS

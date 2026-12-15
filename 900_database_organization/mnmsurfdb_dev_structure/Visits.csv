@@ -21,6 +21,7 @@ notes,text,False,NULL,False,False,,,,Free text notes from the previous visits
 photo,varchar,False,NULL,False,False,,,,mandatory photo of the sampling site at target location
 issues,boolean,True,0,False,False,,,,highlight issues (use notes to specify)
 sampling_done,boolean,False,NULL,False,False,,,,"confirm that SamplingPoint was chosen, sampling has been performed, LIMS information captured"
+courier_service,boolean,False,NULL,False,False,,,,require courier service to transport samples
 visit_done,boolean,True,0,False,False,,,,filter column for locations which have already been visited
 link_observation_unit,boolean,True,0,False,False,,,,choice to capture pool observation
 link_observation_meteorology,boolean,True,0,False,False,,,,choice to capture weather observation
