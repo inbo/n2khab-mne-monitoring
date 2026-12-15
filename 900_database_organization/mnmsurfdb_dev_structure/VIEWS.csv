@@ -11,16 +11,16 @@ inbound,FieldWork,"SELECT
   VISIT.date_visit_planned - current_date AS days_to_visit,
   CAL.date_end - current_date AS days_to_deadline,
   VISIT.preparation_notes,
-    VISIT.show_vegetation_period_forms,
+  VISIT.show_vegetation_period_forms,
   INFO.locationinfo_id,
   INFO.accessibility_inaccessible,
   INFO.accessibility_revisit,
   INFO.landowner,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
-    INFO.crassula_was_here,
-    INFO.location_cluster,
-    INFO.amphibia,
+  INFO.crassula_was_here,
+  INFO.location_cluster,
+  INFO.amphibia,
   LOCEVAL.loceval_date,
   LOCEVAL.loceval_name,
   LOCEVAL.type_assessed,
@@ -35,7 +35,7 @@ inbound,FieldWork,"SELECT
   VISIT.teammember_id,
   VISIT.datetime_visit,
   VISIT.protocol_id,
-    VISIT.courier_service,
+  VISIT.courier_service,
   VISIT.notes,
   VISIT.photo,
   VISIT.issues,
@@ -46,35 +46,35 @@ inbound,FieldWork,"SELECT
   (VISIT.lenticvisit_id IS NOT NULL) AS show_lenticvisits,
   (VISIT.loticvisit_id IS NOT NULL) AS show_loticvisits,
   VISIT.equipment,
-   VISIT.chlorophytae_presence_sp,
-    VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
-    VISIT.coverage_rate_sp,
-    VISIT.submerged_coverage_sp,
-    VISIT.submerged_pvi_sp,
-    VISIT.emergents_sp,
-    VISIT.float_nymphaeids_sp,
-    VISIT.float_pleustophytes_sp,
-    VISIT.metaphyton_sp,
-   VISIT.chlorophytae_notes_sp,
-    VISIT.chlorophytae_notes_sp AS chlorophytae_specification,
+  VISIT.chlorophytae_presence_sp,
+  VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
+  VISIT.coverage_rate_sp,
+  VISIT.submerged_coverage_sp,
+  VISIT.submerged_pvi_sp,
+  VISIT.emergents_sp,
+  VISIT.float_nymphaeids_sp,
+  VISIT.float_pleustophytes_sp,
+  VISIT.metaphyton_sp,
+  VISIT.chlorophytae_notes_sp,
+  VISIT.chlorophytae_notes_sp AS chlorophytae_specification,
   VISIT.float_layer,
   VISIT.waterdepth_samplingpoint_cm,
   VISIT.secchi_depth_cm,
   VISIT.clear_to_bottom,
   VISIT.sludge_thickness,
   VISIT.waterlevel_elevation_mtaw,
-    VISIT.shading,
-    VISIT.hemispheric_photo,
-    VISIT.issue_waterlevel_accuracy,
-    VISIT.ice_layer_is_present,
+  VISIT.shading,
+  VISIT.hemispheric_photo,
+  VISIT.issue_waterlevel_accuracy,
+  VISIT.ice_layer_is_present,
   VISIT.sample_notes,
   VISIT.project_code,
   VISIT.recipient_code,
   VISIT.sample_contamination,
   VISIT.sample_contamination_reason,
   VISIT.sneller_cm,
-    VISIT.noteworthy_color_or_smell,
-    VISIT.other_plankton,
+  VISIT.noteworthy_color_or_smell,
+  VISIT.other_plankton,
   VISIT.xphoto_sample,
   VISIT.meandering,
   VISIT.flowvel,
@@ -86,14 +86,14 @@ inbound,FieldWork,"SELECT
   UOBS.notes AS unit_notes,
   UOBS.alert AS unit_alert,
   UOBS.photo AS unit_photo,
-    UOBS.chlorophytae_presence_unit,
-    UOBS.coverage_rate_unit,
-    UOBS.emergents_unit,
-    UOBS.float_nymphaeids_unit,
-    UOBS.float_pleustophytes_unit,
-    UOBS.chlorophytae_notes_unit,
+  UOBS.chlorophytae_presence_unit,
+  UOBS.coverage_rate_unit,
+  UOBS.emergents_unit,
+  UOBS.float_nymphaeids_unit,
+  UOBS.float_pleustophytes_unit,
+  UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
-    UOBS.dried_up,
+  UOBS.dried_up,
    (TRUE OR VISIT.link_observation_perturbation) AS link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -263,7 +263,7 @@ ON UPDATE TO ""inbound"".""FieldWork""
 DO ALSO
  UPDATE ""inbound"".""Visits""
  SET
-    show_vegetation_period_forms = NEW.show_vegetation_period_forms,
+  show_vegetation_period_forms = NEW.show_vegetation_period_forms,
   teammember_id = NEW.teammember_id,
   datetime_visit = NEW.datetime_visit,
   protocol_id = NEW.protocol_id,
@@ -287,34 +287,34 @@ DO ALSO
  UPDATE ""inbound"".""LenticVisits""
  SET
   equipment = NEW.equipment,
-   chlorophytae_presence_sp = NEW.chlorophytae_presence_sp,
-    coverage_rate_sp = NEW.coverage_rate_sp,
-    submerged_coverage_sp = NEW.submerged_coverage_sp,
-    submerged_pvi_sp = NEW.submerged_pvi_sp,
-    emergents_sp = NEW.emergents_sp,
-    float_nymphaeids_sp = NEW.float_nymphaeids_sp,
-    float_pleustophytes_sp = NEW.float_pleustophytes_sp,
-    metaphyton_sp = NEW.metaphyton_sp,
-   chlorophytae_notes_sp = NEW.chlorophytae_notes_sp,
+  chlorophytae_presence_sp = NEW.chlorophytae_presence_sp,
+  coverage_rate_sp = NEW.coverage_rate_sp,
+  submerged_coverage_sp = NEW.submerged_coverage_sp,
+  submerged_pvi_sp = NEW.submerged_pvi_sp,
+  emergents_sp = NEW.emergents_sp,
+  float_nymphaeids_sp = NEW.float_nymphaeids_sp,
+  float_pleustophytes_sp = NEW.float_pleustophytes_sp,
+  metaphyton_sp = NEW.metaphyton_sp,
+  chlorophytae_notes_sp = NEW.chlorophytae_notes_sp,
   float_layer = NEW.float_layer,
   waterdepth_samplingpoint_cm = NEW.waterdepth_samplingpoint_cm,
   secchi_depth_cm = NEW.secchi_depth_cm,
   clear_to_bottom = NEW.clear_to_bottom,
   sludge_thickness = NEW.sludge_thickness,
   waterlevel_elevation_mtaw = NEW.waterlevel_elevation_mtaw,
-    shading = NEW.shading,
-    hemispheric_photo = NEW.hemispheric_photo,
-    issue_waterlevel_accuracy = NEW.issue_waterlevel_accuracy,
-    ice_layer_is_present = NEW.ice_layer_is_present,
+  shading = NEW.shading,
+  hemispheric_photo = NEW.hemispheric_photo,
+  issue_waterlevel_accuracy = NEW.issue_waterlevel_accuracy,
+  ice_layer_is_present = NEW.ice_layer_is_present,
   sample_notes = NEW.sample_notes,
   project_code = NEW.project_code,
   recipient_code = NEW.recipient_code,
   sample_contamination = NEW.sample_contamination,
   sample_contamination_reason = NEW.sample_contamination_reason,
   sneller_cm = NEW.sneller_cm,
-    noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
-    other_plankton = NEW.other_plankton,
-    xphoto_sample = NEW.xphoto_sample
+  noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+  other_plankton = NEW.other_plankton,
+  xphoto_sample = NEW.xphoto_sample
  WHERE lenticvisit_id = OLD.lenticvisit_id
    AND visit_id = OLD.visit_id
    AND lenticvisit_id IS NOT NULL
@@ -344,8 +344,8 @@ DO ALSO
   equipment_recommendations = NEW.equipment_recommendations,
   is_secret_location = NEW.is_secret_location,
   crassula_was_here = NEW.crassula_was_here,
-    location_cluster = NEW.location_cluster,
-    amphibia = NEW.amphibia
+  location_cluster = NEW.location_cluster,
+  amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
@@ -367,12 +367,12 @@ DO ALSO
   notes,
   alert,
   photo,
-    chlorophytae_presence_unit,
+  chlorophytae_presence_unit,
   coverage_rate_unit,
   emergents_unit,
   float_nymphaeids_unit,
   float_pleustophytes_unit,
-    chlorophytae_notes_unit,
+  chlorophytae_notes_unit,
   organic_material,
   dried_up
  ) VALUES (
@@ -386,12 +386,12 @@ DO ALSO
   NEW.unit_notes,
   NEW.unit_alert,
   NEW.unit_photo,
-    NEW.chlorophytae_presence_unit,
-   NEW.coverage_rate_unit,
-   NEW.emergents_unit,
-   NEW.float_nymphaeids_unit,
-   NEW.float_pleustophytes_unit,
-    NEW.chlorophytae_notes_unit,
+  NEW.chlorophytae_presence_unit,
+  NEW.coverage_rate_unit,
+  NEW.emergents_unit,
+  NEW.float_nymphaeids_unit,
+  NEW.float_pleustophytes_unit,
+  NEW.chlorophytae_notes_unit,
   NEW.organic_material,
   NEW.dried_up
  )
@@ -615,6 +615,9 @@ outbound,FieldworkPlanning,"SELECT
   INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
+  INFO.crassula_was_here,
+  INFO.location_cluster,
+  INFO.amphibia,
   CAL.fieldcalendar_id,
   CAL.activity_group_id,
   ACT.activity_group,
@@ -648,6 +651,7 @@ outbound,FieldworkPlanning,"SELECT
   VISIT.date_visit,
   VISIT.photo,
   VISIT.protocol_id,
+  VISIT.courier_service,
   VISIT.visit_done,
   LOCEVAL.loceval_type_assessed,
   LOCEVAL.loceval_positive,
@@ -676,7 +680,10 @@ outbound,FieldworkPlanning,"SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    SUBSTRING(ACT.activity_group from 5 for 4)  || ' ' ||
+    CASE WHEN INFO.location_cluster IS NULL
+      THEN SUBSTRING(ACT.activity_group from 5 for 4)
+      ELSE INFO.location_cluster
+    END || ' ' ||
     CASE WHEN
       (CAL.priority IS NULL)
       THEN '(/) '
@@ -799,6 +806,7 @@ DO ALSO
   teammember_assigned = NEW.teammember_assigned,
   date_visit_planned = NEW.date_visit_planned,
   preparation_notes = NEW.preparation_notes,
+  courier_service = NEW.courier_service,
   show_vegetation_period_forms = NEW.show_vegetation_period_forms
  WHERE visit_id = OLD.visit_id
 ;
@@ -813,7 +821,10 @@ DO ALSO
  SET
   permission_notes = NEW.permission_notes,
   equipment_recommendations = NEW.equipment_recommendations,
-  is_secret_location = NEW.is_secret_location
+  is_secret_location = NEW.is_secret_location,
+  crassula_was_here = NEW.crassula_was_here,
+  location_cluster = NEW.location_cluster,
+  amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;","viewer_mnmdb, tester_mnmdb","planner_surfdb, tester_mnmdb",Fieldwork preparation and planning for groundwater-related work,0
 outbound,LocevalInfo,"SELECT

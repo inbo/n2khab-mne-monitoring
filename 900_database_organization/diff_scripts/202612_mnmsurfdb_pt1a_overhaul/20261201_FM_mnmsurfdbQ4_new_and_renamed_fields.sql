@@ -961,4 +961,4 @@ GRANT SELECT ON  "outbound"."FieldworkPlanning"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "outbound"."FieldworkPlanning"  TO  planner_surfdb;
 
 
-COMMIT;
+ABORT; -- deployed 20261215

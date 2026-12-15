@@ -56,4 +56,4 @@ COMMENT ON COLUMN "inbound"."UnitObservations".organic_material IS E'(weinig, ma
 
 -- re-create FieldWork View!
 
-COMMIT;
+ABORT; -- deployed 20261215

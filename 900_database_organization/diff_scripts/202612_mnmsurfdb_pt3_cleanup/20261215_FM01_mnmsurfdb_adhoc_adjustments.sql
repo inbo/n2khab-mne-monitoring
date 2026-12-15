@@ -659,4 +659,4 @@ GRANT SELECT ON  "inbound"."MyFieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."MyFieldWork"  TO  user_surfdb;
 
 
-COMMIT;
+ABORT; -- deployed 20261215

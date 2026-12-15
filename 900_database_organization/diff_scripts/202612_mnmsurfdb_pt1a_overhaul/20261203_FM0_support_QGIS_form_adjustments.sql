@@ -687,4 +687,4 @@ DO INSTEAD NOTHING;
 GRANT SELECT ON  "inbound"."AllVisits"  TO  viewer_mnmdb;
 
 
-COMMIT;
+ABORT; -- deployed 20261215

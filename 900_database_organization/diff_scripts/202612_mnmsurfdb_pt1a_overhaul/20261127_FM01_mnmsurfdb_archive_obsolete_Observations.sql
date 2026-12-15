@@ -16,4 +16,5 @@ DROP TABLE IF EXISTS "inbound"."TerraBioObservations";
 DROP TABLE IF EXISTS "inbound"."AquaBioObservations";
 DROP TABLE IF EXISTS "inbound"."LanduseObservations";
 
-COMMIT;
+
+ABORT; -- deployed 20261215

@@ -1,5 +1,10 @@
 BEGIN;
 
+
+DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
+DROP VIEW IF EXISTS "inbound"."AllVisits" CASCADE;
+DROP VIEW IF EXISTS "inbound"."SampleContextObservations" CASCADE;
+
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN watertemperature_celsius;
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN sample_ph;
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN electric_conductivity_mus_cm;
@@ -9,30 +14,29 @@ ALTER TABLE "inbound"."LenticVisits" DROP COLUMN color;
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN smell;
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN zooplankton;
 ALTER TABLE "inbound"."LenticVisits" DROP COLUMN macroinvertebrates;
-ALTER TABLE "inbound"."LenticVisits" DROP COLUMN phytoplankton;
-ALTER TABLE "inbound"."LenticVisits" DROP COLUMN ice_layer_cm;
-ALTER TABLE "inbound"."LenticVisits" DROP COLUMN latest_calibration;
+ALTER TABLE "inbound"."LenticVisits" DROP COLUMN IF EXISTS phytoplankton;
+ALTER TABLE "inbound"."LenticVisits" DROP COLUMN IF EXISTS ice_layer_cm;
+ALTER TABLE "inbound"."LenticVisits" DROP COLUMN IF EXISTS latest_calibration;
 
 
 
-
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN waterdepth_samplingpoint_m;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN ice_layer_cm;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN vegetation_and_algae;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN color;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN smell;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN sample_ph;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN watertemperature_celsius;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN electric_conductivity_mus_cm;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN dissolved_oxygen_mg_l;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN dissolved_oxygen_percent;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN turbidity;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN latest_calibration;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN phytoplankton;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN zooplankton;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN macroinvertebrates;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN open_water;
-ALTER TABLE "inbound"."LoticVisits" DROP COLUMN water_clarity;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS waterdepth_samplingpoint_m;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS ice_layer_cm;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS vegetation_and_algae;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS color;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS smell;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS sample_ph;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS watertemperature_celsius;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS electric_conductivity_mus_cm;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS dissolved_oxygen_mg_l;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS dissolved_oxygen_percent;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS turbidity;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS latest_calibration;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS phytoplankton;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS zooplankton;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS macroinvertebrates;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS open_water;
+ALTER TABLE "inbound"."LoticVisits" DROP COLUMN IF EXISTS water_clarity;
 
 ALTER TABLE "inbound"."LoticVisits" ADD COLUMN chlorophytae_presence_sp boolean;
 ALTER TABLE "inbound"."LoticVisits" ADD COLUMN coverage_rate_sp integer CHECK (coverage_rate_sp >= 0);
@@ -108,4 +112,31 @@ ALTER TABLE "inbound"."MeteorolObservations" DROP COLUMN prior_48h;
 ALTER TABLE "inbound"."MeteorolObservations" DROP COLUMN airtemperature_celsius;
 ALTER TABLE "inbound"."MeteorolObservations" DROP COLUMN ice_layer_cm;
 
-COMMIT;
+
+/* restore view */
+
+
+-- CREATE VIEW "inbound"."FieldWork" AS
+-- !! requires extra fields (next diff script)
+
+
+CREATE VIEW "inbound"."AllVisits" AS
+SELECT *
+FROM ONLY "inbound"."Visits"
+NATURAL FULL JOIN "inbound"."LenticVisits"
+NATURAL FULL JOIN "inbound"."LoticVisits"
+NATURAL FULL JOIN "inbound"."OtherVisits"
+ORDER BY visit_id ASC
+;
+
+
+-- first, erase all default updating activities
+CREATE RULE AllVisits_upd0 AS
+ON UPDATE TO "inbound"."AllVisits"
+DO INSTEAD NOTHING;
+
+
+GRANT SELECT ON  "inbound"."AllVisits"  TO  viewer_mnmdb;
+
+
+ABORT; -- deployed 20261215
