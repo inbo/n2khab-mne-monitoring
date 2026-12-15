@@ -825,16 +825,6 @@
         </config>
       </editWidget>
     </field>
-    <field configurationFlags="0" name="stratum">
-      <editWidget type="TextEdit">
-        <config>
-          <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
-          </Option>
-        </config>
-      </editWidget>
-    </field>
     <field configurationFlags="0" name="activity_group_id">
       <editWidget type="ValueRelation">
         <config>
@@ -1043,16 +1033,6 @@
         </config>
       </editWidget>
     </field>
-    <field configurationFlags="0" name="recovery_hints">
-      <editWidget type="TextEdit">
-        <config>
-          <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
-          </Option>
-        </config>
-      </editWidget>
-    </field>
     <field configurationFlags="0" name="equipment_recommendations">
       <editWidget type="TextEdit">
         <config>
@@ -1075,17 +1055,28 @@
         </config>
       </editWidget>
     </field>
-    <field configurationFlags="0" name="permission_notes">
-      <editWidget type="TextEdit">
+    <field configurationFlags="0" name="crassula_was_here">
+      <editWidget type="CheckBox">
         <config>
           <Option type="Map">
-            <Option name="IsMultiline" type="bool" value="false"/>
-            <Option name="UseHtml" type="bool" value="false"/>
+            <Option name="AllowNullState" type="bool" value="false"/>
+            <Option name="CheckedState" type="invalid"/>
+            <Option name="TextDisplayMethod" type="int" value="0"/>
+            <Option name="UncheckedState" type="invalid"/>
           </Option>
         </config>
       </editWidget>
     </field>
-    <field configurationFlags="0" name="crassula_was_here">
+    <field configurationFlags="0" name="location_cluster">
+      <editWidget type="UniqueValues">
+        <config>
+          <Option type="Map">
+            <Option name="Editable" type="bool" value="true"/>
+          </Option>
+        </config>
+      </editWidget>
+    </field>
+    <field configurationFlags="0" name="amphibia">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -1319,6 +1310,18 @@
         </config>
       </editWidget>
     </field>
+    <field configurationFlags="0" name="courier_service">
+      <editWidget type="CheckBox">
+        <config>
+          <Option type="Map">
+            <Option name="AllowNullState" type="bool" value="false"/>
+            <Option name="CheckedState" type="invalid"/>
+            <Option name="TextDisplayMethod" type="int" value="0"/>
+            <Option name="UncheckedState" type="invalid"/>
+          </Option>
+        </config>
+      </editWidget>
+    </field>
     <field configurationFlags="0" name="notes">
       <editWidget type="TextEdit">
         <config>
@@ -1511,7 +1514,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -1567,7 +1570,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -1906,18 +1909,6 @@
         </config>
       </editWidget>
     </field>
-    <field configurationFlags="0" name="link_observation_samplecontext">
-      <editWidget type="CheckBox">
-        <config>
-          <Option type="Map">
-            <Option name="AllowNullState" type="bool" value="false"/>
-            <Option name="CheckedState" type="invalid"/>
-            <Option name="TextDisplayMethod" type="int" value="0"/>
-            <Option name="UncheckedState" type="invalid"/>
-          </Option>
-        </config>
-      </editWidget>
-    </field>
     <field configurationFlags="0" name="unitobservation_id">
       <editWidget type="Range">
         <config>
@@ -1999,7 +1990,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -2013,7 +2004,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -2027,7 +2018,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -2041,21 +2032,7 @@
             <Option name="Min" type="int" value="0"/>
             <Option name="Precision" type="int" value="0"/>
             <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
-          </Option>
-        </config>
-      </editWidget>
-    </field>
-    <field configurationFlags="0" name="metaphyton_unit">
-      <editWidget type="Range">
-        <config>
-          <Option type="Map">
-            <Option name="AllowNull" type="bool" value="true"/>
-            <Option name="Max" type="int" value="100"/>
-            <Option name="Min" type="int" value="0"/>
-            <Option name="Precision" type="int" value="0"/>
-            <Option name="Step" type="int" value="5"/>
-            <Option name="Style" type="QString" value="Dial"/>
+            <Option name="Style" type="QString" value="Slider"/>
           </Option>
         </config>
       </editWidget>
@@ -2101,7 +2078,7 @@
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
-            <Option name="AllowNullState" type="bool" value="true"/>
+            <Option name="AllowNullState" type="bool" value="false"/>
             <Option name="CheckedState" type="invalid"/>
             <Option name="TextDisplayMethod" type="int" value="0"/>
             <Option name="UncheckedState" type="invalid"/>
@@ -2552,40 +2529,40 @@
     <alias field="grts_address" index="2" name="GRTS adres"/>
     <alias field="is_cell_center" index="3" name=""/>
     <alias field="strata" index="4" name=""/>
-    <alias field="stratum" index="5" name="strata"/>
-    <alias field="activity_group_id" index="6" name="activiteit"/>
-    <alias field="activity_rank" index="7" name="activiteit volgorde"/>
-    <alias field="date_start" index="8" name=""/>
-    <alias field="teammember_assigned" index="9" name="teamlid toegewezen"/>
-    <alias field="is_scheduled" index="10" name="staat gepland"/>
-    <alias field="date_visit_planned" index="11" name="datum bezoek gepland"/>
-    <alias field="days_to_visit" index="12" name="dagen tot gepland bezoek"/>
-    <alias field="days_to_deadline" index="13" name="dagen tot eind panel"/>
-    <alias field="preparation_notes" index="14" name="opmerkingen planning"/>
-    <alias field="show_vegetation_period_forms" index="15" name="lente-/zomeractiviteit"/>
-    <alias field="locationinfo_id" index="16" name="index locatie-info's (technisch)"/>
-    <alias field="accessibility_inaccessible" index="17" name="locatie ontoegankelijk"/>
-    <alias field="accessibility_revisit" index="18" name="ontoegankelijkheid eind"/>
-    <alias field="landowner" index="19" name="eigenaar"/>
-    <alias field="recovery_hints" index="20" name="terugvind-tips"/>
-    <alias field="equipment_recommendations" index="21" name="uitrusting aanbevolen"/>
-    <alias field="is_secret_location" index="22" name="privé"/>
-    <alias field="permission_notes" index="23" name=""/>
-    <alias field="crassula_was_here" index="24" name="watercrassula aanwezig"/>
-    <alias field="loceval_date" index="25" name="datum loceval"/>
-    <alias field="loceval_name" index="26" name="teamlid loceval"/>
-    <alias field="type_assessed" index="27" name=""/>
-    <alias field="type_is_absent" index="28" name=""/>
-    <alias field="loceval_photo" index="29" name="foto loceval"/>
-    <alias field="loceval_notes" index="30" name="notities loceval"/>
-    <alias field="activity_group" index="31" name="activiteitsgroep"/>
-    <alias field="is_field_activity" index="32" name="is veldactiviteit"/>
-    <alias field="is_surf_activity" index="33" name="is oppervlaktewateractiviteit"/>
-    <alias field="default_protocol_id" index="34" name="standaard-protocol"/>
-    <alias field="visit_id" index="35" name="bezoeks-id (technisch)"/>
-    <alias field="teammember_id" index="36" name="teamlid uitvoering"/>
-    <alias field="datetime_visit" index="37" name="datum/tijd bezoek"/>
-    <alias field="protocol_id" index="38" name="protocol"/>
+    <alias field="activity_group_id" index="5" name="activiteit"/>
+    <alias field="activity_rank" index="6" name="activiteit volgorde"/>
+    <alias field="date_start" index="7" name=""/>
+    <alias field="teammember_assigned" index="8" name="teamlid toegewezen"/>
+    <alias field="is_scheduled" index="9" name="staat gepland"/>
+    <alias field="date_visit_planned" index="10" name="datum bezoek gepland"/>
+    <alias field="days_to_visit" index="11" name="dagen tot gepland bezoek"/>
+    <alias field="days_to_deadline" index="12" name="dagen tot eind panel"/>
+    <alias field="preparation_notes" index="13" name="opmerkingen planning"/>
+    <alias field="show_vegetation_period_forms" index="14" name="lente-/zomeractiviteit"/>
+    <alias field="locationinfo_id" index="15" name="index locatie-info's (technisch)"/>
+    <alias field="accessibility_inaccessible" index="16" name="locatie ontoegankelijk"/>
+    <alias field="accessibility_revisit" index="17" name="ontoegankelijkheid eind"/>
+    <alias field="landowner" index="18" name="eigenaar"/>
+    <alias field="equipment_recommendations" index="19" name="uitrusting aanbevolen"/>
+    <alias field="is_secret_location" index="20" name="privé"/>
+    <alias field="crassula_was_here" index="21" name="watercrassula aanwezig"/>
+    <alias field="location_cluster" index="22" name="cluster"/>
+    <alias field="amphibia" index="23" name="amfibiënbescherming"/>
+    <alias field="loceval_date" index="24" name="datum loceval"/>
+    <alias field="loceval_name" index="25" name="teamlid loceval"/>
+    <alias field="type_assessed" index="26" name=""/>
+    <alias field="type_is_absent" index="27" name=""/>
+    <alias field="loceval_photo" index="28" name="foto loceval"/>
+    <alias field="loceval_notes" index="29" name="notities loceval"/>
+    <alias field="activity_group" index="30" name="activiteitsgroep"/>
+    <alias field="is_field_activity" index="31" name="is veldactiviteit"/>
+    <alias field="is_surf_activity" index="32" name="is oppervlaktewateractiviteit"/>
+    <alias field="default_protocol_id" index="33" name="standaard-protocol"/>
+    <alias field="visit_id" index="34" name="bezoeks-id (technisch)"/>
+    <alias field="teammember_id" index="35" name="teamlid uitvoering"/>
+    <alias field="datetime_visit" index="36" name="datum/tijd bezoek"/>
+    <alias field="protocol_id" index="37" name="protocol"/>
+    <alias field="courier_service" index="38" name="koeriersdienst"/>
     <alias field="notes" index="39" name="opmerkingen"/>
     <alias field="photo" index="40" name="foto locatie @staalnamepunt"/>
     <alias field="issues" index="41" name="problemen opgetreden?"/>
@@ -2632,65 +2609,65 @@
     <alias field="barriers" index="82" name=""/>
     <alias field="current_pits" index="83" name=""/>
     <alias field="link_observation_unit" index="84" name="kenmerken poel ingeven"/>
-    <alias field="link_observation_samplecontext" index="85" name="poel"/>
-    <alias field="unitobservation_id" index="86" name=""/>
-    <alias field="unit_notes" index="87" name="opmerkingen"/>
-    <alias field="unit_alert" index="88" name="aandacht!"/>
-    <alias field="unit_photo" index="89" name="foto poel (optioneel)"/>
-    <alias field="chlorophytae_presence_unit" index="90" name="vegetatie/metaphyton plas"/>
-    <alias field="coverage_rate_unit" index="91" name="bedekking @PLAS (%)"/>
-    <alias field="emergents_unit" index="92" name="emergente @PLAS (%)"/>
-    <alias field="float_nymphaeids_unit" index="93" name="nymphaeide @PLAS (%)"/>
-    <alias field="float_pleustophytes_unit" index="94" name="pleustophyten @PLAS (%)"/>
-    <alias field="metaphyton_unit" index="95" name="metaphyton @PLAS (%)"/>
-    <alias field="chlorophytae_notes_unit" index="96" name="specificatie plantachtigen in de plas"/>
-    <alias field="organic_material" index="97" name="grof organisch materiaal / DPM"/>
-    <alias field="dried_up" index="98" name="droogval"/>
-    <alias field="link_observation_perturbation" index="99" name="verstoringen ingeven"/>
-    <alias field="perturbationobservation_id" index="100" name=""/>
-    <alias field="perturbation_notes" index="101" name="opmerking"/>
-    <alias field="perturbation_alert" index="102" name="aandacht!"/>
-    <alias field="perturbation_photo" index="103" name="foto verstoring (optioneel)"/>
-    <alias field="other_perturbations" index="104" name="andere verstoringen"/>
-    <alias field="cow_pats" index="105" name="koeienvlaaien"/>
-    <alias field="other_animal_manure" index="106" name="andere dierlijke mest"/>
-    <alias field="grazers" index="107" name="grazers"/>
-    <alias field="trampling" index="108" name="trampling"/>
-    <alias field="intense_livestock_farming" index="109" name="(Intensieve) veehouderij in de buurt"/>
-    <alias field="agriculture_nearby" index="110" name="akkers in de buurt"/>
-    <alias field="recent_fertilization_nearby" index="111" name="recente bemesting in de buurt"/>
-    <alias field="busy_roads_nearby" index="112" name="drukke verkeerswegen in de buurt"/>
-    <alias field="industry_nearby" index="113" name="industrie in de buurt"/>
-    <alias field="fish" index="114" name="vis"/>
-    <alias field="birds" index="115" name="vogels"/>
-    <alias field="bird_droppings" index="116" name="vogeluitwerpselen"/>
-    <alias field="beaver" index="117" name="bever"/>
-    <alias field="invasive_species" index="118" name="invasieve soorten"/>
-    <alias field="bank_reinforcement" index="119" name="oeverversteviging"/>
-    <alias field="drainage_structures" index="120" name="drainagestructuren"/>
-    <alias field="fencing" index="121" name="prikkel- of schrikdraad"/>
-    <alias field="link_observation_meteorology" index="122" name="weer ingeven"/>
-    <alias field="meteorolobservation_id" index="123" name=""/>
-    <alias field="meteo_notes" index="124" name="opmerkingen"/>
-    <alias field="meteo_alert" index="125" name="aandacht!"/>
-    <alias field="meteo_photo" index="126" name="foto weer (optioneel)"/>
-    <alias field="exceptional" index="127" name="uitzonderlijke/extreme weersomstandigheden"/>
-    <alias field="precipitation" index="128" name="neerslag nu"/>
-    <alias field="precipitation_specify" index="129" name="soort neerslag"/>
-    <alias field="precipitation_intensity" index="130" name="intensiteit neerslag"/>
-    <alias field="overcast" index="131" name="actuele bewolking"/>
-    <alias field="wind" index="132" name="actuele windcondities"/>
-    <alias field="status" index="133" name=""/>
-    <alias field="label" index="134" name=""/>
+    <alias field="unitobservation_id" index="85" name=""/>
+    <alias field="unit_notes" index="86" name="opmerkingen"/>
+    <alias field="unit_alert" index="87" name="aandacht!"/>
+    <alias field="unit_photo" index="88" name="foto poel (optioneel)"/>
+    <alias field="chlorophytae_presence_unit" index="89" name="vegetatie/metaphyton plas"/>
+    <alias field="coverage_rate_unit" index="90" name="bedekking @PLAS (%)"/>
+    <alias field="emergents_unit" index="91" name="emergente @PLAS (%)"/>
+    <alias field="float_nymphaeids_unit" index="92" name="nymphaeide @PLAS (%)"/>
+    <alias field="float_pleustophytes_unit" index="93" name="pleustophyten @PLAS (%)"/>
+    <alias field="chlorophytae_notes_unit" index="94" name="specificatie plantachtigen in de plas"/>
+    <alias field="organic_material" index="95" name="grof organisch materiaal / DPM"/>
+    <alias field="dried_up" index="96" name="droogval"/>
+    <alias field="link_observation_perturbation" index="97" name="verstoringen ingeven"/>
+    <alias field="perturbationobservation_id" index="98" name=""/>
+    <alias field="perturbation_notes" index="99" name="opmerking"/>
+    <alias field="perturbation_alert" index="100" name="aandacht!"/>
+    <alias field="perturbation_photo" index="101" name="foto verstoring (optioneel)"/>
+    <alias field="other_perturbations" index="102" name="andere verstoringen"/>
+    <alias field="cow_pats" index="103" name="koeienvlaaien"/>
+    <alias field="other_animal_manure" index="104" name="andere dierlijke mest"/>
+    <alias field="grazers" index="105" name="grazers"/>
+    <alias field="trampling" index="106" name="trampling"/>
+    <alias field="intense_livestock_farming" index="107" name="(Intensieve) veehouderij in de buurt"/>
+    <alias field="agriculture_nearby" index="108" name="akkers in de buurt"/>
+    <alias field="recent_fertilization_nearby" index="109" name="recente bemesting in de buurt"/>
+    <alias field="busy_roads_nearby" index="110" name="drukke verkeerswegen in de buurt"/>
+    <alias field="industry_nearby" index="111" name="industrie in de buurt"/>
+    <alias field="fish" index="112" name="vis"/>
+    <alias field="birds" index="113" name="vogels"/>
+    <alias field="bird_droppings" index="114" name="vogeluitwerpselen"/>
+    <alias field="beaver" index="115" name="bever"/>
+    <alias field="invasive_species" index="116" name="invasieve soorten"/>
+    <alias field="bank_reinforcement" index="117" name="oeverversteviging"/>
+    <alias field="drainage_structures" index="118" name="drainagestructuren"/>
+    <alias field="fencing" index="119" name="prikkel- of schrikdraad"/>
+    <alias field="link_observation_meteorology" index="120" name="weer ingeven"/>
+    <alias field="meteorolobservation_id" index="121" name=""/>
+    <alias field="meteo_notes" index="122" name="opmerkingen"/>
+    <alias field="meteo_alert" index="123" name="aandacht!"/>
+    <alias field="meteo_photo" index="124" name="foto weer (optioneel)"/>
+    <alias field="exceptional" index="125" name="uitzonderlijke/extreme weersomstandigheden"/>
+    <alias field="precipitation" index="126" name="neerslag nu"/>
+    <alias field="precipitation_specify" index="127" name="soort neerslag"/>
+    <alias field="precipitation_intensity" index="128" name="intensiteit neerslag"/>
+    <alias field="overcast" index="129" name="actuele bewolking"/>
+    <alias field="wind" index="130" name="actuele windcondities"/>
+    <alias field="status" index="131" name=""/>
+    <alias field="label" index="132" name=""/>
   </aliases>
   <customComments>
     <customComment field="strata" value="bezoek bedient welke type(s)/strata?"/>
-    <customComment field="stratum" value="bezoek bedient welke type(s)/strata?"/>
     <customComment field="show_vegetation_period_forms" value="aanvinken om extra velden voor lente en zomer zichtbaar te maken"/>
     <customComment field="accessibility_revisit" value="(inschatting)"/>
     <customComment field="is_secret_location" value="verdere info: zie geheime google sheet"/>
     <customComment field="crassula_was_here" value="aanduiden van de aanwezigheid van Crassula helmsii"/>
+    <customComment field="location_cluster" value="groep van locaties die mogelijk samen bemonsterd worden (vrije invoer)"/>
+    <customComment field="amphibia" value="besmettingsgevaar - extra aandacht voor de kleine kruipers en springers"/>
     <customComment field="protocol_id" value="select the protocol which you followed for this procedure"/>
+    <customComment field="courier_service" value="inlevering stalen via een dienstverlener"/>
     <customComment field="notes" value="(locatie/activiteit algemeen)"/>
     <customComment field="photo" value="t.h.v. staalnamepunt; verplicht"/>
     <customComment field="issues" value="specifieer in de opmerkingen"/>
@@ -2717,7 +2694,6 @@
     <customComment field="emergents_unit" value="emergente (% bedekking) hele plas"/>
     <customComment field="float_nymphaeids_unit" value="vastzittend drijvende/met wortels in benthos (% bedekking) hele plas"/>
     <customComment field="float_pleustophytes_unit" value="vrij drijvende (% bedekking) hele plas"/>
-    <customComment field="metaphyton_unit" value="metafyton / algen enz (% bedekking) hele plas"/>
     <customComment field="chlorophytae_notes_unit" value="vegetatie/metaphyton/drijflaag hele plas"/>
     <customComment field="organic_material" value="(weinig, matig, veel)"/>
     <customComment field="perturbation_alert" value="hier moeten we nog iets achteraf bekijken"/>
@@ -2750,7 +2726,6 @@
     <policy field="grts_address" policy="DefaultValue"/>
     <policy field="is_cell_center" policy="DefaultValue"/>
     <policy field="strata" policy="DefaultValue"/>
-    <policy field="stratum" policy="DefaultValue"/>
     <policy field="activity_group_id" policy="DefaultValue"/>
     <policy field="activity_rank" policy="DefaultValue"/>
     <policy field="date_start" policy="DefaultValue"/>
@@ -2765,11 +2740,11 @@
     <policy field="accessibility_inaccessible" policy="DefaultValue"/>
     <policy field="accessibility_revisit" policy="DefaultValue"/>
     <policy field="landowner" policy="DefaultValue"/>
-    <policy field="recovery_hints" policy="DefaultValue"/>
     <policy field="equipment_recommendations" policy="DefaultValue"/>
     <policy field="is_secret_location" policy="DefaultValue"/>
-    <policy field="permission_notes" policy="DefaultValue"/>
     <policy field="crassula_was_here" policy="DefaultValue"/>
+    <policy field="location_cluster" policy="DefaultValue"/>
+    <policy field="amphibia" policy="DefaultValue"/>
     <policy field="loceval_date" policy="DefaultValue"/>
     <policy field="loceval_name" policy="DefaultValue"/>
     <policy field="type_assessed" policy="DefaultValue"/>
@@ -2784,6 +2759,7 @@
     <policy field="teammember_id" policy="DefaultValue"/>
     <policy field="datetime_visit" policy="DefaultValue"/>
     <policy field="protocol_id" policy="DefaultValue"/>
+    <policy field="courier_service" policy="DefaultValue"/>
     <policy field="notes" policy="DefaultValue"/>
     <policy field="photo" policy="DefaultValue"/>
     <policy field="issues" policy="DefaultValue"/>
@@ -2830,7 +2806,6 @@
     <policy field="barriers" policy="DefaultValue"/>
     <policy field="current_pits" policy="DefaultValue"/>
     <policy field="link_observation_unit" policy="DefaultValue"/>
-    <policy field="link_observation_samplecontext" policy="DefaultValue"/>
     <policy field="unitobservation_id" policy="DefaultValue"/>
     <policy field="unit_notes" policy="DefaultValue"/>
     <policy field="unit_alert" policy="DefaultValue"/>
@@ -2840,7 +2815,6 @@
     <policy field="emergents_unit" policy="DefaultValue"/>
     <policy field="float_nymphaeids_unit" policy="DefaultValue"/>
     <policy field="float_pleustophytes_unit" policy="DefaultValue"/>
-    <policy field="metaphyton_unit" policy="DefaultValue"/>
     <policy field="chlorophytae_notes_unit" policy="DefaultValue"/>
     <policy field="organic_material" policy="DefaultValue"/>
     <policy field="dried_up" policy="DefaultValue"/>
@@ -2887,7 +2861,6 @@
     <default applyOnUpdate="0" expression="" field="grts_address"/>
     <default applyOnUpdate="0" expression="" field="is_cell_center"/>
     <default applyOnUpdate="0" expression="" field="strata"/>
-    <default applyOnUpdate="0" expression="" field="stratum"/>
     <default applyOnUpdate="0" expression="" field="activity_group_id"/>
     <default applyOnUpdate="0" expression="" field="activity_rank"/>
     <default applyOnUpdate="0" expression="" field="date_start"/>
@@ -2902,11 +2875,11 @@
     <default applyOnUpdate="0" expression="" field="accessibility_inaccessible"/>
     <default applyOnUpdate="0" expression="" field="accessibility_revisit"/>
     <default applyOnUpdate="0" expression="" field="landowner"/>
-    <default applyOnUpdate="0" expression="" field="recovery_hints"/>
     <default applyOnUpdate="0" expression="" field="equipment_recommendations"/>
     <default applyOnUpdate="0" expression="" field="is_secret_location"/>
-    <default applyOnUpdate="0" expression="" field="permission_notes"/>
     <default applyOnUpdate="0" expression="" field="crassula_was_here"/>
+    <default applyOnUpdate="0" expression="" field="location_cluster"/>
+    <default applyOnUpdate="0" expression="" field="amphibia"/>
     <default applyOnUpdate="0" expression="" field="loceval_date"/>
     <default applyOnUpdate="0" expression="" field="loceval_name"/>
     <default applyOnUpdate="0" expression="" field="type_assessed"/>
@@ -2921,6 +2894,7 @@
     <default applyOnUpdate="0" expression="" field="teammember_id"/>
     <default applyOnUpdate="1" expression="now()" field="datetime_visit"/>
     <default applyOnUpdate="1" expression="default_protocol_id" field="protocol_id"/>
+    <default applyOnUpdate="0" expression="" field="courier_service"/>
     <default applyOnUpdate="0" expression="" field="notes"/>
     <default applyOnUpdate="0" expression="" field="photo"/>
     <default applyOnUpdate="0" expression="" field="issues"/>
@@ -2967,7 +2941,6 @@
     <default applyOnUpdate="0" expression="" field="barriers"/>
     <default applyOnUpdate="0" expression="" field="current_pits"/>
     <default applyOnUpdate="0" expression="TRUE" field="link_observation_unit"/>
-    <default applyOnUpdate="0" expression="" field="link_observation_samplecontext"/>
     <default applyOnUpdate="0" expression="" field="unitobservation_id"/>
     <default applyOnUpdate="0" expression="" field="unit_notes"/>
     <default applyOnUpdate="0" expression="" field="unit_alert"/>
@@ -2977,10 +2950,9 @@
     <default applyOnUpdate="0" expression="" field="emergents_unit"/>
     <default applyOnUpdate="0" expression="" field="float_nymphaeids_unit"/>
     <default applyOnUpdate="0" expression="" field="float_pleustophytes_unit"/>
-    <default applyOnUpdate="0" expression="" field="metaphyton_unit"/>
     <default applyOnUpdate="0" expression="" field="chlorophytae_notes_unit"/>
     <default applyOnUpdate="0" expression="NULL" field="organic_material"/>
-    <default applyOnUpdate="0" expression="" field="dried_up"/>
+    <default applyOnUpdate="0" expression="FALSE" field="dried_up"/>
     <default applyOnUpdate="0" expression="" field="link_observation_perturbation"/>
     <default applyOnUpdate="0" expression="" field="perturbationobservation_id"/>
     <default applyOnUpdate="0" expression="" field="perturbation_notes"/>
@@ -3024,7 +2996,6 @@
     <constraint constraints="0" exp_strength="0" field="grts_address" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="is_cell_center" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="strata" notnull_strength="0" unique_strength="0"/>
-    <constraint constraints="0" exp_strength="0" field="stratum" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="activity_group_id" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="activity_rank" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="date_start" notnull_strength="0" unique_strength="0"/>
@@ -3039,11 +3010,11 @@
     <constraint constraints="0" exp_strength="0" field="accessibility_inaccessible" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="accessibility_revisit" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="landowner" notnull_strength="0" unique_strength="0"/>
-    <constraint constraints="0" exp_strength="0" field="recovery_hints" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="equipment_recommendations" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="is_secret_location" notnull_strength="0" unique_strength="0"/>
-    <constraint constraints="0" exp_strength="0" field="permission_notes" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="crassula_was_here" notnull_strength="0" unique_strength="0"/>
+    <constraint constraints="0" exp_strength="0" field="location_cluster" notnull_strength="0" unique_strength="0"/>
+    <constraint constraints="0" exp_strength="0" field="amphibia" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="loceval_date" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="loceval_name" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="type_assessed" notnull_strength="0" unique_strength="0"/>
@@ -3058,6 +3029,7 @@
     <constraint constraints="1" exp_strength="0" field="teammember_id" notnull_strength="1" unique_strength="0"/>
     <constraint constraints="1" exp_strength="0" field="datetime_visit" notnull_strength="1" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="protocol_id" notnull_strength="0" unique_strength="0"/>
+    <constraint constraints="0" exp_strength="0" field="courier_service" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="notes" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="photo" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="issues" notnull_strength="0" unique_strength="0"/>
@@ -3104,7 +3076,6 @@
     <constraint constraints="0" exp_strength="0" field="barriers" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="current_pits" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="link_observation_unit" notnull_strength="0" unique_strength="0"/>
-    <constraint constraints="0" exp_strength="0" field="link_observation_samplecontext" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="unitobservation_id" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="unit_notes" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="unit_alert" notnull_strength="0" unique_strength="0"/>
@@ -3114,7 +3085,6 @@
     <constraint constraints="0" exp_strength="0" field="emergents_unit" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="float_nymphaeids_unit" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="float_pleustophytes_unit" notnull_strength="0" unique_strength="0"/>
-    <constraint constraints="0" exp_strength="0" field="metaphyton_unit" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="chlorophytae_notes_unit" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="organic_material" notnull_strength="0" unique_strength="0"/>
     <constraint constraints="0" exp_strength="0" field="dried_up" notnull_strength="0" unique_strength="0"/>
@@ -3161,7 +3131,6 @@
     <constraint desc="" exp="" field="grts_address"/>
     <constraint desc="" exp="" field="is_cell_center"/>
     <constraint desc="" exp="" field="strata"/>
-    <constraint desc="" exp="" field="stratum"/>
     <constraint desc="" exp="" field="activity_group_id"/>
     <constraint desc="" exp="" field="activity_rank"/>
     <constraint desc="" exp="" field="date_start"/>
@@ -3176,11 +3145,11 @@
     <constraint desc="" exp="" field="accessibility_inaccessible"/>
     <constraint desc="" exp="" field="accessibility_revisit"/>
     <constraint desc="" exp="" field="landowner"/>
-    <constraint desc="" exp="" field="recovery_hints"/>
     <constraint desc="" exp="" field="equipment_recommendations"/>
     <constraint desc="" exp="" field="is_secret_location"/>
-    <constraint desc="" exp="" field="permission_notes"/>
     <constraint desc="" exp="" field="crassula_was_here"/>
+    <constraint desc="" exp="" field="location_cluster"/>
+    <constraint desc="" exp="" field="amphibia"/>
     <constraint desc="" exp="" field="loceval_date"/>
     <constraint desc="" exp="" field="loceval_name"/>
     <constraint desc="" exp="" field="type_assessed"/>
@@ -3195,6 +3164,7 @@
     <constraint desc="" exp="" field="teammember_id"/>
     <constraint desc="" exp="" field="datetime_visit"/>
     <constraint desc="" exp="" field="protocol_id"/>
+    <constraint desc="" exp="" field="courier_service"/>
     <constraint desc="" exp="" field="notes"/>
     <constraint desc="" exp="" field="photo"/>
     <constraint desc="" exp="" field="issues"/>
@@ -3241,7 +3211,6 @@
     <constraint desc="" exp="" field="barriers"/>
     <constraint desc="" exp="" field="current_pits"/>
     <constraint desc="" exp="" field="link_observation_unit"/>
-    <constraint desc="" exp="" field="link_observation_samplecontext"/>
     <constraint desc="" exp="" field="unitobservation_id"/>
     <constraint desc="" exp="" field="unit_notes"/>
     <constraint desc="" exp="" field="unit_alert"/>
@@ -3251,7 +3220,6 @@
     <constraint desc="" exp="" field="emergents_unit"/>
     <constraint desc="" exp="" field="float_nymphaeids_unit"/>
     <constraint desc="" exp="" field="float_pleustophytes_unit"/>
-    <constraint desc="" exp="" field="metaphyton_unit"/>
     <constraint desc="" exp="" field="chlorophytae_notes_unit"/>
     <constraint desc="" exp="" field="organic_material"/>
     <constraint desc="" exp="" field="dried_up"/>
@@ -3303,7 +3271,6 @@
       <column hidden="1" name="locationinfo_id" type="field" width="-1"/>
       <column hidden="0" name="visit_id" type="field" width="-1"/>
       <column hidden="0" name="grts_address" type="field" width="-1"/>
-      <column hidden="0" name="stratum" type="field" width="323"/>
       <column hidden="0" name="date_start" type="field" width="-1"/>
       <column hidden="0" name="activity_group_id" type="field" width="-1"/>
       <column hidden="0" name="activity_group" type="field" width="-1"/>
@@ -3329,7 +3296,6 @@
       <column hidden="0" name="teammember_id" type="field" width="-1"/>
       <column hidden="0" name="datetime_visit" type="field" width="-1"/>
       <column hidden="0" name="protocol_id" type="field" width="-1"/>
-      <column hidden="0" name="recovery_hints" type="field" width="-1"/>
       <column hidden="0" name="accessibility_inaccessible" type="field" width="-1"/>
       <column hidden="0" name="accessibility_revisit" type="field" width="-1"/>
       <column hidden="0" name="notes" type="field" width="-1"/>
@@ -3360,7 +3326,6 @@
       <column hidden="0" name="sample_contamination_reason" type="field" width="-1"/>
       <column hidden="0" name="chlorophytae_presence" type="field" width="-1"/>
       <column hidden="0" name="chlorophytae_specification" type="field" width="-1"/>
-      <column hidden="0" name="link_observation_samplecontext" type="field" width="-1"/>
       <column hidden="0" name="shading" type="field" width="-1"/>
       <column hidden="0" name="organic_material" type="field" width="-1"/>
       <column hidden="0" name="link_observation_perturbation" type="field" width="-1"/>
@@ -3424,15 +3389,16 @@
       <column hidden="0" name="emergents_unit" type="field" width="-1"/>
       <column hidden="0" name="float_nymphaeids_unit" type="field" width="-1"/>
       <column hidden="0" name="float_pleustophytes_unit" type="field" width="-1"/>
-      <column hidden="0" name="metaphyton_unit" type="field" width="-1"/>
       <column hidden="0" name="chlorophytae_notes_unit" type="field" width="-1"/>
       <column hidden="0" name="hemispheric_photo" type="field" width="-1"/>
       <column hidden="0" name="strata" type="field" width="-1"/>
       <column hidden="0" name="submerged_coverage_sp" type="field" width="-1"/>
       <column hidden="0" name="other_plankton" type="field" width="-1"/>
-      <column hidden="0" name="permission_notes" type="field" width="-1"/>
       <column hidden="0" name="crassula_was_here" type="field" width="-1"/>
       <column hidden="0" name="dried_up" type="field" width="-1"/>
+      <column hidden="0" name="location_cluster" type="field" width="-1"/>
+      <column hidden="0" name="amphibia" type="field" width="-1"/>
+      <column hidden="0" name="courier_service" type="field" width="-1"/>
       <column hidden="1" type="actions" width="-1"/>
     </columns>
   </attributetableconfig>
@@ -3482,67 +3448,92 @@ def my_form_open(dialog, layer, feature):
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="9" name="teammember_assigned" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="8" name="teammember_assigned" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="11" name="date_visit_planned" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="10" name="date_visit_planned" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="12" name="days_to_visit" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="11" name="days_to_visit" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="13" name="days_to_deadline" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="12" name="days_to_deadline" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="6" name="activity_group_id" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="5" name="activity_group_id" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="7" name="activity_rank" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="6" name="activity_rank" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="19" name="landowner" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="18" name="landowner" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="20" name="is_secret_location" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
       <attributeEditorContainer collapsed="1" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="loceval" showLabel="1" type="GroupBox" verticalStretch="0" visibilityExpression="" visibilityExpressionEnabled="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="25" name="loceval_date" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="24" name="loceval_date" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="29" name="loceval_photo" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="28" name="loceval_photo" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="30" name="loceval_notes" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="29" name="loceval_notes" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
       </attributeEditorContainer>
-      <attributeEditorField horizontalStretch="0" index="14" name="preparation_notes" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="13" name="preparation_notes" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="0,0,0,255,rgb:0,0,0,1" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Cantarell,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="24" name="crassula_was_here" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="19" name="equipment_recommendations" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="22" name="location_cluster" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="38" name="courier_service" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="21" name="crassula_was_here" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="23" name="amphibia" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -3552,47 +3543,37 @@ def my_form_open(dialog, layer, feature):
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
         <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
-      <attributeEditorField horizontalStretch="0" index="36" name="teammember_id" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="35" name="teammember_id" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="37" name="datetime_visit" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="36" name="datetime_visit" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="38" name="protocol_id" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="37" name="protocol_id" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="17" name="accessibility_inaccessible" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="16" name="accessibility_inaccessible" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="18" name="accessibility_revisit" showLabel="1" verticalStretch="0">
-        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-        </labelStyle>
-      </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="20" name="recovery_hints" showLabel="1" verticalStretch="0">
+      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="inaccessibility" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;accessibility_inaccessible&quot;" visibilityExpressionEnabled="1">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-      </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="21" name="equipment_recommendations" showLabel="1" verticalStretch="0">
-        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-        </labelStyle>
-      </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="15" name="show_vegetation_period_forms" showLabel="1" verticalStretch="0">
-        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-        </labelStyle>
-      </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="22" name="is_secret_location" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="17" name="accessibility_revisit" showLabel="1" verticalStretch="0">
+          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          </labelStyle>
+        </attributeEditorField>
+      </attributeEditorContainer>
+      <attributeEditorField horizontalStretch="0" index="14" name="show_vegetation_period_forms" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -3607,7 +3588,7 @@ def my_form_open(dialog, layer, feature):
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="98" name="dried_up" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="96" name="dried_up" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -3630,6 +3611,11 @@ def my_form_open(dialog, layer, feature):
       <attributeEditorField horizontalStretch="0" index="42" name="sampling_done" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="39" name="notes" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
       <attributeEditorField horizontalStretch="0" index="48" name="equipment" showLabel="1" verticalStretch="0">
@@ -3842,12 +3828,7 @@ def my_form_open(dialog, layer, feature):
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
         <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
-      <attributeEditorField horizontalStretch="0" index="87" name="unit_notes" showLabel="1" verticalStretch="0">
-        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-        </labelStyle>
-      </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="89" name="unit_photo" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="95" name="organic_material" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -3856,7 +3837,7 @@ def my_form_open(dialog, layer, feature):
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="90" name="chlorophytae_presence_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="89" name="chlorophytae_presence_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
@@ -3866,38 +3847,38 @@ def my_form_open(dialog, layer, feature):
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="91" name="coverage_rate_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="90" name="coverage_rate_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="92" name="emergents_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="91" name="emergents_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="93" name="float_nymphaeids_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="92" name="float_nymphaeids_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="94" name="float_pleustophytes_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="93" name="float_pleustophytes_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="96" name="chlorophytae_notes_unit" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="94" name="chlorophytae_notes_unit" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
       </attributeEditorContainer>
-      <attributeEditorField horizontalStretch="0" index="97" name="organic_material" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="86" name="unit_notes" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="24" name="crassula_was_here" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="88" name="unit_photo" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -3907,176 +3888,161 @@ def my_form_open(dialog, layer, feature):
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
         <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
-      <attributeEditorField horizontalStretch="0" index="99" name="link_observation_perturbation" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="116" name="invasive_species" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="21" name="crassula_was_here" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="observations perturbations" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;link_observation_perturbation&quot;" visibilityExpressionEnabled="1">
+      <attributeEditorField horizontalStretch="0" index="103" name="cow_pats" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="101" name="perturbation_notes" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="103" name="perturbation_photo" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="105" name="cow_pats" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="106" name="other_animal_manure" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="107" name="grazers" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="108" name="trampling" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="109" name="intense_livestock_farming" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="110" name="agriculture_nearby" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="111" name="recent_fertilization_nearby" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="112" name="busy_roads_nearby" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="113" name="industry_nearby" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="114" name="fish" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="115" name="birds" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="116" name="bird_droppings" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="117" name="beaver" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="118" name="invasive_species" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="119" name="bank_reinforcement" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="120" name="drainage_structures" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="121" name="fencing" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="104" name="other_perturbations" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-      </attributeEditorContainer>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="104" name="other_animal_manure" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="105" name="grazers" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="106" name="trampling" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="107" name="intense_livestock_farming" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="108" name="agriculture_nearby" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="109" name="recent_fertilization_nearby" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="110" name="busy_roads_nearby" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="111" name="industry_nearby" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="112" name="fish" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="113" name="birds" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="114" name="bird_droppings" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="115" name="beaver" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="117" name="bank_reinforcement" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="118" name="drainage_structures" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="119" name="fencing" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="102" name="other_perturbations" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="99" name="perturbation_notes" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="101" name="perturbation_photo" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
     </attributeEditorContainer>
     <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="0" horizontalStretch="0" name="weer" showLabel="1" type="Tab" verticalStretch="0" visibilityExpression="&quot;link_observation_meteorology&quot;" visibilityExpressionEnabled="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
         <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
       </labelStyle>
-      <attributeEditorField horizontalStretch="0" index="122" name="link_observation_meteorology" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="125" name="exceptional" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="observations meteorology" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;link_observation_meteorology&quot;" visibilityExpressionEnabled="1">
+      <attributeEditorField horizontalStretch="0" index="129" name="overcast" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-          <labelFont bold="0" description="Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
-        <attributeEditorField horizontalStretch="0" index="124" name="meteo_notes" showLabel="1" verticalStretch="0">
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="126" name="precipitation" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="neerslag spec" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;precipitation&quot;" visibilityExpressionEnabled="1">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+        <attributeEditorField horizontalStretch="0" index="127" name="precipitation_specify" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="126" name="meteo_photo" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="127" name="exceptional" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="131" name="overcast" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorField horizontalStretch="0" index="128" name="precipitation" showLabel="1" verticalStretch="0">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-        </attributeEditorField>
-        <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="1" horizontalStretch="0" name="neerslag spec" showLabel="0" type="GroupBox" verticalStretch="0" visibilityExpression="&quot;precipitation&quot;" visibilityExpressionEnabled="1">
-          <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-            <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-          </labelStyle>
-          <attributeEditorField horizontalStretch="0" index="129" name="precipitation_specify" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-          <attributeEditorField horizontalStretch="0" index="130" name="precipitation_intensity" showLabel="1" verticalStretch="0">
-            <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
-              <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
-            </labelStyle>
-          </attributeEditorField>
-        </attributeEditorContainer>
-        <attributeEditorField horizontalStretch="0" index="132" name="wind" showLabel="1" verticalStretch="0">
+        <attributeEditorField horizontalStretch="0" index="128" name="precipitation_intensity" showLabel="1" verticalStretch="0">
           <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
             <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
           </labelStyle>
         </attributeEditorField>
       </attributeEditorContainer>
+      <attributeEditorField horizontalStretch="0" index="130" name="wind" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="122" name="meteo_notes" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
+      <attributeEditorField horizontalStretch="0" index="124" name="meteo_photo" showLabel="1" verticalStretch="0">
+        <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
+          <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
+        </labelStyle>
+      </attributeEditorField>
     </attributeEditorContainer>
     <attributeEditorContainer collapsed="0" collapsedExpression="" collapsedExpressionEnabled="0" columnCount="1" groupBox="0" horizontalStretch="0" name="afronden" showLabel="1" type="Tab" verticalStretch="0" visibilityExpression="" visibilityExpressionEnabled="0">
       <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
@@ -4092,12 +4058,12 @@ def my_form_open(dialog, layer, feature):
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="41" name="issues" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="42" name="sampling_done" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
       </attributeEditorField>
-      <attributeEditorField horizontalStretch="0" index="42" name="sampling_done" showLabel="1" verticalStretch="0">
+      <attributeEditorField horizontalStretch="0" index="41" name="issues" showLabel="1" verticalStretch="0">
         <labelStyle labelColor="" overrideLabelColor="0" overrideLabelFont="0">
           <labelFont bold="0" description="DejaVu LGC Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" italic="0" strikethrough="0" style="" underline="0"/>
         </labelStyle>
@@ -4117,6 +4083,7 @@ def my_form_open(dialog, layer, feature):
     <field editable="0" name="activity_rank"/>
     <field editable="1" name="agriculture_nearby"/>
     <field editable="1" name="airtemperature_celsius"/>
+    <field editable="1" name="amphibia"/>
     <field editable="1" name="bank_reinforcement"/>
     <field editable="1" name="barriers"/>
     <field editable="1" name="beaver"/>
@@ -4132,6 +4099,7 @@ def my_form_open(dialog, layer, feature):
     <field editable="1" name="clear_to_bottom"/>
     <field editable="1" name="color"/>
     <field editable="1" name="connectivity"/>
+    <field editable="1" name="courier_service"/>
     <field editable="1" name="coverage_rate"/>
     <field editable="1" name="coverage_rate_sp"/>
     <field editable="1" name="coverage_rate_unit"/>
@@ -4199,6 +4167,7 @@ def my_form_open(dialog, layer, feature):
     <field editable="1" name="link_observation_perturbation"/>
     <field editable="1" name="link_observation_samplecontext"/>
     <field editable="1" name="link_observation_unit"/>
+    <field editable="1" name="location_cluster"/>
     <field editable="0" name="location_id"/>
     <field editable="0" name="locationinfo_id"/>
     <field editable="0" name="loceval_date"/>
@@ -4327,6 +4296,7 @@ def my_form_open(dialog, layer, feature):
     <field labelOnTop="0" name="activity_rank"/>
     <field labelOnTop="0" name="agriculture_nearby"/>
     <field labelOnTop="0" name="airtemperature_celsius"/>
+    <field labelOnTop="0" name="amphibia"/>
     <field labelOnTop="0" name="bank_reinforcement"/>
     <field labelOnTop="0" name="barriers"/>
     <field labelOnTop="0" name="beaver"/>
@@ -4342,6 +4312,7 @@ def my_form_open(dialog, layer, feature):
     <field labelOnTop="0" name="clear_to_bottom"/>
     <field labelOnTop="0" name="color"/>
     <field labelOnTop="0" name="connectivity"/>
+    <field labelOnTop="0" name="courier_service"/>
     <field labelOnTop="1" name="coverage_rate"/>
     <field labelOnTop="0" name="coverage_rate_sp"/>
     <field labelOnTop="0" name="coverage_rate_unit"/>
@@ -4409,6 +4380,7 @@ def my_form_open(dialog, layer, feature):
     <field labelOnTop="0" name="link_observation_perturbation"/>
     <field labelOnTop="0" name="link_observation_samplecontext"/>
     <field labelOnTop="0" name="link_observation_unit"/>
+    <field labelOnTop="0" name="location_cluster"/>
     <field labelOnTop="0" name="location_id"/>
     <field labelOnTop="0" name="locationinfo_id"/>
     <field labelOnTop="0" name="loceval_date"/>
@@ -4537,6 +4509,7 @@ def my_form_open(dialog, layer, feature):
     <field name="activity_rank" reuseLastValuePolicy="NotAllowed"/>
     <field name="agriculture_nearby" reuseLastValuePolicy="NotAllowed"/>
     <field name="airtemperature_celsius" reuseLastValuePolicy="NotAllowed"/>
+    <field name="amphibia" reuseLastValuePolicy="NotAllowed"/>
     <field name="bank_reinforcement" reuseLastValuePolicy="NotAllowed"/>
     <field name="barriers" reuseLastValuePolicy="NotAllowed"/>
     <field name="beaver" reuseLastValuePolicy="NotAllowed"/>
@@ -4552,6 +4525,7 @@ def my_form_open(dialog, layer, feature):
     <field name="clear_to_bottom" reuseLastValuePolicy="NotAllowed"/>
     <field name="color" reuseLastValuePolicy="NotAllowed"/>
     <field name="connectivity" reuseLastValuePolicy="NotAllowed"/>
+    <field name="courier_service" reuseLastValuePolicy="NotAllowed"/>
     <field name="coverage_rate" reuseLastValuePolicy="NotAllowed"/>
     <field name="coverage_rate_sp" reuseLastValuePolicy="NotAllowed"/>
     <field name="coverage_rate_unit" reuseLastValuePolicy="NotAllowed"/>
@@ -4619,6 +4593,7 @@ def my_form_open(dialog, layer, feature):
     <field name="link_observation_perturbation" reuseLastValuePolicy="NotAllowed"/>
     <field name="link_observation_samplecontext" reuseLastValuePolicy="NotAllowed"/>
     <field name="link_observation_unit" reuseLastValuePolicy="NotAllowed"/>
+    <field name="location_cluster" reuseLastValuePolicy="NotAllowed"/>
     <field name="location_id" reuseLastValuePolicy="NotAllowed"/>
     <field name="locationinfo_id" reuseLastValuePolicy="NotAllowed"/>
     <field name="loceval_date" reuseLastValuePolicy="NotAllowed"/>
