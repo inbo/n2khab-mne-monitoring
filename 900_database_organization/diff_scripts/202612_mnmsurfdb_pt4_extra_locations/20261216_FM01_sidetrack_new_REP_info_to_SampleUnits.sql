@@ -7,4 +7,4 @@ ALTER TABLE "outbound"."SampleUnits" ADD COLUMN polygon_id varchar;
 COMMENT ON COLUMN "outbound"."SampleUnits".polygon_id IS E'polygon id in AquaMorph/AquaChem';
 
 
-ABORT;
+ABORT; -- deployed on 20261216
