@@ -220,4 +220,4 @@ WHERE grts_address IN (
 55700526
 );
 
-COMMIT;
+ABORT; -- deployed 20261216

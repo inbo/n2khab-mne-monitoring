@@ -561,10 +561,16 @@ sf::st_geometry(locations) <- "wkb_geometry"
 ```
 
 
+```{r wait-a-second-please}
+stop("see TODO below: polygons contain `stratum`, erroneously duplicating joint anticipated")
+stop("there is a `polygon_id` in `stratum_grts_spsamples_lentic_sf` which is useful in `SampleUnits`")
+stop("`fag_stratum_grts_calendar` contains the long desired `assessment_date` -> should be uploaded.")
+
+```
 
 ```{r append-aquatic-locations}
 
-
+# TODO discrepancy: this contains `stratum`, thereby location duplicates
 aquatic_location_polygons <- stratum_grts_spsamples_lentic_sf %>%
   select(-grts_address) %>% 
   rename(grts_address = grts_address_final) %>% 
