@@ -425,6 +425,15 @@ stitch_table_connection(
 )
 
 
+stitch_table_connection(
+  mnmdb = mnmsurfdb,
+  table_label = "LocationPlannings",
+  reference_table = "Locations",
+  link_key_column = "location_id",
+  lookup_columns = c("grts_address")
+)
+
+
 # stitch_table_connection(
 #   mnmdb = mnmsurfdb,
 #   table_label = "LocationEvaluations",

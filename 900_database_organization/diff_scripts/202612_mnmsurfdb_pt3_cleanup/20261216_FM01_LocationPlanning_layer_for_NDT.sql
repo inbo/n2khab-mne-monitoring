@@ -81,6 +81,10 @@ INSERT INTO "outbound"."LocationPlannings" (location_id, grts_address)
 SELECT DISTINCT location_id, grts_address
 FROM "metadata"."Locations"
 WHERE grts_address IS NOT NULL
+  AND grts_address NOT IN (
+    SELECT DISTINCT grts_address
+    FROM "outbound"."LocationPlannings"
+  )
 GROUP BY location_id, grts_address
 ;
 
