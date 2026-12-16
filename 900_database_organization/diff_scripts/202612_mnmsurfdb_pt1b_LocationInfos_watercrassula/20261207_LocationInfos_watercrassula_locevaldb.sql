@@ -27,6 +27,6 @@ WHERE grts_address IN (
 
 -- [!!!] REPLACE VIEW "inbound"."LocevalFieldwork" from `../views/loceval_LocevalFieldwork.sql`
 
-COMMIT;
+ABORT; -- deployed 20261215
 
 -- [!!!] run LocationInfos sync script again

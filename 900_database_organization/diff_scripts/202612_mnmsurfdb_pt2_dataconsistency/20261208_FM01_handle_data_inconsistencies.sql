@@ -32,10 +32,11 @@ SELECT DISTINCT log_user, coverage_rate_unit FROM "inbound"."UnitObservations";
  xxx     |                  5
  xxx     |
 */
+BEGIN;
 
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers" 
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 -- SELECT grts_address, date_visit, coverage_rate_unit FROM
 UPDATE "inbound"."UnitObservations" AS UOBS
@@ -49,7 +50,7 @@ WHERE log_user IN (SELECT username FROM selected_users)
 -- SELECT DISTINCT log_user, emergents_unit FROM "inbound"."UnitObservations";
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers" 
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET emergents_unit = c2p.percentage
@@ -62,7 +63,7 @@ WHERE log_user IN (SELECT username FROM selected_users)
 -- SELECT DISTINCT log_user, float_nymphaeids_unit FROM "inbound"."UnitObservations";
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers" 
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET float_nymphaeids_unit = c2p.percentage
@@ -74,7 +75,7 @@ WHERE log_user IN (SELECT username FROM selected_users)
 -- SELECT DISTINCT log_user, float_pleustophytes_unit FROM "inbound"."UnitObservations";
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers" 
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET float_pleustophytes_unit = c2p.percentage
@@ -89,7 +90,7 @@ WHERE log_user IN (SELECT username FROM selected_users)
 -- SELECT DISTINCT log_user, grts_address, visit_id, shading FROM "inbound"."LenticVisits" WHERE visit_done;
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers"
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET shading = c2p.percentage
@@ -115,7 +116,7 @@ SELECT DISTINCT log_user, submers_coverage FROM "inbound"."UnitObservations";
 -- SELECT DISTINCT log_user, grts_address, visit_id, submers_coverage FROM "inbound"."LenticVisits" WHERE visit_done;
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers"
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET submers_coverage = c2p.percentage
@@ -141,7 +142,7 @@ WHERE OBS.visit_id = LVIS.visit_id
  -- SELECT DISTINCT log_user, submers_pvi FROM "inbound"."UnitObservations";
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers"
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET submers_pvi = c2p.percentage
@@ -167,7 +168,7 @@ WHERE OBS.visit_id = LVIS.visit_id
 -- SELECT DISTINCT log_user, metaphyton_unit FROM "inbound"."UnitObservations";
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers"
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET metaphyton_unit = c2p.percentage
@@ -214,7 +215,7 @@ SELECT DISTINCT leaf_deposition FROM "inbound"."UnitObservations";
 
 WITH selected_users AS (
 SELECT username FROM "metadata"."TeamMembers"
-WHERE teammember_id IN (17, 18)
+WHERE teammember_id IN (17, 18, 4)
 )
 UPDATE "inbound"."UnitObservations" AS UOBS
 SET leaf_deposition = c2p.percentage
@@ -235,3 +236,5 @@ WHERE leaf_deposition IS NOT NULL
   AND leaf_deposition > 0
   AND organic_material NOT LIKE '%leaf depo%'
 ;
+
+ABORT; -- deployed 20261215

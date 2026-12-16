@@ -32,6 +32,18 @@ A first draft was prepared and deployed to the `testing` mirror, presented and h
 > 2. *Data Consistency:* inconsistencies of prior data input are rectified. [[overhaul mnmsurfdb field forms preparing 2027 Q1 campaign part 2 data consistency|part 2 data consistency]]
 > 3. *Clean-up:* outdated/unused fields and tables are removed. [[overhaul mnmsurfdb field forms preparing 2027 Q1 campaign part 3 cleanup|part 3 cleanup]]
 
+-------
+## roll-out steps
+[[timeline/2026-12-15|2026-12-15]]
+
++ restore staging
++ perform dailies to sync #LocationInfos (`db_tooldev` branch)
++ emergency backup
++ hand-apply diff scripts step by step
++ re-sync LocationInfos
++ link qgis connection to production
++ distribute
+
 
 -------
 ## BACKUP: chat protocols

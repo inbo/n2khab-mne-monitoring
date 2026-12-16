@@ -1,38 +1,119 @@
 BEGIN;
 
--- check
--- SELECT DISTINCT float_layer FROM "inbound"."LenticVisits";
+-- "inbound"."Visits".show_vegetation_period_forms
+ALTER TABLE "inbound"."Visits" ADD COLUMN show_vegetation_period_forms boolean NOT NULL DEFAULT FALSE;
+COMMENT ON COLUMN "inbound"."Visits".show_vegetation_period_forms IS E'hide or show extra form fields for vegetation period, determined (1) by date, (2) by MV, (3) ad hoc in the field';
 
--- correct a mistake
--- UPDATE "inbound"."LenticVisits" SET float_layer = NULL;
--- UPDATE "inbound"."LoticVisits" SET float_layer = NULL;
 
--- view depends on changes
+
+
+-- "inbound"."LenticVisits".chlorophytae_presence_sp <- chlorophytae_presence,
+ALTER TABLE "inbound"."LenticVisits" RENAME COLUMN chlorophytae_presence TO chlorophytae_presence_sp;
+COMMENT ON COLUMN "inbound"."LenticVisits".chlorophytae_presence_sp IS E'presence of vegetation, metaphyton and/or float at the sample point';
+
+
+-- "inbound"."LenticVisits".coverage_rate_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN coverage_rate_sp integer CHECK (coverage_rate_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".coverage_rate_sp IS E'coverage rate at sampling point';
+
+
+-- "inbound"."LenticVisits".submerged_pvi_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN submerged_pvi_sp integer CHECK (submerged_pvi_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".submerged_pvi_sp IS E'submerged vegetation, Percentage of Volume Inhabited';
+
+
+-- "inbound"."LenticVisits".emergents_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN emergents_sp integer CHECK (emergents_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".emergents_sp IS E'emergent vegetation (percent coverage)';
+
+
+-- "inbound"."LenticVisits".float_nymphaeids_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN float_nymphaeids_sp integer CHECK (float_nymphaeids_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".float_nymphaeids_sp IS E'nymphaeids (rooted floating plants, percent coverage)';
+
+
+-- "inbound"."LenticVisits".float_pleustophytes_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN float_pleustophytes_sp integer CHECK (float_pleustophytes_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".float_pleustophytes_sp IS E'pleustophytes (free-floating plants, percent coverage)';
+
+
+-- "inbound"."LenticVisits".metaphyton_sp,
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN metaphyton_sp integer CHECK (metaphyton_sp >= 0);
+COMMENT ON COLUMN "inbound"."LenticVisits".metaphyton_sp IS E'metaphyton (metaphytic filamentous algae, percent coverage)';
+
+
+-- "inbound"."LenticVisits".chlorophytae_notes_sp <- chlorophytae_specification,
+ALTER TABLE "inbound"."LenticVisits" RENAME COLUMN chlorophytae_specification TO chlorophytae_notes_sp;
+COMMENT ON COLUMN "inbound"."LenticVisits".chlorophytae_notes_sp IS E'specification of non-open water and expected effect on sample';
+
+-- "inbound"."LenticVisits".float_layer
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN float_layer varchar;
+COMMENT ON COLUMN "inbound"."LenticVisits".float_layer IS E'floating layer of proximity (2m) of sampling point';
+
+
+-- "inbound"."LenticVisits".issue_waterlevel_accuracy
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN issue_waterlevel_accuracy boolean NOT NULL DEFAULT FALSE;
+COMMENT ON COLUMN "inbound"."LenticVisits".issue_waterlevel_accuracy IS E'indicate problems with the accuracy of RTK waterlevel measurements';
+
+
+-- "inbound"."LenticVisits".ice_layer_is_present
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN ice_layer_is_present boolean NOT NULL DEFAULT FALSE;
+COMMENT ON COLUMN "inbound"."LenticVisits".ice_layer_is_present IS E'flag occasions where an ice layer was encountered';
+
+
+-- "inbound"."LenticVisits".noteworthy_color_or_smell
+ALTER TABLE "inbound"."LenticVisits" ADD COLUMN noteworthy_color_or_smell varchar;
+COMMENT ON COLUMN "inbound"."LenticVisits".noteworthy_color_or_smell IS E'remarkably good or bad color, smell, or taste of the water';
+
+
+
+-- "inbound"."SampleContextObservations".chlorophytae_presence_unit,
+ALTER TABLE "inbound"."SampleContextObservations" ADD COLUMN chlorophytae_presence_unit boolean;
+COMMENT ON COLUMN "inbound"."SampleContextObservations".chlorophytae_presence_unit IS E'presence of vegetation, metaphyton and/or float at the sample point';
+
+-- "inbound"."SampleContextObservations".coverage_rate_unit,
+ALTER TABLE "inbound"."SampleContextObservations" RENAME COLUMN coverage_rate TO coverage_rate_unit;
+ALTER TABLE "inbound"."SampleContextObservations" ADD CONSTRAINT "SampleContextObservations_coverage_rate_unit_check" CHECK (coverage_rate_unit >= 0);
+COMMENT ON COLUMN "inbound"."SampleContextObservations".coverage_rate_unit IS E'coverage / rate of non-open water, in percent';
+
+-- "inbound"."SampleContextObservations".emergents_unit,
+ALTER TABLE "inbound"."SampleContextObservations" RENAME COLUMN emergents TO emergents_unit;
+ALTER TABLE "inbound"."SampleContextObservations" ADD CONSTRAINT "SampleContextObservations_emergents_unit_check" CHECK (emergents_unit >= 0);
+COMMENT ON COLUMN "inbound"."SampleContextObservations".emergents_unit IS E'horizontal projection of ground-rooted plants which emerge from the water surface';
+
+-- "inbound"."SampleContextObservations".float_nymphaeids_unit,
+ALTER TABLE "inbound"."SampleContextObservations" RENAME COLUMN float_nymphaeids TO float_nymphaeids_unit;
+ALTER TABLE "inbound"."SampleContextObservations" ADD CONSTRAINT "SampleContextObservations_float_nymphaeids_unit_check" CHECK (float_nymphaeids_unit >= 0);
+COMMENT ON COLUMN "inbound"."SampleContextObservations".float_nymphaeids_unit IS E'coverage rate with floating parts of rooted plants (Nymphaeaceae, e.g. Nymphaea, Nuphar); horizontal surface / percent';
+
+-- "inbound"."SampleContextObservations".float_pleustophytes_unit,
+ALTER TABLE "inbound"."SampleContextObservations" RENAME COLUMN float_pleustophytes TO float_pleustophytes_unit;
+ALTER TABLE "inbound"."SampleContextObservations" ADD CONSTRAINT "SampleContextObservations_float_pleustophytes_unit_check" CHECK (float_pleustophytes_unit >= 0);
+COMMENT ON COLUMN "inbound"."SampleContextObservations".float_pleustophytes_unit IS E'coverage rate with floating plants (e.g. Lemnoidae, Stratiotes); horizontal surface / percent';
+
+-- "inbound"."SampleContextObservations".metaphyton_unit,
+ALTER TABLE "inbound"."SampleContextObservations" RENAME COLUMN metaphyton TO metaphyton_unit;
+ALTER TABLE "inbound"."SampleContextObservations" ADD CONSTRAINT "SampleContextObservations_metaphyton_unit_check" CHECK (metaphyton_unit >= 0);
+COMMENT ON COLUMN "inbound"."SampleContextObservations".metaphyton_unit IS E'water column coverage rate (percentage) of metaphytic filamentous algae';
+
+-- "inbound"."SampleContextObservations".chlorophytae_notes_unit,
+ALTER TABLE "inbound"."SampleContextObservations" ADD COLUMN chlorophytae_notes_unit varchar;
+COMMENT ON COLUMN "inbound"."SampleContextObservations".chlorophytae_notes_unit IS E'specification of chlorophyll-bearers water and expected effect on sample';
+
+-- "inbound"."SampleContextObservations".hemispheric_photo,
+ALTER TABLE "inbound"."SampleContextObservations" ADD COLUMN hemispheric_photo varchar;
+COMMENT ON COLUMN "inbound"."SampleContextObservations".hemispheric_photo IS E'hemispheric photo to estimate aerial situation of the sample unit';
+
+
+-- All below is the re-creation of the FieldWork and FieldworkPlanning views.
+-- Those are identical to the respective view SQL sheets.
+
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
-DROP VIEW IF EXISTS "inbound"."AllVisits" CASCADE;
-
--- check
--- SELECT pg_typeof(float_layer)::varchar = 'boolean'
--- FROM "inbound"."LenticVisits";
-
--- convert data type
-ALTER TABLE "inbound"."LenticVisits"
-ALTER COLUMN float_layer TYPE boolean
-USING float_layer IS NOT NULL
-;
-ALTER TABLE "inbound"."LoticVisits"
-ALTER COLUMN float_layer TYPE boolean
-USING float_layer IS NOT NULL
-;
-
-
-
--- restore view
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  ARRAY_TO_STRING(VISIT.stratums, ',')::varchar AS strata,
-  ARRAY_TO_STRING(VISIT.stratums, ',')::varchar AS stratum,
+  VISIT.stratums,
+  VISIT.stratums AS stratum,
   VISIT.activity_group_id,
   CAL.activity_rank,
   CAL.date_suggested AS date_start,
@@ -105,22 +186,21 @@ SELECT
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-   VISIT.link_observation_unit,
-    VISIT.link_observation_unit AS link_observation_samplecontext,
-  UOBS.unitobservation_id,
-  UOBS.notes AS unit_notes,
-  UOBS.alert AS unit_alert,
-  UOBS.photo AS unit_photo,
-    UOBS.chlorophytae_presence_unit,
-    UOBS.coverage_rate_unit,
-    UOBS.emergents_unit,
-    UOBS.float_nymphaeids_unit,
-    UOBS.float_pleustophytes_unit,
-    UOBS.metaphyton_unit,
-    UOBS.chlorophytae_notes_unit,
-  UOBS.organic_material,
-  UOBS.shading,
-    UOBS.hemispheric_photo,
+  VISIT.link_observation_samplecontext,
+  SCOBS.samplecontextobservation_id,
+  SCOBS.notes AS samplecontext_notes,
+  SCOBS.alert AS samplecontext_alert,
+  SCOBS.photo AS samplecontext_photo,
+    SCOBS.chlorophytae_presence_unit,
+    SCOBS.coverage_rate_unit,
+    SCOBS.emergents_unit,
+    SCOBS.float_nymphaeids_unit,
+    SCOBS.float_pleustophytes_unit,
+    SCOBS.metaphyton_unit,
+    SCOBS.chlorophytae_notes_unit,
+  SCOBS.organic_material,
+  SCOBS.shading,
+    SCOBS.hemispheric_photo,
   VISIT.link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
@@ -164,12 +244,12 @@ SELECT
     VISIT.smell,
     VISIT.zooplankton,
     VISIT.macroinvertebrates,
-    UOBS.max_depth_cm,
-    UOBS.connectivity,
-    UOBS.seep_influence,
-    UOBS.leaf_deposition,
-    UOBS.submers_coverage,
-    UOBS.submers_pvi,
+    SCOBS.max_depth_cm,
+    SCOBS.connectivity,
+    SCOBS.seep_influence,
+    SCOBS.leaf_deposition,
+    SCOBS.submers_coverage,
+    SCOBS.submers_pvi,
     MOBS.prior_48h,
     MOBS.airtemperature_celsius,
   MOBS.ice_layer_cm,
@@ -280,9 +360,9 @@ LEFT JOIN (
   GROUP BY grts_address
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
-LEFT JOIN "inbound"."UnitObservations" AS UOBS
-  ON (LOC.grts_address = UOBS.grts_address
-  AND VISIT.date_visit = UOBS.date_visit)
+LEFT JOIN "inbound"."SampleContextObservations" AS SCOBS
+  ON (LOC.grts_address = SCOBS.grts_address
+  AND VISIT.date_visit = SCOBS.date_visit)
 LEFT JOIN "inbound"."PerturbationObservations" AS POBS
   ON (LOC.grts_address = POBS.grts_address
   AND VISIT.date_visit = POBS.date_visit)
@@ -297,7 +377,6 @@ WHERE TRUE
   AND (VISIT.visit_done OR (CAL.fcal_not_archived))
   AND (VISIT.visit_done OR (VISIT.archive_version_id IS NULL))
 ;
-
 
 DROP RULE IF EXISTS FieldWork_upd0 ON "inbound"."FieldWork";
 CREATE RULE FieldWork_upd0 AS
@@ -320,12 +399,11 @@ DO ALSO
   issues = NEW.issues,
   sampling_done = NEW.sampling_done,
   visit_done = NEW.visit_done,
-  link_observation_unit = NEW.link_observation_unit,
+  link_observation_samplecontext = NEW.link_observation_samplecontext,
   link_observation_meteorology = NEW.link_observation_meteorology,
   link_observation_perturbation = NEW.link_observation_perturbation
  WHERE visit_id = OLD.visit_id
 ;
-
 
 DROP RULE IF EXISTS FieldWork_upd_LENTIC ON "inbound"."FieldWork";
 CREATE RULE FieldWork_upd_LENTIC AS
@@ -389,14 +467,13 @@ DO ALSO
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
-
-DROP RULE IF EXISTS fieldwork_ins_UOBS ON "inbound"."FieldWork";
-CREATE RULE fieldwork_ins_UOBS AS
+DROP RULE IF EXISTS fieldwork_ins_SCOBS ON "inbound"."FieldWork";
+CREATE RULE fieldwork_ins_SCOBS AS
 ON UPDATE TO "inbound"."FieldWork"
-WHERE (NEW.unitobservation_id IS NULL
-  AND NEW.link_observation_unit)
+WHERE (NEW.samplecontextobservation_id IS NULL
+  AND NEW.link_observation_samplecontext)
 DO ALSO
- INSERT INTO "inbound"."UnitObservations" (
+ INSERT INTO "inbound"."SampleContextObservations" (
   teammember_id,
   date_visit,
   location,
@@ -425,9 +502,9 @@ DO ALSO
   TRUE,
   NEW.visit_id,
   NEW.wkb_geometry,
-  NEW.unit_notes,
-  NEW.unit_alert,
-  NEW.unit_photo,
+  NEW.samplecontext_notes,
+  NEW.samplecontext_alert,
+  NEW.samplecontext_photo,
     NEW.chlorophytae_presence_unit,
    NEW.coverage_rate_unit,
    NEW.emergents_unit,
@@ -441,16 +518,15 @@ DO ALSO
  )
 ;
 
-
-DROP RULE IF EXISTS fieldwork_upd_UOBS ON "inbound"."FieldWork";
-CREATE RULE fieldwork_upd_UOBS AS
+DROP RULE IF EXISTS fieldwork_upd_SCOBS ON "inbound"."FieldWork";
+CREATE RULE fieldwork_upd_SCOBS AS
 ON UPDATE TO "inbound"."FieldWork"
 DO ALSO
- UPDATE "inbound"."UnitObservations"
+ UPDATE "inbound"."SampleContextObservations"
  SET
-  notes = NEW.unit_notes,
-  alert = NEW.unit_alert,
-  photo = NEW.unit_photo,
+  notes = NEW.samplecontext_notes,
+  alert = NEW.samplecontext_alert,
+  photo = NEW.samplecontext_photo,
   chlorophytae_presence_unit = NEW.chlorophytae_presence_unit,
   coverage_rate_unit = NEW.coverage_rate_unit,
   emergents_unit = NEW.emergents_unit,
@@ -462,13 +538,10 @@ DO ALSO
   shading = NEW.shading,
   hemispheric_photo = NEW.hemispheric_photo
 WHERE
-  unitobservation_id = OLD.unitobservation_id
+  samplecontextobservation_id = OLD.samplecontextobservation_id
   AND grts_address = OLD.grts_address
   AND visit_id = OLD.visit_id
 ;
-
-
-
 
 DROP RULE IF EXISTS fieldwork_ins_POBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_ins_POBS AS
@@ -537,7 +610,6 @@ DO ALSO
  )
 ;
 
-
 DROP RULE IF EXISTS fieldwork_upd_POBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_upd_POBS AS
 ON UPDATE TO "inbound"."FieldWork"
@@ -570,10 +642,6 @@ WHERE
   AND grts_address = OLD.grts_address
   AND visit_id = OLD.visit_id
 ;
-
-
-
-
 
 DROP RULE IF EXISTS fieldwork_ins_MOBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_ins_MOBS AS
@@ -624,7 +692,6 @@ DO ALSO
  )
 ;
 
-
 DROP RULE IF EXISTS fieldwork_upd_MOBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_upd_MOBS AS
 ON UPDATE TO "inbound"."FieldWork"
@@ -646,12 +713,8 @@ WHERE
   AND visit_id = OLD.visit_id
 ;
 
-
-
-
 GRANT SELECT ON  "inbound"."FieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."FieldWork"  TO  user_surfdb;
-
 
 CREATE OR REPLACE VIEW "inbound"."MyFieldWork" AS
 SELECT * FROM "inbound"."FieldWork"
@@ -662,29 +725,240 @@ WHERE teammember_assigned IN (
     OR (LOWER(username) = LOWER(current_user))
 ) OR visit_done;
 
-
-
 GRANT SELECT ON  "inbound"."MyFieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."MyFieldWork"  TO  user_surfdb;
 
 
--- also restore AllVisits
-CREATE VIEW "inbound"."AllVisits" AS
-SELECT *
-FROM ONLY "inbound"."Visits"
-NATURAL FULL JOIN "inbound"."LenticVisits"
-NATURAL FULL JOIN "inbound"."LoticVisits"
-NATURAL FULL JOIN "inbound"."OtherVisits"
-ORDER BY visit_id ASC
+
+DROP VIEW IF EXISTS  "outbound"."FieldworkPlanning" CASCADE;
+CREATE OR REPLACE VIEW "outbound"."FieldworkPlanning" AS
+SELECT
+  LOC.*,
+  UNIT.sampleunit_id,
+  UNIT.stratum,
+  UNIT.scheme_ps_targetpanels_served AS scheme_ps_targetpanels,
+  UNIT.schemes,
+  UNIT.domain_part,
+  UNIT.is_forest,
+  UNIT.in_mhq_samples,
+  UNIT.has_mhq_assessment,
+  INFO.locationinfo_id,
+  INFO.accessibility_inaccessible,
+  INFO.accessibility_revisit,
+  INFO.permission_notes,
+  INFO.landowner,
+  INFO.recovery_hints,
+  INFO.equipment_recommendations,
+  INFO.is_secret_location,
+  CAL.fieldcalendar_id,
+  CAL.activity_group_id,
+  ACT.activity_group,
+  ACT.activity_group LIKE '%LENT%' AS is_lentic,
+  ACT.activity_group LIKE '%LOT%' AS is_lotic,
+  ACT.default_protocol_id,
+  CAL.activity_rank,
+  CAL.date_start,
+  CAL.date_end,
+  CAL.date_interval,
+  CAL.date_end - current_date AS days_to_deadline,
+  CAL.priority,
+  CAL.matching_occasion,
+  CAL.date_suggested,
+  CAL.wait_any AS is_waiting,
+  CAL.wait_watersurface,
+  CAL.wait_3260,
+  CAL.wait_7220,
+  CAL.wait_floating,
+  CAL.wait_obsolete_types,
+  CAL.is_sideloaded,
+  CAL.is_frozen,
+  CAL.excluded,
+  CAL.excluded_reason,
+  CAL.done_planning,
+  CAL.visit_id,
+  VISIT.teammember_assigned,
+  VISIT.date_visit_planned,
+  VISIT.preparation_notes,
+  VISIT.show_vegetation_period_forms,
+  VISIT.date_visit,
+  VISIT.photo,
+  VISIT.protocol_id,
+  VISIT.visit_done,
+  LOCEVAL.loceval_type_assessed,
+  LOCEVAL.loceval_positive,
+  LOCEVAL.loceval_latest_date,
+  LOCEVAL.loceval_colleague,
+  LOCEVAL.loceval_photo,
+  LOCEVAL.loceval_notes,
+  CASE WHEN
+    (CAL.is_frozen IS TRUE)
+    OR (CAL.wait_any IS TRUE)
+    OR (CAL.excluded IS TRUE)
+    THEN 'noplan'
+    ELSE
+      CASE WHEN
+        (CAL.done_planning IS FALSE)
+      THEN 'todo'
+      ELSE
+        CASE WHEN
+          (VISIT.visit_done IS TRUE)
+        THEN 'visited'
+        ELSE 'done'
+        END
+      END
+    END AS status,
+  CASE WHEN CAL.done_planning
+      THEN '[✓] '
+      ELSE '[_] '
+      END ||
+    SUBSTRING(ACT.activity_group from 5 for 4)  || ' ' ||
+    CASE WHEN
+      (CAL.priority IS NULL)
+      THEN '(/) '
+      ELSE '(' || CAL.priority::VARCHAR || ') '
+      END ||
+    TO_CHAR(CAL.date_start, 'yyyy-mm-dd') || ', ' ||
+    CAL.stratum || ')'
+  AS label
+FROM "outbound"."FieldCalendars" AS CAL
+LEFT JOIN "inbound"."Visits" AS VISIT
+  ON CAL.visit_id = VISIT.visit_id
+LEFT JOIN "outbound"."SampleUnits" AS UNIT
+  ON UNIT.sampleunit_id = CAL.sampleunit_id
+LEFT JOIN "metadata"."Locations" AS LOC
+  ON LOC.location_id = UNIT.location_id
+LEFT JOIN "outbound"."LocationInfos" AS INFO
+  ON LOC.location_id = INFO.location_id
+LEFT JOIN (
+ SELECT
+    activity_group_id,
+    activity_group,
+    is_surf_activity,
+    protocol_id AS default_protocol_id
+   FROM "metadata"."ActivityGroups"
+   WHERE archive_version_id IS NULL
+     AND is_surf_activity
+ ) AS ACT
+   ON ACT.activity_group_id = CAL.activity_group_id
+LEFT JOIN (
+  SELECT
+    LJ.loceval_latest_date,
+    LJ.grts_address,
+    LE.type,
+    LE.loceval_type_assessed,
+    STRAT.stratum,
+    LJ.loceval_replacement,
+    LE.loceval_positive,
+    LE.loceval_colleague,
+    LE.loceval_photo,
+    LE.loceval_notes
+  FROM (
+    SELECT DISTINCT
+      location_id,
+      grts_address,
+      UNNEST(ARRAY(SELECT TRIM(UNNEST(STRING_TO_ARRAY(type_subset, ','))))) AS type,
+      date AS loceval_latest_date,
+      loceval_replacement,
+      loceval_type_absence
+    FROM "outbound"."LocationJournals"
+    WHERE TRUE
+      AND category IN ('biot', 'loceval')
+      AND is_latest
+  ) AS LJ
+  LEFT JOIN (
+    SELECT
+      grts_address,
+      type,
+      type_assessed AS loceval_type_assessed,
+      eval_date,
+      eval_name AS loceval_colleague,
+      (  ((LEVA.type_assessed IS NULL)
+         OR (LEVA.type_assessed = LEVA.type))
+         AND NOT LEVA.type_is_absent
+      ) AS loceval_positive,
+      photo AS loceval_photo,
+      notes AS loceval_notes
+    FROM "transfer"."LocationEvaluations" AS LEVA
+    WHERE eval_source = 'loceval'
+  ) AS LE
+    ON (LE.grts_address = LJ.grts_address)
+    AND (LE.type = LJ.type)
+    -- AND (LJ.loceval_latest_date = LE.eval_date)
+  LEFT JOIN (
+    SELECT DISTINCT type, stratum
+    FROM "metadata"."N2kHabStrata"
+    GROUP BY type, stratum
+  ) AS STRAT
+  ON LE.type = STRAT.type -- note that this duplicates rows
+  WHERE TRUE
+    AND LE.grts_address IS NOT NULL
+) AS LOCEVAL
+  ON UNIT.grts_address = LOCEVAL.grts_address
+  AND UNIT.stratum = LOCEVAL.stratum
+WHERE TRUE
+  AND (ACT.activity_group IS NOT NULL)
+  AND (UNIT.archive_version_id IS NULL)
+  AND (CAL.archive_version_id IS NULL)
+ORDER BY
+  CAL.date_end,
+  CAL.priority,
+  is_waiting,
+  UNIT.stratum,
+  UNIT.grts_address,
+  CAL.activity_rank,
+  CAL.activity_group_id
+;
+
+-- SELECT DISTINCT visit_done, count(*) FROM "inbound"."Visits" GROUP BY visit_done;
+--  AND LOC.grts_address = 48578229
+
+DROP RULE IF EXISTS FieldworkPlanning_upd0 ON "outbound"."FieldworkPlanning";
+CREATE RULE FieldworkPlanning_upd0 AS
+ON UPDATE TO "outbound"."FieldworkPlanning"
+DO INSTEAD NOTHING;
+
+DROP RULE IF EXISTS FieldworkPlanning_upd1 ON "outbound"."FieldworkPlanning";
+DROP RULE IF EXISTS FieldworkPlanning_upd_CAL ON "outbound"."FieldworkPlanning";
+CREATE RULE FieldworkPlanning_upd_CAL AS
+ON UPDATE TO "outbound"."FieldworkPlanning"
+DO ALSO
+ UPDATE "outbound"."FieldCalendars"
+ SET
+  excluded = NEW.excluded,
+  excluded_reason = NEW.excluded_reason,
+  done_planning = NEW.done_planning
+ WHERE fieldcalendar_id = OLD.fieldcalendar_id
+;
+
+DROP RULE IF EXISTS FieldworkPlanning_upd_VISITs ON "outbound"."FieldworkPlanning";
+CREATE RULE FieldworkPlanning_upd_VISITs AS
+ON UPDATE TO "outbound"."FieldworkPlanning"
+DO ALSO
+ UPDATE "inbound"."Visits"
+ SET
+  teammember_assigned = NEW.teammember_assigned,
+  date_visit_planned = NEW.date_visit_planned,
+  preparation_notes = NEW.preparation_notes,
+  show_vegetation_period_forms = NEW.show_vegetation_period_forms
+ WHERE visit_id = OLD.visit_id
 ;
 
 
-CREATE RULE AllVisits_upd0 AS
-ON UPDATE TO "inbound"."AllVisits"
-DO INSTEAD NOTHING;
+DROP RULE IF EXISTS FieldworkPlanning_upd2 ON "outbound"."FieldworkPlanning";
+DROP RULE IF EXISTS FieldworkPlanning_upd_INFOs ON "outbound"."FieldworkPlanning";
+CREATE RULE FieldworkPlanning_upd_INFOs AS
+ON UPDATE TO "outbound"."FieldworkPlanning"
+DO ALSO
+ UPDATE "outbound"."LocationInfos"
+ SET
+  permission_notes = NEW.permission_notes,
+  equipment_recommendations = NEW.equipment_recommendations,
+  is_secret_location = NEW.is_secret_location
+ WHERE locationinfo_id = OLD.locationinfo_id
+;
+
+GRANT SELECT ON  "outbound"."FieldworkPlanning"  TO  viewer_mnmdb;
+GRANT UPDATE ON  "outbound"."FieldworkPlanning"  TO  planner_surfdb;
 
 
-GRANT SELECT ON  "inbound"."AllVisits"  TO  viewer_mnmdb;
-
-
-COMMIT;
+ABORT; -- deployed 20261215

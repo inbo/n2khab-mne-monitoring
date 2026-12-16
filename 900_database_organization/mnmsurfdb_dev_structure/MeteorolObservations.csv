@@ -6,7 +6,3 @@ precipitation_specify,varchar,False,NULL,False,False,,,,"(regen, hagel, sneeuw) 
 precipitation_intensity,varchar,False,NULL,False,False,,,,"(licht, matig, zwaar) specify: low, mid, high intensity of precip",,intensiteit neerslag,
 overcast,varchar,False,NULL,False,False,,,,"(zonnig, licht, zwaar, betrokken, mistig) type overcast (sun, clouds, mist, animal-shaped clouds)",,actuele bewolking,
 wind,varchar,False,NULL,False,False,,,,"(geen, zwak, matig, sterk) wind conditions: weak, moderate, strong",,actuele windcondities,
-current,varchar,False,NULL,False,False,,,,current meteorological circumstances,,,phase-out 2027Q1 overhaul
-prior_48h,varchar,False,NULL,False,False,,,,whether or not there was rain in the previous 48 hours,,weer afgelopen 48 uur,phase-out 2027Q1 overhaul
-airtemperature_celsius,double precision,False,NULL,False,False,,CHECK (airtemperature_celsius >= -273.15),,"measurement via phone, (car) thermometer, or KMI reference",,luchttemperatuur (°C),phase-out 2027Q1 overhaul
-ice_layer_cm,double precision,False,0,False,False,,CHECK (ice_layer_cm >= 0),,ice layer thickness (if present),,ijslaag (cm),phase-out 2027Q1 overhaul

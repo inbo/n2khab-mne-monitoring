@@ -22,6 +22,9 @@ SELECT
   INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
+  INFO.crassula_was_here,
+  INFO.location_cluster,
+  INFO.amphibia,
   CAL.fieldcalendar_id,
   CAL.activity_group_id,
   ACT.activity_group,
@@ -55,6 +58,7 @@ SELECT
   VISIT.date_visit,
   VISIT.photo,
   VISIT.protocol_id,
+  VISIT.courier_service,
   VISIT.visit_done,
   LOCEVAL.loceval_type_assessed,
   LOCEVAL.loceval_positive,
@@ -83,7 +87,10 @@ SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    SUBSTRING(ACT.activity_group from 5 for 4)  || ' ' ||
+    CASE WHEN INFO.location_cluster IS NULL
+      THEN SUBSTRING(ACT.activity_group from 5 for 4)
+      ELSE INFO.location_cluster
+    END || ' ' ||
     CASE WHEN
       (CAL.priority IS NULL)
       THEN '(/) '
@@ -211,6 +218,7 @@ DO ALSO
   teammember_assigned = NEW.teammember_assigned,
   date_visit_planned = NEW.date_visit_planned,
   preparation_notes = NEW.preparation_notes,
+  courier_service = NEW.courier_service,
   show_vegetation_period_forms = NEW.show_vegetation_period_forms
  WHERE visit_id = OLD.visit_id
 ;
@@ -225,7 +233,10 @@ DO ALSO
  SET
   permission_notes = NEW.permission_notes,
   equipment_recommendations = NEW.equipment_recommendations,
-  is_secret_location = NEW.is_secret_location
+  is_secret_location = NEW.is_secret_location,
+  crassula_was_here = NEW.crassula_was_here,
+  location_cluster = NEW.location_cluster,
+  amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 

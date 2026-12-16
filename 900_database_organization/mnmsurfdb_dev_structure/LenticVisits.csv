@@ -10,7 +10,7 @@ float_nymphaeids_sp,integer,False,NULL,False,False,,CHECK (float_nymphaeids_sp >
 float_pleustophytes_sp,integer,False,NULL,False,False,,CHECK (float_pleustophytes_sp >= 0),,"pleustophytes (free-floating plants, percent coverage)",staalname,pleustophyten @SP (%),conditional visibility
 metaphyton_sp,integer,False,NULL,False,False,,CHECK (metaphyton_sp >= 0),,"metaphyton (metaphytic filamentous algae, percent coverage)",staalname,metaphyton @SP (%),conditional visibility
 chlorophytae_notes_sp,varchar,False,NULL,False,False,,,,specification of non-open water and expected effect on sample,staalname,specificatie phytae @SP,rename: was chlorophytae_specification in view; conditional visibility
-float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point,staalname,drijflaag (2m),conditional visibility
+float_layer,boolean,False,NULL,False,False,,,,floating layer of proximity (2m) of sampling point - only relevant if it causes `contamination` of the sample,staalname,drijflaag (2m),conditional visibility
 waterdepth_samplingpoint_cm,double precision,False,NULL,False,False,,CHECK (waterdepth_samplingpoint_cm >= 0),,the current depth of the water body at the sampling point,staalname,waterdiepte @SP (cm),
 secchi_depth_cm,double precision,False,NULL,False,False,,CHECK (secchi_depth_cm >= 0),,"the depth at which a monochrome radially patterned disc is visually perceivable, with the tools of Angelo Secchi (1865)",staalname,Secchidiepte (cm),
 clear_to_bottom,boolean,False,NULL,False,False,,,,all clear: whether Secchi depth equals water depth at sampling point,staalname,bodem zichtbaar,
@@ -29,15 +29,3 @@ noteworthy_color_or_smell,varchar,False,NULL,False,False,,,,"remarkably good or 
 other_plankton,varchar,False,NULL,False,False,,,,"other floating stuff: zooplankton, macro-invertebrates, weird phytoplankton, whales",sample,"andere drijvende (ZP, MI, ...)",conditional visibility
 sneller_cm,double precision,False,NULL,False,False,,,,visibility depth of a small Secchi disc in a gray PVC tube filled with sample water,sample,Sneller,
 xphoto_sample,varchar,False,NULL,False,False,,,,extra photo of the sample water in a bucket,sample,extra foto staal,
-watertemperature_celsius,double precision,False,NULL,False,False,,CHECK (watertemperature_celsius >= -273.15),,water temperature at the sampling spot,obsolete,T (°C),phase-out 2027Q1 overhaul
-sample_ph,double precision,False,NULL,False,False,,,,-log10([H+]),obsolete,pH,phase-out 2027Q1 overhaul
-electric_conductivity_mus_cm,double precision,False,NULL,False,False,,,,electric conductivity measurement,obsolete,EC (µS/cm),phase-out 2027Q1 overhaul
-dissolved_oxygen_mg_l,double precision,False,NULL,False,False,,,,oxygen measurement,obsolete,DO (mg/L),phase-out 2027Q1 overhaul
-dissolved_oxygen_percent,double precision,False,NULL,False,False,,,,oxygen saturation in percent,obsolete,DO%,phase-out 2027Q1 overhaul
-color,varchar,False,NULL,False,False,,,,"(geen, geel, oranje, bruin, zwart, groen, grijs, rood) - color of the water",obsolete,kleur,phase-out 2027Q1 overhaul
-smell,varchar,False,NULL,False,False,,,,"(geen, metallisch, zwavel, ammoniak, mest, riool, visachtig) - specific, noteworthy smell of the water",obsolete,geur,phase-out 2027Q1 overhaul
-zooplankton,varchar,False,NULL,False,False,,,,"(geen, weinig, matig, veel) passively moving aquatic critter",obsolete,zoöplankton,phase-out 2027Q1 overhaul
-macroinvertebrates,varchar,False,NULL,False,False,,,,"(geen, weinig, matig, veel) more / arthropod critter",obsolete,macroinvertebraten,phase-out 2027Q1 overhaul
-phytoplankton,varchar,False,NULL,False,False,,,,presence of phytoplankton in the sample,obsolete,[hide],rm
-ice_layer_cm,double precision,False,0,False,False,,CHECK (ice_layer_cm >= 0),,ice layer thickness (if present),obsolete,ijslaag (cm),rm; bool above
-latest_calibration,date,False,NULL,False,False,,,,"date of latest calibration of the field kit (pH, EC, O2)",sample chemistry,laatste calibratie veldkit,obsolete: not registered

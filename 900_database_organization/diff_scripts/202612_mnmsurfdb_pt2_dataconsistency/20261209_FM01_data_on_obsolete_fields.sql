@@ -41,6 +41,7 @@ WHERE (LVIS.visit_id IS NULL)
 ORDER BY date_visit ASC
 ;
 
+GRANT SELECT ON "archive"."ObsoleteVisitFields2026Q4" TO viewer_mnmdb;
 
 -- also COPY these to a backup file
 \COPY (
@@ -167,4 +168,4 @@ FROM combine_notes
 --
 -- Note that the actual drops will happen on another PR
 
-COMMIT;
+ABORT; -- deployed 20261215

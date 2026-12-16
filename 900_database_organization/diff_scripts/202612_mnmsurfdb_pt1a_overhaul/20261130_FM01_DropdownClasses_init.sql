@@ -68,4 +68,5 @@ ORDER BY option_nr ASC
 GRANT SELECT ON  "inbound"."VegetationCoverageDropdown"  TO  viewer_mnmdb;
 */
 
-COMMIT;
+
+ABORT; -- deployed 20261215

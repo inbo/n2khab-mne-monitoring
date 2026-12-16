@@ -1,47 +1,47 @@
-
 BEGIN;
 
-ALTER TABLE "inbound"."SampleContextObservations" RENAME TO "UnitObservations";
 
-ALTER TABLE "inbound"."UnitObservations" RENAME COLUMN samplecontextobservation_id TO unitobservation_id;
+ALTER TABLE "outbound"."LocationInfos" ADD COLUMN location_cluster varchar;
+COMMENT ON COLUMN "outbound"."LocationInfos".location_cluster IS E'used for organizing field work (location groups, distributed workforce)';
 
-ALTER TABLE "inbound"."Visits" RENAME COLUMN link_observation_samplecontext TO link_observation_unit;
+COMMENT ON COLUMN "outbound"."LocationInfos".crassula_was_here IS E'flag aquatic units which are home to invasive Crassula helmsii';
 
-DROP TRIGGER IF EXISTS log_samplecontextobservations ON "inbound"."UnitObservations";
-DROP TRIGGER IF EXISTS log_unitobservations ON "inbound"."UnitObservations";
-CREATE TRIGGER log_unitobservations
-BEFORE UPDATE ON "inbound"."UnitObservations"
-FOR EACH ROW EXECUTE PROCEDURE "metadata".sync_mod();
+ALTER TABLE "outbound"."LocationInfos" ADD COLUMN amphibia boolean;
+COMMENT ON COLUMN "outbound"."LocationInfos".amphibia IS E'flag aquatic units which require extra protection of amphibia';
 
-DROP VIEW IF EXISTS "inbound"."SampleContextObservations" CASCADE;
-CREATE VIEW "inbound"."SampleContextObservations" AS
-SELECT *, unitobservation_id AS samplecontextobservation_id
-FROM "inbound"."UnitObservations";
+ALTER TABLE "inbound"."Visits" ADD COLUMN courier_service boolean;
+COMMENT ON COLUMN "inbound"."Visits".courier_service IS E'require courier service to transport samples';
 
 
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_pkey" TO "UnitObservations_pkey";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_coverage_rate_check" TO "UnitObservations_coverage_rate_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_coverage_rate_unit_check" TO "UnitObservations_coverage_rate_unit_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_emergents_check" TO "UnitObservations_emergents_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_emergents_unit_check" TO "UnitObservations_emergents_unit_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_nymphaeids_check" TO "UnitObservations_float_nymphaeids_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_nymphaeids_unit_check" TO "UnitObservations_float_nymphaeids_unit_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_pleustophytes_check" TO "UnitObservations_float_pleustophytes_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_float_pleustophytes_unit_check" TO "UnitObservations_float_pleustophytes_unit_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_max_depth_cm_check" TO "UnitObservations_max_depth_cm_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_metaphyton_check" TO "UnitObservations_metaphyton_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_metaphyton_unit_check" TO "UnitObservations_metaphyton_unit_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_submers_coverage_check" TO "UnitObservations_submers_coverage_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_submers_pvi_check" TO "UnitObservations_submers_pvi_check";
-ALTER TABLE "inbound"."UnitObservations" RENAME CONSTRAINT "SampleContextObservations_samplecontextobservation_id_not_null" TO "UnitObservations_unitobservation_id_not_null";
+INSERT INTO "metadata"."Protocols"
+  (protocol_code, protocol_version, protocol_label, title, language, theme, manager, mnm_scheme, is_published)
+VALUES
+  ('spp-005-nl', '2026.surf1', 'spp-005-nl 2027.Q1', 'placeholder protocol for SURFLENTDATACOLL', 'nl', 'mnm', 'Niels De Troyer', 'ow', FALSE)
+;
+
+UPDATE "metadata"."ActivityGroups"
+SET protocol_id = (
+  SELECT DISTINCT protocol_id FROM "metadata"."Protocols" WHERE protocol_label = 'spp-005-nl 2027.Q1' LIMIT 1
+)
+WHERE activity_group = 'SURFLENTDATACOLL'
+;
+
+/* SELECT DISTINCT equipment, COUNT(*) AS n FROM */
+UPDATE
+"inbound"."LenticVisits"
+SET equipment = 'wadend'
+WHERE lower(equipment) IN ('wadend', 'waadpak')
+/* GROUP BY equipment */
+; -- 65
+
+
 
 
 DROP VIEW IF EXISTS "inbound"."FieldWork" CASCADE;
 CREATE VIEW "inbound"."FieldWork" AS
 SELECT
   LOC.*,
-  VISIT.stratums,
-  VISIT.stratums AS stratum,
+  ARRAY_TO_STRING(VISIT.stratums, ', ')::varchar AS strata,
   VISIT.activity_group_id,
   CAL.activity_rank,
   CAL.date_suggested AS date_start,
@@ -56,9 +56,11 @@ SELECT
   INFO.accessibility_inaccessible,
   INFO.accessibility_revisit,
   INFO.landowner,
-  INFO.recovery_hints,
   INFO.equipment_recommendations,
   INFO.is_secret_location,
+    INFO.crassula_was_here,
+    INFO.location_cluster,
+    INFO.amphibia,
   LOCEVAL.loceval_date,
   LOCEVAL.loceval_name,
   LOCEVAL.type_assessed,
@@ -73,6 +75,7 @@ SELECT
   VISIT.teammember_id,
   VISIT.datetime_visit,
   VISIT.protocol_id,
+    VISIT.courier_service,
   VISIT.notes,
   VISIT.photo,
   VISIT.issues,
@@ -86,6 +89,7 @@ SELECT
    VISIT.chlorophytae_presence_sp,
     VISIT.chlorophytae_presence_sp AS chlorophytae_presence,
     VISIT.coverage_rate_sp,
+    VISIT.submerged_coverage_sp,
     VISIT.submerged_pvi_sp,
     VISIT.emergents_sp,
     VISIT.float_nymphaeids_sp,
@@ -99,6 +103,8 @@ SELECT
   VISIT.clear_to_bottom,
   VISIT.sludge_thickness,
   VISIT.waterlevel_elevation_mtaw,
+    VISIT.shading,
+    VISIT.hemispheric_photo,
     VISIT.issue_waterlevel_accuracy,
     VISIT.ice_layer_is_present,
   VISIT.sample_notes,
@@ -108,14 +114,14 @@ SELECT
   VISIT.sample_contamination_reason,
   VISIT.sneller_cm,
     VISIT.noteworthy_color_or_smell,
+    VISIT.other_plankton,
   VISIT.xphoto_sample,
   VISIT.meandering,
   VISIT.flowvel,
   VISIT.flowvel_method,
   VISIT.barriers,
   VISIT.current_pits,
-   VISIT.link_observation_unit,
-    VISIT.link_observation_unit AS link_observation_samplecontext,
+   (TRUE OR VISIT.link_observation_unit) AS link_observation_unit,
   UOBS.unitobservation_id,
   UOBS.notes AS unit_notes,
   UOBS.alert AS unit_alert,
@@ -125,12 +131,10 @@ SELECT
     UOBS.emergents_unit,
     UOBS.float_nymphaeids_unit,
     UOBS.float_pleustophytes_unit,
-    UOBS.metaphyton_unit,
     UOBS.chlorophytae_notes_unit,
   UOBS.organic_material,
-  UOBS.shading,
-    UOBS.hemispheric_photo,
-  VISIT.link_observation_perturbation,
+    UOBS.dried_up,
+   (TRUE OR VISIT.link_observation_perturbation) AS link_observation_perturbation,
   POBS.perturbationobservation_id,
   POBS.notes AS perturbation_notes,
   POBS.alert AS perturbation_alert,
@@ -153,7 +157,7 @@ SELECT
   POBS.bank_reinforcement,
   POBS.drainage_structures,
   POBS.fencing,
-  VISIT.link_observation_meteorology,
+   (TRUE OR VISIT.link_observation_meteorology) AS link_observation_meteorology,
   MOBS.meteorolobservation_id,
   MOBS.notes AS meteo_notes,
   MOBS.alert AS meteo_alert,
@@ -164,24 +168,6 @@ SELECT
   MOBS.precipitation_intensity,
   MOBS.overcast,
   MOBS.wind,
-    VISIT.watertemperature_celsius,
-    VISIT.sample_ph,
-    VISIT.electric_conductivity_mus_cm,
-    VISIT.dissolved_oxygen_mg_l,
-    VISIT.dissolved_oxygen_percent,
-    VISIT.color,
-    VISIT.smell,
-    VISIT.zooplankton,
-    VISIT.macroinvertebrates,
-    UOBS.max_depth_cm,
-    UOBS.connectivity,
-    UOBS.seep_influence,
-    UOBS.leaf_deposition,
-    UOBS.submers_coverage,
-    UOBS.submers_pvi,
-    MOBS.prior_48h,
-    MOBS.airtemperature_celsius,
-  MOBS.ice_layer_cm,
   CASE WHEN
       (VISIT.issues IS TRUE)
     THEN 'issues'
@@ -195,7 +181,10 @@ SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    ACT.activity_group ||
+    CASE WHEN INFO.location_cluster IS NULL
+      THEN ACT.activity_group
+      ELSE INFO.location_cluster
+    END ||
     CASE WHEN
       (VISIT.date_visit_planned IS NOT NULL)
     THEN ' (' || TO_CHAR(VISIT.date_visit_planned, 'yyyy-mm-dd') || ')'
@@ -290,14 +279,11 @@ LEFT JOIN (
 ) AS LOCEVAL
   ON VISIT.sampleunit_ids && LOCEVAL.sampleunit_ids
 LEFT JOIN "inbound"."UnitObservations" AS UOBS
-  ON (LOC.grts_address = UOBS.grts_address
-  AND VISIT.date_visit = UOBS.date_visit)
+  ON (VISIT.visit_id = UOBS.visit_id)
 LEFT JOIN "inbound"."PerturbationObservations" AS POBS
-  ON (LOC.grts_address = POBS.grts_address
-  AND VISIT.date_visit = POBS.date_visit)
+  ON (VISIT.visit_id = POBS.visit_id)
 LEFT JOIN "inbound"."MeteorolObservations" AS MOBS
-  ON (LOC.grts_address = MOBS.grts_address
-  AND VISIT.date_visit = MOBS.date_visit)
+  ON (VISIT.visit_id = MOBS.visit_id)
 WHERE TRUE
   AND (VISIT.date_visit_planned IS NOT NULL)
   AND (CAL.done_planning)
@@ -325,14 +311,15 @@ DO ALSO
   teammember_id = NEW.teammember_id,
   datetime_visit = NEW.datetime_visit,
   protocol_id = NEW.protocol_id,
+  courier_service = NEW.courier_service,
   notes = NEW.notes,
   photo = NEW.photo,
   issues = NEW.issues,
   sampling_done = NEW.sampling_done,
   visit_done = NEW.visit_done,
   link_observation_unit = NEW.link_observation_unit,
-  link_observation_meteorology = NEW.link_observation_meteorology,
-  link_observation_perturbation = NEW.link_observation_perturbation
+  link_observation_perturbation = NEW.link_observation_perturbation,
+  link_observation_meteorology = NEW.link_observation_meteorology
  WHERE visit_id = OLD.visit_id
 ;
 
@@ -346,6 +333,7 @@ DO ALSO
   equipment = NEW.equipment,
    chlorophytae_presence_sp = NEW.chlorophytae_presence_sp,
     coverage_rate_sp = NEW.coverage_rate_sp,
+    submerged_coverage_sp = NEW.submerged_coverage_sp,
     submerged_pvi_sp = NEW.submerged_pvi_sp,
     emergents_sp = NEW.emergents_sp,
     float_nymphaeids_sp = NEW.float_nymphaeids_sp,
@@ -358,6 +346,8 @@ DO ALSO
   clear_to_bottom = NEW.clear_to_bottom,
   sludge_thickness = NEW.sludge_thickness,
   waterlevel_elevation_mtaw = NEW.waterlevel_elevation_mtaw,
+    shading = NEW.shading,
+    hemispheric_photo = NEW.hemispheric_photo,
     issue_waterlevel_accuracy = NEW.issue_waterlevel_accuracy,
     ice_layer_is_present = NEW.ice_layer_is_present,
   sample_notes = NEW.sample_notes,
@@ -366,7 +356,8 @@ DO ALSO
   sample_contamination = NEW.sample_contamination,
   sample_contamination_reason = NEW.sample_contamination_reason,
   sneller_cm = NEW.sneller_cm,
-  noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+    noteworthy_color_or_smell = NEW.noteworthy_color_or_smell,
+    other_plankton = NEW.other_plankton,
     xphoto_sample = NEW.xphoto_sample
  WHERE lenticvisit_id = OLD.lenticvisit_id
    AND visit_id = OLD.visit_id
@@ -394,9 +385,11 @@ DO ALSO
  SET
   accessibility_inaccessible = NEW.accessibility_inaccessible,
   accessibility_revisit = NEW.accessibility_revisit,
-  recovery_hints = NEW.recovery_hints,
   equipment_recommendations = NEW.equipment_recommendations,
-  is_secret_location = NEW.is_secret_location
+  is_secret_location = NEW.is_secret_location,
+  crassula_was_here = NEW.crassula_was_here,
+    location_cluster = NEW.location_cluster,
+    amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
@@ -423,11 +416,9 @@ DO ALSO
   emergents_unit,
   float_nymphaeids_unit,
   float_pleustophytes_unit,
-  metaphyton_unit,
     chlorophytae_notes_unit,
   organic_material,
-  shading,
-    hemispheric_photo
+  dried_up
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -444,11 +435,9 @@ DO ALSO
    NEW.emergents_unit,
    NEW.float_nymphaeids_unit,
    NEW.float_pleustophytes_unit,
-   NEW.metaphyton_unit,
     NEW.chlorophytae_notes_unit,
   NEW.organic_material,
-  NEW.shading,
-    NEW.hemispheric_photo
+  NEW.dried_up
  )
 ;
 
@@ -468,11 +457,9 @@ DO ALSO
   emergents_unit = NEW.emergents_unit,
   float_nymphaeids_unit = NEW.float_nymphaeids_unit,
   float_pleustophytes_unit = NEW.float_pleustophytes_unit,
-  metaphyton_unit = NEW.metaphyton_unit,
   chlorophytae_notes_unit = NEW.chlorophytae_notes_unit,
   organic_material = NEW.organic_material,
-  shading = NEW.shading,
-  hemispheric_photo = NEW.hemispheric_photo
+  dried_up = NEW.dried_up
 WHERE
   unitobservation_id = OLD.unitobservation_id
   AND grts_address = OLD.grts_address
@@ -604,15 +591,10 @@ DO ALSO
   notes,
   alert,
   photo,
-  prior_48h,
   exceptional,
   precipitation,
   precipitation_specify,
-  precipitation_intensity,
-  overcast,
-  airtemperature_celsius,
-  wind,
-  ice_layer_cm
+  precipitation_intensity
  ) VALUES (
   NEW.teammember_id,
   NEW.datetime_visit::date,
@@ -624,15 +606,10 @@ DO ALSO
   NEW.meteo_notes,
   NEW.meteo_alert,
   NEW.meteo_photo,
-  NEW.prior_48h,
   NEW.exceptional,
   NEW.precipitation,
   NEW.precipitation_specify,
-  NEW.precipitation_intensity,
-  NEW.overcast,
-  NEW.airtemperature_celsius,
-  NEW.wind,
-  NEW.ice_layer_cm
+  NEW.precipitation_intensity
  )
 ;
 
@@ -682,5 +659,4 @@ GRANT SELECT ON  "inbound"."MyFieldWork"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "inbound"."MyFieldWork"  TO  user_surfdb;
 
 
-
-COMMIT;
+ABORT; -- deployed 20261215

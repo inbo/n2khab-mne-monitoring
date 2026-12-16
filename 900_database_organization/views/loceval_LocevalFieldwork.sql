@@ -2,7 +2,7 @@
 
 BEGIN;
 
-DROP VIEW "inbound"."LocevalFieldwork" CASCADE;
+DROP VIEW IF EXISTS "inbound"."LocevalFieldwork" CASCADE;
 CREATE OR REPLACE VIEW "inbound"."LocevalFieldwork" AS
 SELECT
   LOC.*,
