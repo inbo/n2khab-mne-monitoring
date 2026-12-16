@@ -10,6 +10,7 @@ metadata,LocationCells,yoda,"viewer_mnmdb, tester_mnmdb",,POLYGON,,,,1,,cell pol
 metadata,Coordinates,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,Locations coordinates of the grts points (in other CRS)
 metadata,DropdownClasses,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,"classes used in dropdown fields, e.g. of vegetation coverage"
 outbound,LocationInfos,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,,,1,,"persistent infos about specific locations, e.g. accessibility; synced between loceval and mnmgwdb"
+outbound,LocationPlannings,yoda,"viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,,,,1,,helper table for campaign planning NDT
 outbound,LocationJournals,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,1,,"lifecycle information of a sample unit; chronological, append-only"
 outbound,SampleUnits,yoda,"viewer_mnmdb, tester_mnmdb",,,,,,,,list of units currently sampled (defined by GRTS address and stratum)
 outbound,SampleUnitPolygons,yoda,"viewer_mnmdb, tester_mnmdb",,POLYGON,,,,,,watersurface/watersurface_hab polygons of the current sample locations

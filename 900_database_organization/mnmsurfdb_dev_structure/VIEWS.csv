@@ -1088,3 +1088,34 @@ WHERE table_reference = 'DPMClassDropdown'
 ORDER BY option_nr ASC
 ;
 ",,"viewer_mnmdb, tester_mnmdb",,"offer dropdown options for DPM Class (organic material): weinig, matig, veel.",0
+outbound,CampaignPlan,"SELECT
+  LOC.*,
+  LOPLA.freetext1,
+  LOPLA.freetext2,
+  LOPLA.cluster,
+  LOPLA.selector,
+  LOPLA.checker,
+  LOPLA.datecol
+FROM ""outbound"".""LocationPlannings"" AS LOPLA
+LEFT JOIN ""metadata"".""Locations"" AS LOC
+  ON LOC.location_id = LOPLA.location_id
+;","DROP RULE IF EXISTS CampaignPlan_upd0 ON ""outbound"".""CampaignPlan"";
+CREATE RULE CampaignPlan_upd0 AS
+ON UPDATE TO ""outbound"".""CampaignPlan""
+DO INSTEAD NOTHING
+;
+
+DROP RULE IF EXISTS CampaignPlan_upd_LOP ON ""outbound"".""CampaignPlan"";
+CREATE RULE CampaignPlan_upd_LOP AS
+ON UPDATE TO ""outbound"".""CampaignPlan""
+DO ALSO
+ UPDATE ""outbound"".""LocationPlannings""
+ SET
+  freetext1 = NEW.freetext1,
+  freetext2 = NEW.freetext2,
+  cluster = NEW.cluster,
+  selector = NEW.selector,
+  checker = NEW.checker,
+  datecol = NEW.datecol
+ WHERE location_id = OLD.location_id
+;","viewer_mnmdb, tester_mnmdb","user_surfdb, tester_mnmdb",,0
