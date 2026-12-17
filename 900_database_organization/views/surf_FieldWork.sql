@@ -23,8 +23,8 @@ SELECT
   INFO.equipment_recommendations,
   INFO.is_secret_location,
   INFO.crassula_was_here,
-  INFO.location_cluster,
   INFO.amphibia,
+  LOPLA.location_cluster,
   LOCEVAL.loceval_date,
   LOCEVAL.loceval_name,
   LOCEVAL.type_assessed,
@@ -145,9 +145,9 @@ SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    CASE WHEN INFO.location_cluster IS NULL
+    CASE WHEN LOPLA.location_cluster IS NULL
       THEN ACT.activity_group
-      ELSE INFO.location_cluster
+      ELSE LOPLA.location_cluster
     END ||
     CASE WHEN
       (VISIT.date_visit_planned IS NOT NULL)
@@ -165,6 +165,8 @@ LEFT JOIN "metadata"."Locations" AS LOC
   ON LOC.location_id = VISIT.location_id
 LEFT JOIN "outbound"."LocationInfos" AS INFO
   ON INFO.location_id = VISIT.location_id
+LEFT JOIN "outbound"."LocationPlannings" AS LOPLA
+  ON LOPLA.location_id = VISIT.location_id
 LEFT JOIN (
     SELECT
       grts_address, date_start, activity_group_id, matching_occasion, visit_id,
@@ -352,11 +354,19 @@ DO ALSO
   equipment_recommendations = NEW.equipment_recommendations,
   is_secret_location = NEW.is_secret_location,
   crassula_was_here = NEW.crassula_was_here,
-  location_cluster = NEW.location_cluster,
   amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
 ;
 
+DROP RULE IF EXISTS FieldWork_upd_LOPLA ON "inbound"."FieldWork";
+CREATE RULE FieldWork_upd_LOPLA AS
+ON UPDATE TO "inbound"."FieldWork"
+DO ALSO
+ UPDATE "outbound"."LocationPlannings"
+ SET
+  location_cluster = NEW.location_cluster
+ WHERE location_id = OLD.location_id
+;
 
 DROP RULE IF EXISTS fieldwork_ins_UOBS ON "inbound"."FieldWork";
 CREATE RULE fieldwork_ins_UOBS AS

@@ -23,8 +23,8 @@ SELECT
   INFO.equipment_recommendations,
   INFO.is_secret_location,
   INFO.crassula_was_here,
-  INFO.location_cluster,
   INFO.amphibia,
+  LOPLA.location_cluster,
   CAL.fieldcalendar_id,
   CAL.activity_group_id,
   ACT.activity_group,
@@ -87,9 +87,9 @@ SELECT
       THEN '[✓] '
       ELSE '[_] '
       END ||
-    CASE WHEN INFO.location_cluster IS NULL
+    CASE WHEN LOPLA.location_cluster IS NULL
       THEN SUBSTRING(ACT.activity_group from 5 for 4)
-      ELSE INFO.location_cluster
+      ELSE LOPLA.location_cluster
     END || ' ' ||
     CASE WHEN
       (CAL.priority IS NULL)
@@ -108,6 +108,8 @@ LEFT JOIN "metadata"."Locations" AS LOC
   ON LOC.location_id = UNIT.location_id
 LEFT JOIN "outbound"."LocationInfos" AS INFO
   ON LOC.location_id = INFO.location_id
+LEFT JOIN "outbound"."LocationPlannings" AS LOPLA
+  ON LOC.location_id = LOPLA.location_id
 LEFT JOIN (
  SELECT
     activity_group_id,
@@ -224,7 +226,6 @@ DO ALSO
 ;
 
 
-DROP RULE IF EXISTS FieldworkPlanning_upd2 ON "outbound"."FieldworkPlanning";
 DROP RULE IF EXISTS FieldworkPlanning_upd_INFOs ON "outbound"."FieldworkPlanning";
 CREATE RULE FieldworkPlanning_upd_INFOs AS
 ON UPDATE TO "outbound"."FieldworkPlanning"
@@ -235,9 +236,19 @@ DO ALSO
   equipment_recommendations = NEW.equipment_recommendations,
   is_secret_location = NEW.is_secret_location,
   crassula_was_here = NEW.crassula_was_here,
-  location_cluster = NEW.location_cluster,
   amphibia = NEW.amphibia
  WHERE locationinfo_id = OLD.locationinfo_id
+;
+
+
+DROP RULE IF EXISTS FieldworkPlanning_upd_LOPLA ON "outbound"."FieldworkPlanning";
+CREATE RULE FieldworkPlanning_upd_LOPLA AS
+ON UPDATE TO "outbound"."FieldworkPlanning"
+DO ALSO
+ UPDATE "outbound"."LocationPlannings"
+ SET
+  location_cluster = NEW.location_cluster
+ WHERE location_id = OLD.location_id
 ;
 
 GRANT SELECT ON  "outbound"."FieldworkPlanning"  TO  viewer_mnmdb;
