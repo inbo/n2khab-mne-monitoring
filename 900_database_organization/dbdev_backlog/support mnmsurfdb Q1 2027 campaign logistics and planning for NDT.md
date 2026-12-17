@@ -40,6 +40,14 @@ and supposed to yield extra data which is supposed to benefit the robustness of 
 + for three consecutive months: <2027-01-01>, <2027-02-01>, <2027-03-01>
 + must be retained during REP update -> use `FieldCalendars.is_sideload`
 
+## the #CampaignPlan view and map layer
+
+There is a new table, #LocationPlannings, and a corresponding view, `"outbound"."CampaignPlan"` #CampaignPlan.
+The purpose of these is to facilitate planning by giving #NDT a visual layer to modify plans on location basis.
+
+Initially, the `CampaignPlan` view contained its own `cluster` field.
+However, that field is a duplicate of #LocationInfos `location_cluster`, recently introduced, which is why the latter was coupled to the view.
+
 
 ## Side Tracks
 
@@ -51,3 +59,7 @@ Found the following useful fields in the REP data which deserve an extra update 
 | `polygon_id` |
 
 The `polygon_id` seem to be associated to #Locations rather than to `SampleUnits`, but just in case there are overlapping polygons of different types I will rather attach them on unit level.
+
+
++ [ ] There seems to be an issue with #LocationInfos: not all of the #Locations did have an entry in that table.
+	+ [ ] had to add new columns to `mnmsyncdb` for script `115` to work

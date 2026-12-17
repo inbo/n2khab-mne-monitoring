@@ -132,7 +132,7 @@ characteristic_columns <- c(
 # logging_columns <- c("log_update")
 
 # columns which should not get updated
-ignored_columns <- c("landowner")
+ignored_columns <- c("landowner", "amphibia", "location_cluster")
 
 #_______________________________________________________________________________
 ### helper functions

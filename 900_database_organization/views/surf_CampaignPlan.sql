@@ -8,12 +8,17 @@ SELECT
   LOPLA.freetext1,
   LOPLA.freetext2,
   LOPLA.cluster,
+  LOPLA.cluster AS future_cluster,
   LOPLA.selector,
   LOPLA.checker,
-  LOPLA.datecol
+  LOPLA.datecol,
+  INFO.locationinfo_id,
+  INFO.location_cluster
 FROM "outbound"."LocationPlannings" AS LOPLA
 LEFT JOIN "metadata"."Locations" AS LOC
   ON LOC.location_id = LOPLA.location_id
+LEFT JOIN "outbound"."LocationInfos" AS INFO
+  ON LOC.location_id = INFO.location_id
 ;
 
 
@@ -38,6 +43,17 @@ DO ALSO
  WHERE location_id = OLD.location_id
 ;
 
+
+DROP RULE IF EXISTS CampaignPlan_upd_INFO ON "outbound"."CampaignPlan";
+CREATE RULE CampaignPlan_upd_INFO AS
+ON UPDATE TO "outbound"."CampaignPlan"
+DO ALSO
+ UPDATE "outbound"."LocationInfos"
+ SET
+  location_cluster = NEW.location_cluster
+ WHERE locationinfo_id = OLD.locationinfo_id
+   AND location_id = OLD.location_id
+;
 
 GRANT SELECT ON  "outbound"."CampaignPlan"  TO  viewer_mnmdb;
 GRANT UPDATE ON  "outbound"."CampaignPlan"  TO  user_surfdb;
