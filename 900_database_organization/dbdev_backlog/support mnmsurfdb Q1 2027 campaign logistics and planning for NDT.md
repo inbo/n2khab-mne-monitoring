@@ -49,6 +49,32 @@ Initially, the `CampaignPlan` view contained its own `cluster` field.
 However, that field is a duplicate of #LocationInfos `location_cluster`, recently introduced, which is why the latter was coupled to the view.
 
 
+## sideloading
+
+via Frankenstein script `712_mnmsurfdb_2027Q1_sideload_calendar.R`
+
+```sql
+-- SELECT * FROM
+UPDATE
+"outbound"."FieldCalendars" 
+SET 
+  is_sideloaded = TRUE, 
+  date_suggested = date_start, 
+  matching_occasion = 'SURFLENTDATACOLL_' || grts_address::varchar || '_[' 
+    || date_interval
+WHERE is_sideloaded IS NULL AND date_suggested IS NULL;
+
+
+-- while we are at it...
+UPDATE
+"outbound"."FieldCalendars" 
+SET 
+  is_sideloaded = FALSE
+WHERE is_sideloaded IS NULL;
+
+```
+
+
 ## Side Tracks
 
 Found the following useful fields in the REP data which deserve an extra update for all units:

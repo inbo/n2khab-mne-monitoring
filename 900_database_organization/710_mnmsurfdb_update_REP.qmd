@@ -1260,8 +1260,6 @@ mnmsurfdb$query_table("FieldCalendars") %>%
 
 ```{r stitch-visits}
 
-# TODO !!! here continue
-
 stitch_visits <- function() {
   
   stitch_table_connection(

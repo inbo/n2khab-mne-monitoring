@@ -533,181 +533,415 @@ sampleunits_lookup <- redistribute_calendar_data(
 
 
 #_______________________________________________________________________________
-###
+### LocationInfos
 
+new_locinfos <- sampleunits_lookup %>%
+  dplyr::distinct(
+    grts_address
+  ) %>%
+  dplyr::mutate(
+    log_creator = "maintenance",
+    log_creation = convert_timestamp_to_ms_character(Sys.time()),
+    log_user = "maintenance",
+    log_update = convert_timestamp_to_ms_character(Sys.time())
+  )
+
+new_locinfos <- new_locinfos %>%
+  dplyr::anti_join(
+    mnmsurfdb$query_table("LocationInfos"),
+    by = join_by(grts_address)
+  ) %>%
+  dplyr::left_join(
+    locations_lookup,
+    by = join_by(grts_address),
+  )
+
+locationinfo_lookup <- update_cascade_lookup(
+  table_label = "LocationInfos",
+  new_data = new_locinfos,
+  index_columns = c("locationinfo_id"),
+  characteristic_columns = c("grts_address"),
+  tabula_rasa = FALSE,
+  verbose = TRUE
+)
 
 #_______________________________________________________________________________
-###
+### FieldCalendars: ONLY SIDELOADED
 
-
-#_______________________________________________________________________________
-###
-
-#_______________________________________________________________________________
-###
-calendar_characols <- c(
+fieldcalendar_characols <- c(
     "grts_address",
     "stratum",
     "date_start",
     "activity_group_id"
   )
 
-# load the rows to sideload
-calendar_to_sideload <- load_table_sideload_content(
-  mnmdb = mnmsurfdb,
-  table_label = "FieldCalendar",
-  characteristic_columns = calendar_characols,
-  data_filepath = "sideload/mnmsurfdb_calendars.csv"
-)
+## get planned activities: each month for each focal GRTS
+existing_calendars <- mnmsurfdb$query_columns("FieldCalendars", fieldcalendar_characols)
 
-
-sampleunits_lookup <- mnmsurfdb$query_columns(
-  "SampleUnits", c("grts_address", "stratum", "sampleunit_id", "location_id")
-)
-
-
-calendar_upload <- calendar_to_sideload %>%
-  inner_join(
-    sampleunits_lookup,
-    by = dplyr::join_by(grts_address, stratum),
-    relationship = "many-to-many", # TODO
-    unmatched = "drop"
+extra_calendars <- all_2027q1_activities %>%
+  dplyr::anti_join(
+    existing_calendars,
+    by = dplyr::join_by(!!!rlang::syms(fieldcalendar_characols))
   ) %>%
+  dplyr::mutate(
+    is_sideloaded = TRUE,
+    date_end = (date_start %m+% months(1)) - 1,
+    activity_rank = 1,
+    priority = 9,
+    wait_any = FALSE,
+    wait_watersurface = FALSE,
+    wait_3260 = FALSE,
+    wait_7220 = FALSE,
+    wait_floating = FALSE,
+    wait_obsolete_types = FALSE,
+    is_frozen = FALSE
+  ) %>%
+  update_date_interval() %>%
+  dplyr::left_join(
+    sampleunits_lookup,
+    by = dplyr::join_by(grts_address, stratum)
+  ) %>%
+  # dplyr::left_join(
+  #   locations_lookup,
+  #   by = dplyr::join_by(grts_address)
+  # ) %>%
+  dplyr::mutate_at(dplyr::vars(date_interval), as.character) %>%
+  relocate(grts_address, stratum, sampleunit_id)
+
+
+extra_calendars %>% knitr::kable()
+# extra_calendars %>%
+#   distinct(grts_address, stratum) %>%
+#   count(grts_address) %>%
+#   filter(n > 1) %>%
+#   knitr::kable()
+
+
+table_label <- "FieldCalendars"
+data_nouveau <- extra_calendars
+characteristic_columns <- fieldcalendar_characols
+index_column <- mnmsurfdb$get_primary_key(table_label)
+
+
+# data_nouveau %>% select(!!!characteristic_columns) %>% saveRDS("./dumps/datelink_older.rds")
+# data_nouveau %>% select(!!!characteristic_columns) %>% write.csv2("./dumps/datelink_older.csv")
+distribution <- categorize_data_update(
+  mnmdb = mnmsurfdb,
+  table_label = table_label,
+  data_future = data_nouveau,
+  input_precedence_columns = precedence_columns[[glue::glue("{table_label}")]],
+  characteristic_columns = characteristic_columns,
+  exclude_columns = c("sampleunit_id") #, "fieldactivitycalendar_id") # , "archive_version_id"
+)
+print_category_count(distribution, table_label)
+
+
+
+distribution$to_upload <- distribution$to_upload %>%
   mutate(
     log_user = "maintenance",
-    log_update = as.POSIXct(Sys.time()),
+    log_update = convert_timestamp_to_ms_character(Sys.time()),
     excluded = FALSE,
-    no_visit_planned = FALSE,
-    done_planning = FALSE,
-    is_sideloaded = TRUE
+    is_frozen = FALSE,
+    # no_visit_planned = FALSE,
+    done_planning = FALSE
   )
 
-calendar_upload %>% t() %>% knitr::kable()
 
-
-calendar_lookup <- update_cascade_lookup(
-  table_label = "FieldCalendar",
-  new_data = calendar_upload %>% select(-location_id),
-  index_columns = c("fieldcalendar_id"),
-  characteristic_columns = calendar_characols,
-  tabula_rasa = FALSE, # !!!
-  verbose = TRUE
+fieldcalendar_lookup <- redistribute_calendar_data(
+  mnmdb = mnmsurfdb,
+  table_label = table_label,
+  distribution = distribution,
+  index_columns = c(index_column),
+  characteristic_columns = characteristic_columns,
+  skip = list("update" = FALSE, "upload" = FALSE, "archive" = TRUE)
 )
 
-fwcalendar_upload <- calendar_upload %>%
-  left_join(
-    calendar_lookup,
-    by = dplyr::join_by(!!!rlang::syms(calendar_characols))
+
+#_______________________________________________________________________________
+### Matching Occasions
+
+# (ignored for those 15 locations: no multi-types registered)
+
+
+
+#_______________________________________________________________________________
+### Visits
+
+stitch_visits <- function() {
+
+  stitch_table_connection(
+    mnmdb = mnmsurfdb,
+    table_label = "Visits",
+    reference_table = "Locations",
+    link_key_column = "location_id",
+    lookup_columns = c("grts_address")
   )
+
+  trgtab <- '"inbound"."Visits"'
+  srctab <- '"outbound"."FieldCalendars"'
+  update_string <- glue::glue("
+  UPDATE {trgtab} AS TRGTAB
+    SET
+      stratums = SRCTAB.stratums,
+      sampleunit_ids = SRCTAB.sampleunit_ids,
+      fieldcalendar_ids = SRCTAB.fieldcalendar_ids
+    FROM (
+      SELECT DISTINCT ON
+          (grts_address, date_start, activity_group_id, matching_occasion)
+        grts_address,
+        date_start,
+        activity_group_id,
+        matching_occasion,
+        ARRAY_AGG(DISTINCT stratum ORDER BY stratum) AS stratums,
+        ARRAY_AGG(DISTINCT sampleunit_id ORDER BY sampleunit_id) AS sampleunit_ids,
+        ARRAY_AGG(DISTINCT fieldcalendar_id ORDER BY fieldcalendar_id) AS fieldcalendar_ids
+      FROM {srctab}
+        WHERE NOT excluded
+      GROUP BY
+        grts_address, date_start, activity_group_id, matching_occasion
+    ) AS SRCTAB
+    WHERE
+     (TRGTAB.grts_address = SRCTAB.grts_address)
+     AND (TRGTAB.date_start = SRCTAB.date_start)
+     AND (TRGTAB.activity_group_id = SRCTAB.activity_group_id)
+     AND (SRCTAB.stratums && TRGTAB.stratums)
+  ;")
+
+  mnmsurfdb$execute_sql(update_string, verbose = FALSE)
+
+
+  # link FieldCalendars back to Visits
+  trgtab <- '"outbound"."FieldCalendars"'
+  srctab <- '"inbound"."Visits"'
+  update_string <- glue::glue("
+  UPDATE {trgtab} AS TRGTAB
+    SET
+      visit_id = SRCTAB.visit_id
+    FROM {srctab} AS SRCTAB
+    WHERE
+     (TRGTAB.grts_address = SRCTAB.grts_address)
+     AND (TRGTAB.date_start = SRCTAB.date_start)
+     AND (TRGTAB.activity_group_id = SRCTAB.activity_group_id)
+     AND (TRGTAB.stratum = ANY(SRCTAB.stratums))
+  ;")
+
+
+  mnmsurfdb$execute_sql(update_string, verbose = FALSE)
+
+}
+stitch_visits()
 
 #_______________________________________________________________________________
 
-visits_characols <- c("fieldcalendar_id", calendar_characols)
+visits_characols <- c(
+  "grts_address",
+  "activity_group_id",
+  "date_start"
+)
 
+fieldcalendars_aggregated <- mnmsurfdb$query_columns(
+    "FieldCalendars"    ,
+    c(fieldcalendar_characols,
+      "matching_occasion",
+      "fieldcalendar_id",
+      "sampleunit_id"
+      )
+  ) %>%
+  arrange(stratum, activity_group_id, grts_address, fieldcalendar_id) %>%
+  summarize(
+    fieldcalendar_ids = list(fieldcalendar_id),
+    stratums = list(stratum),
+    sampleunit_ids = list(sampleunit_id),
+    .by = c(grts_address, activity_group_id, date_start, matching_occasion)
+  )
 
-visits_upload <- fwcalendar_upload %>%
+# fieldcalendars_aggregated %>% glimpse()
+
+potential_visits <- fieldcalendars_aggregated %>%
   select(
-    fieldcalendar_id,
-    sampleunit_id,
-    location_id,
-    grts_address,
-    stratum,
-    activity_group_id,
-    date_start
+    tidyselect::any_of(c(
+      visits_characols,
+      "stratums", "sampleunit_ids", "fieldcalendar_ids"
+    ))
+  ) %>%
+  left_join(
+    locations_lookup,
+    by = join_by(grts_address)
   ) %>%
   mutate(
     log_user = "maintenance",
-    log_update = as.POSIXct(Sys.time()),
+    log_update = convert_timestamp_to_ms_character(Sys.time()),
     issues = FALSE,
     visit_done = FALSE
   )
 
 
-visits_upload %>% t() %>% knitr::kable()
+visits_upload <- potential_visits %>%
+  anti_join(
+    mnmsurfdb$query_table("Visits"),
+    by = join_by(!!!visits_characols)
+  )
 
 
-visits_lookup <- update_cascade_lookup(
-  table_label = "Visits",
-  new_data = visits_upload,
-  index_columns = c("visit_id"),
+
+
+selection_of_activities <- list(
+  "LenticVisits" = activity_groupid_lookup %>%
+    filter(grepl("^SURFLENT", activity_group)) %>%
+    pull(activity_group_id) %>% unique, # /WIA
+  # "PositioningVisits" = activity_groupid_lookup %>%
+  #   filter(grepl("^SPATPOSIT", activity_group)) %>%
+  #   pull(activity_group_id) %>% unique, # /SPA
+  "LoticVisits" = activity_groupid_lookup %>%
+    filter(grepl("^SURFLOT", activity_group)) %>%
+    pull(activity_group_id) %>% unique # /CSA
+)
+
+append_defaults <- list(
+  # "InstallationVisits" = function(df) df %>%
+  #   mutate(
+  #     no_diver = FALSE,
+  #     soilprofile_unclear = FALSE
+  #   ) # /WIA
+)
+
+
+
+
+remaining_new_visits <- visits_upload
+
+
+# quick fix: convert array cols to string manually
+table_info <- mnmsurfdb$load_table_info("Visits")
+table_info %>% pull(datatype)
+array_columns <- table_info %>%
+  dplyr::filter(grepl("array|[[]]", tolower(datatype))) %>%
+  dplyr::pull(column)
+
+
+if (length(array_columns) > 0 && nrow(remaining_new_visits) > 0) {
+  wrap_curls <- \(arr_str) paste0(c("{", arr_str, "}"), collapse = "")
+  listpaste <- \(arr) paste0(unlist(arr), collapse = ",")
+  upload_prep <- \(x) wrap_curls(listpaste(x))
+
+  # upload_prep(remaining_new_visits[1, "stratums"])
+  for (col in array_columns) {
+    remaining_new_visits <- remaining_new_visits %>%
+      dplyr::mutate(
+        {{col}} := unlist(purrr::map(!!rlang::sym(col), upload_prep))
+      )
+  }
+} # convert arrays to string
+
+
+# remaining_new_visits %>% glimpse()
+
+# table_label <- "LenticVisits"
+for (table_label in names(selection_of_activities)) {
+
+  # subset the data by using selection_of_activities -> activity_group_id's
+  select_activities <- selection_of_activities[[table_label]]
+  special_visits <- remaining_new_visits %>%
+    filter(activity_group_id %in% select_activities)
+
+  # extra columns
+  if (table_label %in% names(append_defaults)) {
+    special_visits <- append_defaults[[table_label]](special_visits)
+  }
+
+  # append=upload data to the activity table
+  # double-check existing to avoid dups
+  # existing <- mnmsurfdb$query_table(table_label)
+  sa_lookup <- upload_and_lookup(
+    mnmsurfdb,
+    table_label = table_label,
+    data_to_append = special_visits,
+    characteristic_columns = visits_characols,
+    index_columns = c("visit_id"),
+    verbose = TRUE
+  )
+
+  # anti-join remaining_new_visits
+  remaining_new_visits <- remaining_new_visits %>%
+    anti_join(
+      special_visits,
+      by = join_by(
+        fieldcalendar_ids,
+        grts_address,
+        stratums,
+        activity_group_id,
+        date_start)
+    )
+
+}
+
+
+
+other_visits_lookup <- upload_and_lookup(
+  mnmsurfdb,
+  table_label = "OtherVisits",
+  data_to_append = remaining_new_visits,
   characteristic_columns = visits_characols,
-  tabula_rasa = FALSE, # !!!
+  index_columns = c("othervisit_id"),
   verbose = TRUE
 )
 
 
 
+stitch_visits()
+
+mnmsurfdb$query_table("Visits") %>%
+  count(
+    is.na(location_id),
+    is.na(sampleunit_ids),
+    is.na(fieldcalendar_ids)
+  ) %>%
+  knitr::kable()
+
+
+
+
+trgtab <- mnmsurfdb$get_namestring("Visits")
+srctab <- mnmsurfdb$get_namestring("FieldCalendars")
+link_key_column <- "archive_version_id"
+lookup_criteria <- c("SRCTAB.visit_id = TRGTAB.visit_id ")
+
+update_string <- glue::glue("
+  UPDATE {trgtab} AS TRGTAB
+    SET
+      {link_key_column} = SRCTAB.{link_key_column}
+    FROM {srctab} AS SRCTAB
+    WHERE
+     ({paste0(lookup_criteria, collapse = ') AND (')})
+  ;")
+
+mnmsurfdb$execute_sql(update_string)
+
+mnmsurfdb$query_table("FieldCalendars") %>%
+  anti_join(
+    mnmsurfdb$query_table("VisitsUnnested"),
+    by = join_by(fieldcalendar_id, archive_version_id)
+  ) %>% nrow()
+
+
+
+#_______________________________________________________________________________
+### Wrap-up
+
+update_landuse_in_locationinfos(mnmsurfdb)
+
+
+
+out <- processx::run(
+  "Rscript",
+  c("102_re_link_foreign_keys.R", suffix),
+  spinner = TRUE,
+  echo = TRUE
+)
+
 #_______________________________________________________________________________
 
-# SELECT DISTINCT activity_group, activity_group_id FROM "metadata"."ActivityGroups" WHERE activity_group LIKE 'GW%SAMP%';
 
-stop("obsolete!")
-
-speacial_activity_basecols <- c(
-  "sampleunit_id",
-  "fieldcalendar_id",
-  "visit_id",
-  "grts_address",
-  "stratum",
-  "activity_group_id",
-  "date_start"
-)
-
-selection_of_activities <- list(
-  "WellInstallationActivities" = function(df) df %>%
-    filter(activity_group_id == 4)
-, # /WIA
-  "ChemicalSamplingActivities" = function(df) df %>%
-    filter(activity_group_id %in% c(12, 13, 16))
- # /CSA
-)
-
-empty_init <- list(
-  "WellInstallationActivities" = function(df) df %>%
-    select(!!!rlang::syms(speacial_activity_basecols)) %>%
-    mutate(
-      no_diver = FALSE,
-      soilprofile_unclear = FALSE,
-      log_user = "maintenance",
-      log_update = as.POSIXct(Sys.time())
-    ), # /WIA
-  "ChemicalSamplingActivities" = function(df) df %>%
-    select(!!!rlang::syms(speacial_activity_basecols)) %>%
-    mutate(
-      log_user = "maintenance",
-      log_update = as.POSIXct(Sys.time())
-    )
- # /CSA
-)
-
-activities_upload <- fwcalendar_upload %>%
-  left_join(
-    visits_lookup,
-    by = dplyr::join_by(!!!rlang::syms(visits_characols))
-  )
-
-activities_upload %>% select(-notes) %>% t() %>% knitr::kable()
-
-# table_label <- "WellInstallationActivities"
-for (table_label in c("WellInstallationActivities", "ChemicalSamplingActivities")) {
-
-  special_activities_upload <- activities_upload %>%
-    selection_of_activities[[table_label]]() %>%
-    empty_init[[table_label]]()
-  # special_activities_upload %>% t() %>% knitr::kable()
-
-  if (nrow(special_activities_upload) == 0) next
-
-
-  lookup <- update_cascade_lookup(
-    table_label = table_label,
-    new_data = special_activities_upload,
-    index_columns = c("fieldwork_id"),
-    characteristic_columns = speacial_activity_basecols,
-    tabula_rasa = FALSE,
-    skip_sequence_reset = TRUE,
-    verbose = TRUE
-  )
-
-}
-
+# there were empty fields which I did not noticed while testing
+#   -> see post hoc script in dbdev_backlog/timeline/2026-12-18.md
