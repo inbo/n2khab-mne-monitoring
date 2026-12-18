@@ -42,7 +42,7 @@ filter_around_refyear_except_first_auxiliary_activities_gw <- function(
           lubridate::year(date_start) <= refyear &
             stringr::str_detect(field_activity_group, "LOCEVAL|SAMPLPOINT")
         ) |
-        # already allow the first GWINST, GW*LEVREAD* & SPATPOSIT* FAGs from
+        # already allow the first GWINST, LEVREAD* & SPATPOSIT FAGs from
         # later years to be executed:
         (
           has_gw &
@@ -307,11 +307,11 @@ add_wait_columns <- function(.data) {
       wait_obsolete_types = stratum %in% c("6410_ve", "6510_hus") &
         (
           # don't pursue locations (including LOCEVAL FAGs) that only belong to
-          # panel set 2, except for planned READDIVER, CLEAN & SHALLSAMP FAGs
+          # panel set 2, except for planned LEVREAD, CLEAN & SHALLSAMP FAGs
           # (i.e. applicable to already installed locations)
           (
             !stringr::str_detect(scheme_ps_targetpanels_served, ":PS1") &
-              !stringr::str_detect(field_activity_group, "^GW.*(LEVREADDIVER|SHALL)")
+              !stringr::str_detect(field_activity_group, "^GW.*(LEVREAD|SHALL)")
           ) |
             # for panel set 1, don't perform new installations in these types, but
             # other activities including LOCEVAL can still be planned
