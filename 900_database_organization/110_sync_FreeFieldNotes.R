@@ -473,7 +473,7 @@ shift_exactly_simultaneous_features <- function(sdb) {
   mnmdb <- sourcedb_connections[[sdb]]
 
   table_namestring <- mnmdb$get_namestring("FreeFieldNotes")
-  pk_fieldname <- "freefieldnote_id"
+  pk_fieldname <- "fieldnote_id"
 
   check <- mnmdb$query_table("FreeFieldNotes") %>%
     dplyr::count(log_creation) %>%
