@@ -160,7 +160,7 @@ flag_groundwater_scheme_has_gw <- function(.data) {
       dplyr::mutate(
         has_gw = purrr::map_lgl(
           scheme_moco_ps,
-          \(df) any(stringr::str_detect(df$scheme, "^GW"))
+          \(df) any(stringr::str_detect(df$scheme[df$is_current_occasion], "^GW"))
         )
       )
   } else {
