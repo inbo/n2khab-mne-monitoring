@@ -899,6 +899,7 @@ faseqs <-
 faseqs_fag_fa <-
   field_activity_sequences %>%
   semi_join(faseqs, join_by(activity_sequence)) %>%
+  inner_join_m2m_ed(field_activity_groups, join_by(field_activity_group)) %>%
   inner_join_m21_ed(field_activities, join_by(field_activity))
 
 # Note that following has a more elaborate set of (partially non-field)
@@ -906,6 +907,7 @@ faseqs_fag_fa <-
 actseqs_actgroups_acts <-
   activity_sequences %>%
   semi_join(faseqs, join_by(activity_sequence)) %>%
+  inner_join_m2m_ed(activity_groups, join_by(activity_group)) %>%
   inner_join_m21_ed(
     activities %>%
       select(activity, activity_name),
@@ -922,13 +924,9 @@ if (interactive()) fag_stratum_grts_calendar
 # prescribed by the date interval.
 
 # Below code brings the FAG calendar at the resolution of each field activity.
-fag_fa_stratum_grts_calendar <-
-  fag_stratum_grts_calendar %>%
-  inner_join_m2m_ed(
-    fag_fa,
-    join_by(field_activity_group)
-  ) %>%
-  select(-c(typelevel_certain:inaccessible))
+fag_fa_strata_grts_calendar <-
+  fag_strata_grts_calendar %>%
+  inner_join_m2m_ed(field_activity_groups_all, join_by(field_activity_group))
 
 # Note that both calendar objects have a scheme_moco_ps column that makes clear
 # which combinations of scheme x module combo x panel set the FAG is serving.
