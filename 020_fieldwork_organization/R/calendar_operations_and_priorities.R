@@ -113,14 +113,16 @@ postpone_selected_past_activities <- function(.data) {
 }
 
 
-#' drop past activities
-drop_past_activities <- function(.data, min_year) {
+#'  drop irrelevant past FAGs, i.e. those from old targetpanels before main_year
+drop_irrelevant_past_activities <- function(.data, min_year) {
 
   require_pkgs("dplyr")
   stopifnot("magrittr" = require("magrittr"))
 
   .data %>%
-    dplyr::filter(lubridate::year(date_start) >= min_year) %>%
+    dplyr::filter(
+      lubridate::year(date_start) >= min_year | !is.na(targetpanel)
+    ) %>%
     return()
 
 }

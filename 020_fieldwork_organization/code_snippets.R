@@ -1070,7 +1070,7 @@ fag_stratum_grts_calendar_shortterm_attribs <-
   postpone_selected_past_activities() %>%
   extend_and_update_scheme_attributes() %>%
   unnest_and_join_sampling_unit_attributes() %>%
-  drop_past_activities(min_year = main_year) %>%
+  drop_irrelevant_past_activities(min_year = main_year) %>%
   nest_and_flatten_scheme_ps_targetpanel(include_old = TRUE, for_fag_occasions = TRUE) %>%
   mark_matching_occasions() %>%
   relocate(
