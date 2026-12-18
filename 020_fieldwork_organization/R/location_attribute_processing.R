@@ -1,7 +1,7 @@
 #' Nesting scheme, panelset, targetpanel; unique flattening
 #'
 #' flatten scheme x panel set x targetpanel to unique strings
-#' per stratum x location or per stratum x location x FAG occasion.
+#' per stratum x grts_address or per stratum x location x FAG occasion.
 #'
 #' The "old" scheme x panel set x targetpanel (adopted from previous
 #' REP versions) is handled if `include_old` is set as `TRUE`.
