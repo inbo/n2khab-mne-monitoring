@@ -295,11 +295,7 @@ add_wait_columns <- function(.data) {
 
   .data %>%
     dplyr::mutate(
-      wait_watersurface = stringr::str_detect(stratum, "^2190_a") |
-        (
-          stringr::str_detect(stratum, lentic_types_regex) &
-            !stringr::str_detect(schemes_served_all, "SURF_03\\.4")
-        ),
+      wait_2190_a = stringr::str_detect(stratum, "^2190_a"),
       wait_3260 = stratum == "3260",
       wait_7220 = stringr::str_detect(stratum, "^7220"),
       wait_floating = stratum == "7140_mrd",
@@ -319,7 +315,7 @@ add_wait_columns <- function(.data) {
         ),
       wait_any = dplyr::if_any(dplyr::starts_with("wait"))
     ) %>%
-    dplyr::relocate(wait_any, .before = wait_watersurface) %>%
+    dplyr::relocate(wait_any, .before = wait_2190_a) %>%
     return()
 
 }

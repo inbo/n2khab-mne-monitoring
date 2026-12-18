@@ -1120,7 +1120,7 @@ fieldwork_shortterm_prioritization_by_stratum <-
   arrange(
     date_end,
     priority,
-    wait_watersurface,
+    wait_2190_a,
     wait_3260,
     wait_7220,
     wait_floating,
