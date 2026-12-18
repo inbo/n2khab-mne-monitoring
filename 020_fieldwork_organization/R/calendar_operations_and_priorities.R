@@ -42,7 +42,7 @@ filter_around_refyear_except_first_auxiliary_activities_gw <- function(
           lubridate::year(date_start) <= refyear &
             stringr::str_detect(field_activity_group, "LOCEVAL|SAMPLPOINT")
         ) |
-        # already allow the first GWINST, GW*LEVREAD* & SPATPOSIT* FAGs from
+        # already allow the first GWINST, LEVREAD* & SPATPOSIT FAGs from
         # later years to be executed:
         (
           has_gw &
@@ -113,14 +113,16 @@ postpone_selected_past_activities <- function(.data) {
 }
 
 
-#' drop past activities
-drop_past_activities <- function(.data, min_year) {
+#'  drop irrelevant past FAGs, i.e. those from old targetpanels before main_year
+drop_irrelevant_past_activities <- function(.data, min_year) {
 
   require_pkgs("dplyr")
   stopifnot("magrittr" = require("magrittr"))
 
   .data %>%
-    dplyr::filter(lubridate::year(date_start) >= min_year) %>%
+    dplyr::filter(
+      lubridate::year(date_start) >= min_year | !is.na(targetpanel)
+    ) %>%
     return()
 
 }
@@ -133,22 +135,16 @@ drop_past_activities <- function(.data, min_year) {
 #' In lentic types, multiple strata can effectively occur at the same GRTS
 #' address. Such rows represent duplicated FAG occasions. In some of these
 #' cases (LOCEVALAQ) data must still be collected with reference to the
-#' specific stratum, but the actual fieldwork is just a single occasion. Since
-#' we need the distinction between strata for the terrestrial FAG occasions and
-#' because the sampling units always remain defined by grts_address x stratum,
-#' we don't change the object structure to reflect unique fieldwork events.
-#' However we do mark some FAG occasions as 'matching occasions' using a common
-#' string: these FAG occasions occur more than once across strata (and for some
-#' FAGs also across time) and can be executed as a single FAG occasion.
+#' specific stratum, but the actual fieldwork is just a single occasion. For
+#' this reason, we mark some FAG occasions as 'matching occasions' using a
+#' common string: these FAG occasions occur more than once across strata and
+#' can be executed as a single FAG occasion.
 mark_matching_occasions <- function(.data) {
   require_pkgs(c("dplyr", "lubridate", "stringr", "magrittr"))
   .data %>%
-    # matching occasions across strata
     dplyr::mutate(
       matching_occasion = ifelse(
-        stringr::str_detect(stratum, lentic_types_regex) &
-          # not using n() because that still includes terrestrial types:
-          sum(stringr::str_detect(stratum, lentic_types_regex)) > 1,
+        stringr::str_detect(strata, "\\|"),
         stringr::str_c(
           dplyr::first(field_activity_group),
           dplyr::first(grts_address_final),
@@ -162,26 +158,10 @@ mark_matching_occasions <- function(.data) {
           sep = "_"
         ),
         NA_character_
-      ),
-      .by = c(grts_address, starts_with("date"), field_activity_group)
+      ) %>%
+        factor(),
+      .by = c(strata, grts_address, starts_with("date"), field_activity_group)
     ) %>%
-    # matching occasions across strata and date intervals
-    dplyr::mutate(
-      matching_occasion = ifelse(
-        stringr::str_detect(stratum, lentic_types_regex) &
-          # not using n() because that still includes terrestrial types:
-          sum(stringr::str_detect(stratum, lentic_types_regex)) > 1 &
-          stringr::str_detect(field_activity_group, "INST|SPATPOSIT"),
-        stringr::str_c(
-          dplyr::first(field_activity_group),
-          dplyr::first(grts_address_final),
-          sep = "_"
-        ),
-        matching_occasion
-      ),
-      .by = c(grts_address, field_activity_group)
-    ) %>%
-    dplyr::mutate(matching_occasion = factor(matching_occasion)) %>%
     return()
 }
 
@@ -315,11 +295,7 @@ add_wait_columns <- function(.data) {
 
   .data %>%
     dplyr::mutate(
-      wait_watersurface = stringr::str_detect(stratum, "^2190_a") |
-        (
-          stringr::str_detect(stratum, lentic_types_regex) &
-            !stringr::str_detect(schemes_served_all, "SURF_03\\.4")
-        ),
+      wait_2190_a = stringr::str_detect(stratum, "^2190_a"),
       wait_3260 = stratum == "3260",
       wait_7220 = stringr::str_detect(stratum, "^7220"),
       wait_floating = stratum == "7140_mrd",
@@ -327,11 +303,11 @@ add_wait_columns <- function(.data) {
       wait_obsolete_types = stratum %in% c("6410_ve", "6510_hus") &
         (
           # don't pursue locations (including LOCEVAL FAGs) that only belong to
-          # panel set 2, except for planned READDIVER, CLEAN & SHALLSAMP FAGs
+          # panel set 2, except for planned LEVREAD, CLEAN & SHALLSAMP FAGs
           # (i.e. applicable to already installed locations)
           (
             !stringr::str_detect(scheme_ps_targetpanels_served, ":PS1") &
-              !stringr::str_detect(field_activity_group, "^GW.*(LEVREADDIVER|SHALL)")
+              !stringr::str_detect(field_activity_group, "^GW.*(LEVREAD|SHALL)")
           ) |
             # for panel set 1, don't perform new installations in these types, but
             # other activities including LOCEVAL can still be planned
@@ -339,7 +315,7 @@ add_wait_columns <- function(.data) {
         ),
       wait_any = dplyr::if_any(dplyr::starts_with("wait"))
     ) %>%
-    dplyr::relocate(wait_any, .before = wait_watersurface) %>%
+    dplyr::relocate(wait_any, .before = wait_2190_a) %>%
     return()
 
 }
