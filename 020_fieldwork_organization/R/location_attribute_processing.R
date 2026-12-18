@@ -172,7 +172,8 @@ flag_groundwater_scheme_has_gw <- function(.data) {
 }
 
 
-#' generate some attributes of the FAG occasion with regard to associated schemes
+#' generate some attributes of the FAG occasion at stratum level with regard to
+#' associated schemes
 extend_and_update_scheme_attributes <- function(.data) {
 
   require_pkgs(c("dplyr", "purrr", "stringr"))
@@ -180,21 +181,76 @@ extend_and_update_scheme_attributes <- function(.data) {
 
   .data %>%
     dplyr::mutate(
-      schemes_served_all = purrr::map_chr(scheme_moco_ps, function(df) {
-        stringr::str_flatten(df$scheme %>% unique() %>% sort(), collapse = "|")
-      }) %>%
+      schemes_served_all = purrr::map2_chr(
+        scheme_moco_ps,
+        stratum,
+        function(df, strt) {
+          stringr::str_flatten(
+            sort(unique(df$scheme[df$stratum == strt])),
+            collapse = "|"
+          )
+        }
+      ) %>%
         factor(),
-      nr_schemes_current = purrr::map_int(scheme_moco_ps, function(df) {
-        sum(df$is_current_occasion)
-      }),
-      nr_schemes_later = purrr::map_int(scheme_moco_ps, function(df) {
-        sum(!df$is_current_occasion)
-      }),
-      scheme_moco_ps = purrr::map(scheme_moco_ps, function(df) {
-        df %>%
-          dplyr::filter(is_current_occasion) %>%
-          dplyr::select(scheme, module_combo_code, panel_set)
-      })
+      nr_schemes_current = purrr::map2_int(
+        scheme_moco_ps,
+        stratum,
+        function(df, strt) {
+          df %>%
+            dplyr::filter(stratum == strt) %>%
+            {
+              if (any(!is.na(.$date_start_upcoming))) {
+                dplyr::filter(., date_start_upcoming == min(
+                  date_start_upcoming,
+                  na.rm = TRUE
+                ))
+              } else {
+                .
+              }
+            } %>%
+            dplyr::pull(scheme) %>%
+            dplyr::n_distinct()
+        }
+      ),
+      nr_schemes_later = purrr::map2_int(
+        scheme_moco_ps,
+        stratum,
+        function(df, strt) {
+          df %>%
+            dplyr::filter(stratum == strt) %>%
+            {
+              if (any(!is.na(.$date_start_upcoming))) {
+                dplyr::filter(., date_start_upcoming > min(
+                  date_start_upcoming,
+                  na.rm = TRUE
+                ))
+              } else {
+                .
+              }
+            } %>%
+            dplyr::pull(scheme) %>%
+            dplyr::n_distinct()
+        }
+      ),
+      scheme_moco_ps_earliest = purrr::map2(
+        scheme_moco_ps,
+        stratum,
+        function(df, strt) {
+          df %>%
+            dplyr::filter(stratum == strt) %>%
+            {
+              if (any(!is.na(.$date_start_upcoming))) {
+                dplyr::filter(., date_start_upcoming == min(
+                  date_start_upcoming,
+                  na.rm = TRUE
+                ))
+              } else {
+                .
+              }
+            } %>%
+            dplyr::distinct(scheme, module_combo_code, panel_set)
+        }
+      )
     ) %>%
     return()
 
@@ -249,9 +305,9 @@ convert_stratum_to_type <- function(.data) {
 
 
 
-#' unnest schemes for which the FAG was originally planned in the current
-#' date interval (is_current_occasion is TRUE), in order to add their
-#' targetpanel attribute etc
+#' unnest schemes for which the FAG was originally planned for the involved
+#' stratum in the earliest date interval, in order to add their targetpanel
+#' attribute etc
 unnest_and_join_sampling_unit_attributes <- function(.data) {
 
   require_pkgs(c("tidyr", "dplyr", "stringr"))
@@ -261,18 +317,18 @@ unnest_and_join_sampling_unit_attributes <- function(.data) {
   )
 
   .data %>%
-    tidyr::unnest(scheme_moco_ps) %>%
-    # adding location attributes; using a left join since
-    # fag_stratum_grts_calendar contains units adopted from old REP versions that
-    # are not present in the sample objects (this can e.g. be checked using
+    tidyr::unnest(scheme_moco_ps_earliest) %>%
+    # adding sampling unit attributes; using a left join since
+    # fag_stratum_grts_calendar contains units adopted from old REP versions
+    # that are not present in the sample objects (this can e.g. be checked using
     # count(., is.na(targetpanel)), count(., is.na(is_forest)) etc on the
-    # intermediate result). Please note that this also means that those locations
-    # (outside current sample) have missing values for several location
-    # attributes. Note that this also adds the targetpanel attribute of the
-    # current spatiotemporal sample to appended old FAG occasions that apply to
-    # sampling units still present in the current spatial sample. This will be
-    # reverted after joining the old targetpanel attribute (as
-    # scheme_ps_oldtargetpanel) from cal_old_continuation, further below.
+    # intermediate result). Please note that this also means that those units
+    # (outside current sample) have missing values for several attributes. Note
+    # that this also adds the targetpanel attribute of the current
+    # spatiotemporal sample to appended old FAG occasions that apply to sampling
+    # units still present in the current spatial sample. This will be reverted
+    # after joining the old targetpanel attribute (as scheme_ps_oldtargetpanel)
+    # from cal_old_continuation, further below.
     left_join_m21_d(
       scheme_moco_ps_stratum_targetpanel_spsamples %>%
         dplyr::select(-is_aquatic) %>%
@@ -280,9 +336,9 @@ unnest_and_join_sampling_unit_attributes <- function(.data) {
         dplyr::distinct(),
       dplyr::join_by(scheme, module_combo_code, panel_set, stratum, grts_address)
     ) %>%
-    # restoring several of the location attributes from the phab-corrected base
-    # sampling frame, since the extra units (outside current sample) don't have
-    # them in scheme_moco_ps_stratum_targetpanel_spsamples
+    # restoring several of the sampling unit attributes from the phab-corrected
+    # base sampling frame, since the extra units (outside current sample) don't
+    # have them in scheme_moco_ps_stratum_targetpanel_spsamples
     dplyr::select(
       -last_type_assessment,
       -last_type_assessment_in_field,
@@ -301,6 +357,7 @@ unnest_and_join_sampling_unit_attributes <- function(.data) {
     # considered period.
     left_join_121_d(
       cal_old_continuation %>%
+        dplyr::select(-strata) %>%
         tidyr::unnest(scheme_moco_ps) %>%
         dplyr::mutate(
           scheme_ps_oldtargetpanel =
